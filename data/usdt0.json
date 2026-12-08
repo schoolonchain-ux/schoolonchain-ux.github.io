@@ -1,40 +1,40 @@
 {
  "version": 1,
- "leidoEn": "2026-12-07T18:06:58.746Z",
+ "leidoEn": "2026-12-08T00:06:57.557Z",
  "circulacion": {
-  "totalUsd": 3444084968,
+  "totalUsd": 3426793962,
   "redes": [
    {
     "id": "arbitrum",
     "nombre": "Arbitrum One",
-    "usdt0": 957546137,
+    "usdt0": 960484900,
     "nodosQueCoincidieron": 2,
     "nodosConfigurados": 2,
     "contrato": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
     "enlace": "https://arbiscan.io/address/0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9"
    },
    {
-    "id": "plasma",
-    "nombre": "Plasma",
-    "usdt0": 762485345,
-    "nodosQueCoincidieron": 1,
-    "nodosConfigurados": 1,
-    "contrato": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
-    "enlace": "https://plasmascan.to/address/0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb"
-   },
-   {
     "id": "polygon",
     "nombre": "Polygon PoS",
-    "usdt0": 749300543,
+    "usdt0": 748847018,
     "nodosQueCoincidieron": 2,
     "nodosConfigurados": 2,
     "contrato": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
     "enlace": "https://polygonscan.com/address/0xc2132D05D31c914a87C6611C10748AEb04B58e8F"
    },
    {
+    "id": "plasma",
+    "nombre": "Plasma",
+    "usdt0": 739728563,
+    "nodosQueCoincidieron": 1,
+    "nodosConfigurados": 1,
+    "contrato": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+    "enlace": "https://plasmascan.to/address/0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb"
+   },
+   {
     "id": "mantle",
     "nombre": "Mantle",
-    "usdt0": 421304374,
+    "usdt0": 421016359,
     "nodosQueCoincidieron": 2,
     "nodosConfigurados": 2,
     "contrato": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
@@ -43,7 +43,7 @@
    {
     "id": "xlayer",
     "nombre": "XLayer",
-    "usdt0": 134030587,
+    "usdt0": 134120849,
     "nodosQueCoincidieron": 2,
     "nodosConfigurados": 2,
     "contrato": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
@@ -52,7 +52,7 @@
    {
     "id": "optimism",
     "nombre": "Optimism",
-    "usdt0": 129972960,
+    "usdt0": 132208384,
     "nodosQueCoincidieron": 2,
     "nodosConfigurados": 2,
     "contrato": "0x01bFF41798a0BcF287b996046Ca68b395DbC1071",
@@ -61,7 +61,7 @@
    {
     "id": "ink",
     "nombre": "Ink",
-    "usdt0": 87970485,
+    "usdt0": 88268776,
     "nodosQueCoincidieron": 2,
     "nodosConfigurados": 2,
     "contrato": "0x0200C29006150606B650577BBE7B6248F58470c1",
@@ -70,7 +70,7 @@
    {
     "id": "hyperevm",
     "nombre": "HyperEVM",
-    "usdt0": 52300413,
+    "usdt0": 52366405,
     "nodosQueCoincidieron": 1,
     "nodosConfigurados": 2,
     "contrato": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
@@ -88,7 +88,7 @@
    {
     "id": "flare",
     "nombre": "Flare",
-    "usdt0": 20252195,
+    "usdt0": 20248752,
     "nodosQueCoincidieron": 2,
     "nodosConfigurados": 2,
     "contrato": "0xe7cd86e13AC4309349F30B3435a9d337750fC82D",
@@ -106,7 +106,7 @@
    {
     "id": "monad",
     "nombre": "Monad",
-    "usdt0": 18111773,
+    "usdt0": 18700188,
     "nodosQueCoincidieron": 2,
     "nodosConfigurados": 2,
     "contrato": "0xe7cd86e13AC4309349F30B3435a9d337750fC82D",
@@ -115,7 +115,7 @@
    {
     "id": "stable",
     "nombre": "Stable",
-    "usdt0": 16780357,
+    "usdt0": 16780366,
     "nodosQueCoincidieron": 1,
     "nodosConfigurados": 1,
     "contrato": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
@@ -124,7 +124,7 @@
    {
     "id": "morph",
     "nombre": "Morph",
-    "usdt0": 13182218,
+    "usdt0": 13182208,
     "nodosQueCoincidieron": 2,
     "nodosConfigurados": 2,
     "contrato": "0xe7cd86e13AC4309349F30B3435a9d337750fC82D",
@@ -133,7 +133,7 @@
    {
     "id": "tempo",
     "nombre": "Tempo",
-    "usdt0": 6942670,
+    "usdt0": 6942686,
     "nodosQueCoincidieron": 1,
     "nodosConfigurados": 1,
     "contrato": "0x20C00000000000000000000014f22CA97301EB73",
@@ -142,7 +142,7 @@
    {
     "id": "berachain",
     "nombre": "Berachain",
-    "usdt0": 6312401,
+    "usdt0": 6313299,
     "nodosQueCoincidieron": 1,
     "nodosConfigurados": 1,
     "contrato": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
@@ -151,7 +151,7 @@
    {
     "id": "megaeth",
     "nombre": "MegaETH",
-    "usdt0": 2249468,
+    "usdt0": 2248776,
     "nodosQueCoincidieron": 1,
     "nodosConfigurados": 1,
     "contrato": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
@@ -160,7 +160,7 @@
    {
     "id": "rootstock",
     "nombre": "Rootstock",
-    "usdt0": 1465144,
+    "usdt0": 1464134,
     "nodosQueCoincidieron": 2,
     "nodosConfigurados": 2,
     "contrato": "0x779dED0C9e1022225F8e0630b35A9B54Be713736",
@@ -169,7 +169,7 @@
    {
     "id": "sei",
     "nombre": "Sei",
-    "usdt0": 1388682,
+    "usdt0": 1388640,
     "nodosQueCoincidieron": 2,
     "nodosConfigurados": 2,
     "contrato": "0x9151434b16b9763660705744891fA906F660EcC5",
@@ -178,7 +178,7 @@
    {
     "id": "hedera",
     "nombre": "Hedera",
-    "usdt0": 76267,
+    "usdt0": 70710,
     "nodosQueCoincidieron": 1,
     "nodosConfigurados": 1,
     "contrato": "0x00000000000000000000000000000000009Ce723",
@@ -190,9 +190,9 @@
   "metodo": "cantidad total emitida del token USDT0 en cada red (totalSupply), leída hoy a los nodos públicos configurados, que tienen que coincidir"
  },
  "respaldo": {
-  "usdtEnElAdaptador": 3471659343,
-  "diferenciaUsd": 27574375,
-  "diferenciaPct": 0.794,
+  "usdtEnElAdaptador": 3453733543,
+  "diferenciaUsd": 26939582,
+  "diferenciaPct": 0.78,
   "adaptador": "0x6C96dE32CEa08842dcc4058c14d3aaAD7Fa41dee",
   "usdtEthereum": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
   "enlaceAdaptador": "https://etherscan.io/address/0x6C96dE32CEa08842dcc4058c14d3aaAD7Fa41dee",
@@ -201,7 +201,7 @@
   "nota": "No incluye Stellar, IOTA ni HyperCore, donde también hay USDT0 respaldado por este adaptador. Que haya más USDT guardado que USDT0 medido no es un faltante."
  },
  "vigilante": {
-  "generadoEn": "2026-12-07T17:55:55.063Z",
+  "generadoEn": "2026-12-07T23:53:06.936Z",
   "bloqueos": {
    "vigentesTotal": 65,
    "porRed": [
@@ -966,21 +966,179 @@
      "enlaceTx": "https://www.oklink.com/xlayer/tx/0x52efb57d0ec59cfbe57d72f68ecedfec5e255ad749bf1cce7e893dc3fa0f9ed1"
     }
    ],
-   "direccionesLeidasEn": "2026-12-07T18:06:58.746Z"
+   "direccionesLeidasEn": "2026-12-08T00:06:57.557Z"
   },
   "mensajes": {
    "ultimas24h": {
-    "total": 2808,
-    "entregados": 2756,
-    "enCurso": 52,
+    "total": 2947,
+    "entregados": 2918,
+    "enCurso": 29,
     "conProblema": 0
    },
-   "volumenUsd24h": 222907152,
+   "volumenUsd24h": 260971567,
    "rutasMayores": [
     {
+     "ruta": "plasma→ethereum",
+     "mensajes": 37,
+     "usd": 47292534,
+     "ejemplos": [
+      {
+       "guid": "0x3fc74c624c4edcfcff8fc85a5197f8a45814483f26a37bbfa51dc67f9b0b937b",
+       "estado": "DELIVERED",
+       "usd": 20000000,
+       "cuando": "2026-12-07T21:21:15.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x3fc74c624c4edcfcff8fc85a5197f8a45814483f26a37bbfa51dc67f9b0b937b",
+       "txOrigen": "0x8b8c70d90ab6092343393fa5d265a0496304efa63f68890e3cc05d267c6f3da9",
+       "enlaceTxOrigen": "https://plasmascan.to/tx/0x8b8c70d90ab6092343393fa5d265a0496304efa63f68890e3cc05d267c6f3da9"
+      },
+      {
+       "guid": "0xa6b9f59d86251f321548dad25fda209d3b2ac34c7bb4f417cf5ee1ebac9963bb",
+       "estado": "DELIVERED",
+       "usd": 2770000,
+       "cuando": "2026-12-07T18:57:51.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xa6b9f59d86251f321548dad25fda209d3b2ac34c7bb4f417cf5ee1ebac9963bb",
+       "txOrigen": "0x4315fc88bdc9b258bc1f1721165e66cce381925536cfa9a6a266e0bd55fa3b05",
+       "enlaceTxOrigen": "https://plasmascan.to/tx/0x4315fc88bdc9b258bc1f1721165e66cce381925536cfa9a6a266e0bd55fa3b05"
+      },
+      {
+       "guid": "0x5e87e822be56ba8a3722afa759f6d9c371bd4eff625c622481c70146b208bd7e",
+       "estado": "DELIVERED",
+       "usd": 2000000,
+       "cuando": "2026-12-07T03:06:41.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x5e87e822be56ba8a3722afa759f6d9c371bd4eff625c622481c70146b208bd7e",
+       "txOrigen": "0xef28fa5418f88bfdfcd3f40d3b6149bc77d92e4b3279c4b7afee310aba1a66ee",
+       "enlaceTxOrigen": "https://plasmascan.to/tx/0xef28fa5418f88bfdfcd3f40d3b6149bc77d92e4b3279c4b7afee310aba1a66ee"
+      },
+      {
+       "guid": "0xa63720f437f5196d9c214d8179c495cf86bbcc192e699f8210e5e16e5134efb5",
+       "estado": "DELIVERED",
+       "usd": 2000000,
+       "cuando": "2026-12-07T03:07:11.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xa63720f437f5196d9c214d8179c495cf86bbcc192e699f8210e5e16e5134efb5",
+       "txOrigen": "0xbf6804992445a7ef5c24859f7083a8940bd9cac43f7d1deaf5efe22be0e15c65",
+       "enlaceTxOrigen": "https://plasmascan.to/tx/0xbf6804992445a7ef5c24859f7083a8940bd9cac43f7d1deaf5efe22be0e15c65"
+      },
+      {
+       "guid": "0x29e64abc26a3cbfbd428137d7a0a4d9664b5acb6eedc0cf7cb9b845537221bdd",
+       "estado": "DELIVERED",
+       "usd": 2000000,
+       "cuando": "2026-12-07T16:06:41.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x29e64abc26a3cbfbd428137d7a0a4d9664b5acb6eedc0cf7cb9b845537221bdd",
+       "txOrigen": "0x7491a24f7466b58d6b212337b1853c62b4cc7a038e9d69df077a06f268f5f1fa",
+       "enlaceTxOrigen": "https://plasmascan.to/tx/0x7491a24f7466b58d6b212337b1853c62b4cc7a038e9d69df077a06f268f5f1fa"
+      },
+      {
+       "guid": "0x563c67efa2974ad8a288bb2bc14f21a365317775118f22224a071fb9103a641a",
+       "estado": "DELIVERED",
+       "usd": 2000000,
+       "cuando": "2026-12-07T16:07:11.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x563c67efa2974ad8a288bb2bc14f21a365317775118f22224a071fb9103a641a",
+       "txOrigen": "0x49b6a0d0c1d111b59e213814c951affb46ef0b056781bfb07cec42d36239afaf",
+       "enlaceTxOrigen": "https://plasmascan.to/tx/0x49b6a0d0c1d111b59e213814c951affb46ef0b056781bfb07cec42d36239afaf"
+      },
+      {
+       "guid": "0x6a0f768923ac2685cf23bdcd0a4e81e6ad47f1d8d9ee511e31f847792bdae503",
+       "estado": "DELIVERED",
+       "usd": 1917052,
+       "cuando": "2026-12-07T17:06:41.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x6a0f768923ac2685cf23bdcd0a4e81e6ad47f1d8d9ee511e31f847792bdae503",
+       "txOrigen": "0xd83b8c4997d244939bd108b58627e67e03d29bcd89c88dba606042f56049ef45",
+       "enlaceTxOrigen": "https://plasmascan.to/tx/0xd83b8c4997d244939bd108b58627e67e03d29bcd89c88dba606042f56049ef45"
+      },
+      {
+       "guid": "0xdf1c2e61f43d47e25c6bd5e12c7d108de990d0c2a9131593b748206ea00441a6",
+       "estado": "DELIVERED",
+       "usd": 1897474,
+       "cuando": "2026-12-07T22:06:41.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xdf1c2e61f43d47e25c6bd5e12c7d108de990d0c2a9131593b748206ea00441a6",
+       "txOrigen": "0x1ec7a5907078467d02fb4c6f012e7f82fc18c3f8b9fbc3feb671c41af34825a1",
+       "enlaceTxOrigen": "https://plasmascan.to/tx/0x1ec7a5907078467d02fb4c6f012e7f82fc18c3f8b9fbc3feb671c41af34825a1"
+      }
+     ]
+    },
+    {
+     "ruta": "tron→ethereum",
+     "mensajes": 276,
+     "usd": 38374051,
+     "ejemplos": [
+      {
+       "guid": "0x88ffda3b1db594e9142498dcdb959d81ea1839900ae01fa4820483e1a542aa48",
+       "estado": "DELIVERED",
+       "usd": 5005120,
+       "cuando": "2026-12-07T00:34:15.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x88ffda3b1db594e9142498dcdb959d81ea1839900ae01fa4820483e1a542aa48",
+       "txOrigen": "0x786e22d648f6baee23012350fad24b86a162654531b591d64370a30c9b5e9848",
+       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0x786e22d648f6baee23012350fad24b86a162654531b591d64370a30c9b5e9848"
+      },
+      {
+       "guid": "0x4b542b9acfad8542497d3fe8c5e54f8f50e4d6398cd8c7a45fdaa49c5e14bf3c",
+       "estado": "DELIVERED",
+       "usd": 2999100,
+       "cuando": "2026-12-07T00:30:39.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x4b542b9acfad8542497d3fe8c5e54f8f50e4d6398cd8c7a45fdaa49c5e14bf3c",
+       "txOrigen": "0xcb0fde2106124a127206d6776f51c241a41073de128036742921c7d3592d6a88",
+       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0xcb0fde2106124a127206d6776f51c241a41073de128036742921c7d3592d6a88"
+      },
+      {
+       "guid": "0xfe3d7e43b38257ba2e9da413a5c37f54b1ae978cc2976907310a53b22b924d70",
+       "estado": "DELIVERED",
+       "usd": 1999400,
+       "cuando": "2026-12-07T00:25:27.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xfe3d7e43b38257ba2e9da413a5c37f54b1ae978cc2976907310a53b22b924d70",
+       "txOrigen": "0x0e152f6d5de155d1b5d194492cf9683d78d2a0799ef40974fd54cafda23f18e0",
+       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0x0e152f6d5de155d1b5d194492cf9683d78d2a0799ef40974fd54cafda23f18e0"
+      },
+      {
+       "guid": "0xb4467b308c8c8590a9721aad5ee5b17dec9d1bcc50697bf888f875d171f76286",
+       "estado": "DELIVERED",
+       "usd": 979586,
+       "cuando": "2026-12-07T12:15:24.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xb4467b308c8c8590a9721aad5ee5b17dec9d1bcc50697bf888f875d171f76286",
+       "txOrigen": "0x77693dfa876484d3387dacc93b66131483459e63dcfc1de5a6586ea8d1de2944",
+       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0x77693dfa876484d3387dacc93b66131483459e63dcfc1de5a6586ea8d1de2944"
+      },
+      {
+       "guid": "0xb34e8a36279262eb2e7ae5dfeca150ef0c9d8d946a7002c7ff18ad6481c0830b",
+       "estado": "DELIVERED",
+       "usd": 502001,
+       "cuando": "2026-12-07T21:41:45.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xb34e8a36279262eb2e7ae5dfeca150ef0c9d8d946a7002c7ff18ad6481c0830b",
+       "txOrigen": "0xec2b7e6880717711afb5297ba179c5ec0eb6721adb8836e82b4a929dc8ed9882",
+       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0xec2b7e6880717711afb5297ba179c5ec0eb6721adb8836e82b4a929dc8ed9882"
+      },
+      {
+       "guid": "0x9a23b04893f2855d0135e5616f93edef5506c3b726a18cae57fbadc6409b28a0",
+       "estado": "DELIVERED",
+       "usd": 499850,
+       "cuando": "2026-12-07T09:39:48.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x9a23b04893f2855d0135e5616f93edef5506c3b726a18cae57fbadc6409b28a0",
+       "txOrigen": "0x16642fb07874b74a0805e7a90ab02738493815374bcd3540b14b35d100979fa5",
+       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0x16642fb07874b74a0805e7a90ab02738493815374bcd3540b14b35d100979fa5"
+      },
+      {
+       "guid": "0x2cfd0c8319ed69a1642022bfff85cc55eea578a7896fcb731232b410a070cd01",
+       "estado": "DELIVERED",
+       "usd": 499850,
+       "cuando": "2026-12-07T09:59:48.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x2cfd0c8319ed69a1642022bfff85cc55eea578a7896fcb731232b410a070cd01",
+       "txOrigen": "0xb6e3c5efab1920a1c805eee38603a192ea4c654272dc5ee7ea96583a5ab4a574",
+       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0xb6e3c5efab1920a1c805eee38603a192ea4c654272dc5ee7ea96583a5ab4a574"
+      },
+      {
+       "guid": "0xa6dd7f4c5825ce6d15ae9d5ba12cc77c231f79a15c1cf3462ab7f9abbc4c516a",
+       "estado": "DELIVERED",
+       "usd": 499850,
+       "cuando": "2026-12-07T10:11:54.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xa6dd7f4c5825ce6d15ae9d5ba12cc77c231f79a15c1cf3462ab7f9abbc4c516a",
+       "txOrigen": "0xac4460a75dd1911a3de52658140b3c9ea0cebfc5110585ca221265977b421891",
+       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0xac4460a75dd1911a3de52658140b3c9ea0cebfc5110585ca221265977b421891"
+      }
+     ]
+    },
+    {
      "ruta": "ethereum→tron",
-     "mensajes": 537,
-     "usd": 31458551,
+     "mensajes": 585,
+     "usd": 34233944,
      "ejemplos": [
       {
        "guid": "0xc16bf11f148ee70c559a8f50d8e4501d14a0346ecdd300419897753c75f282c8",
@@ -990,6 +1148,15 @@
        "enlace": "https://layerzeroscan.com/tx/0xc16bf11f148ee70c559a8f50d8e4501d14a0346ecdd300419897753c75f282c8",
        "txOrigen": "0xa00ddae587d92a4e44f4f0be29982402c14fa1896e50b1d429e2cb05f6b9a0c8",
        "enlaceTxOrigen": "https://etherscan.io/tx/0xa00ddae587d92a4e44f4f0be29982402c14fa1896e50b1d429e2cb05f6b9a0c8"
+      },
+      {
+       "guid": "0x0827be11c9d61ebfabb4515f030dd69f1ec52e2edfc4f0041900619a87e76854",
+       "estado": "DELIVERED",
+       "usd": 594771,
+       "cuando": "2026-12-07T22:43:11.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x0827be11c9d61ebfabb4515f030dd69f1ec52e2edfc4f0041900619a87e76854",
+       "txOrigen": "0xf129d5902f71ebff33cdf9250b29efca37339df7fb71900590aee07e1254353c",
+       "enlaceTxOrigen": "https://etherscan.io/tx/0xf129d5902f71ebff33cdf9250b29efca37339df7fb71900590aee07e1254353c"
       },
       {
        "guid": "0x7bef23c7fe633972dd9fb74cfa45b6881baf6c4e9d9a2fb751e4f772bff9405b",
@@ -1044,180 +1211,13 @@
        "enlace": "https://layerzeroscan.com/tx/0x6b00b3918fe6a41f92ee0356a46a2c48a19301b6f26284770a01f0ae9dc64735",
        "txOrigen": "0x9f44763d1d6fdc1c5142f918560c9782bdacf22f19f54c6535b63c8632778c8f",
        "enlaceTxOrigen": "https://etherscan.io/tx/0x9f44763d1d6fdc1c5142f918560c9782bdacf22f19f54c6535b63c8632778c8f"
-      },
-      {
-       "guid": "0x1f195e9f48865742ed9bca1a330ef148a31f2139275964fb53984c76d7a15754",
-       "estado": "DELIVERED",
-       "usd": 318385,
-       "cuando": "2026-12-06T19:37:59.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x1f195e9f48865742ed9bca1a330ef148a31f2139275964fb53984c76d7a15754",
-       "txOrigen": "0xdc87d24ce2d1bae4bc05c0be723a6d2db76acb1796c0dec432a25602a6e422a1",
-       "enlaceTxOrigen": "https://etherscan.io/tx/0xdc87d24ce2d1bae4bc05c0be723a6d2db76acb1796c0dec432a25602a6e422a1"
-      }
-     ]
-    },
-    {
-     "ruta": "tron→ethereum",
-     "mensajes": 223,
-     "usd": 30447843,
-     "ejemplos": [
-      {
-       "guid": "0x88ffda3b1db594e9142498dcdb959d81ea1839900ae01fa4820483e1a542aa48",
-       "estado": "DELIVERED",
-       "usd": 5005120,
-       "cuando": "2026-12-07T00:34:15.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x88ffda3b1db594e9142498dcdb959d81ea1839900ae01fa4820483e1a542aa48",
-       "txOrigen": "0x786e22d648f6baee23012350fad24b86a162654531b591d64370a30c9b5e9848",
-       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0x786e22d648f6baee23012350fad24b86a162654531b591d64370a30c9b5e9848"
-      },
-      {
-       "guid": "0x4b542b9acfad8542497d3fe8c5e54f8f50e4d6398cd8c7a45fdaa49c5e14bf3c",
-       "estado": "DELIVERED",
-       "usd": 2999100,
-       "cuando": "2026-12-07T00:30:39.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x4b542b9acfad8542497d3fe8c5e54f8f50e4d6398cd8c7a45fdaa49c5e14bf3c",
-       "txOrigen": "0xcb0fde2106124a127206d6776f51c241a41073de128036742921c7d3592d6a88",
-       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0xcb0fde2106124a127206d6776f51c241a41073de128036742921c7d3592d6a88"
-      },
-      {
-       "guid": "0xfe3d7e43b38257ba2e9da413a5c37f54b1ae978cc2976907310a53b22b924d70",
-       "estado": "DELIVERED",
-       "usd": 1999400,
-       "cuando": "2026-12-07T00:25:27.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0xfe3d7e43b38257ba2e9da413a5c37f54b1ae978cc2976907310a53b22b924d70",
-       "txOrigen": "0x0e152f6d5de155d1b5d194492cf9683d78d2a0799ef40974fd54cafda23f18e0",
-       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0x0e152f6d5de155d1b5d194492cf9683d78d2a0799ef40974fd54cafda23f18e0"
-      },
-      {
-       "guid": "0xb4467b308c8c8590a9721aad5ee5b17dec9d1bcc50697bf888f875d171f76286",
-       "estado": "DELIVERED",
-       "usd": 979586,
-       "cuando": "2026-12-07T12:15:24.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0xb4467b308c8c8590a9721aad5ee5b17dec9d1bcc50697bf888f875d171f76286",
-       "txOrigen": "0x77693dfa876484d3387dacc93b66131483459e63dcfc1de5a6586ea8d1de2944",
-       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0x77693dfa876484d3387dacc93b66131483459e63dcfc1de5a6586ea8d1de2944"
-      },
-      {
-       "guid": "0x9a23b04893f2855d0135e5616f93edef5506c3b726a18cae57fbadc6409b28a0",
-       "estado": "DELIVERED",
-       "usd": 499850,
-       "cuando": "2026-12-07T09:39:48.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x9a23b04893f2855d0135e5616f93edef5506c3b726a18cae57fbadc6409b28a0",
-       "txOrigen": "0x16642fb07874b74a0805e7a90ab02738493815374bcd3540b14b35d100979fa5",
-       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0x16642fb07874b74a0805e7a90ab02738493815374bcd3540b14b35d100979fa5"
-      },
-      {
-       "guid": "0x2cfd0c8319ed69a1642022bfff85cc55eea578a7896fcb731232b410a070cd01",
-       "estado": "DELIVERED",
-       "usd": 499850,
-       "cuando": "2026-12-07T09:59:48.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x2cfd0c8319ed69a1642022bfff85cc55eea578a7896fcb731232b410a070cd01",
-       "txOrigen": "0xb6e3c5efab1920a1c805eee38603a192ea4c654272dc5ee7ea96583a5ab4a574",
-       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0xb6e3c5efab1920a1c805eee38603a192ea4c654272dc5ee7ea96583a5ab4a574"
-      },
-      {
-       "guid": "0xa6dd7f4c5825ce6d15ae9d5ba12cc77c231f79a15c1cf3462ab7f9abbc4c516a",
-       "estado": "DELIVERED",
-       "usd": 499850,
-       "cuando": "2026-12-07T10:11:54.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0xa6dd7f4c5825ce6d15ae9d5ba12cc77c231f79a15c1cf3462ab7f9abbc4c516a",
-       "txOrigen": "0xac4460a75dd1911a3de52658140b3c9ea0cebfc5110585ca221265977b421891",
-       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0xac4460a75dd1911a3de52658140b3c9ea0cebfc5110585ca221265977b421891"
-      },
-      {
-       "guid": "0x5e5ee252305f1c7ffd6eabea5b15af6250248e438462e9d8d1833308ae8fc4ff",
-       "estado": "DELIVERED",
-       "usd": 499500,
-       "cuando": "2026-12-07T10:23:03.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x5e5ee252305f1c7ffd6eabea5b15af6250248e438462e9d8d1833308ae8fc4ff",
-       "txOrigen": "0x55c41cd541b07e8663d11b43812f3916637f38a239a2865c7aa2649df6a49373",
-       "enlaceTxOrigen": "https://tronscan.org/#/transaction/0x55c41cd541b07e8663d11b43812f3916637f38a239a2865c7aa2649df6a49373"
-      }
-     ]
-    },
-    {
-     "ruta": "ethereum→plasma",
-     "mensajes": 39,
-     "usd": 27299846,
-     "ejemplos": [
-      {
-       "guid": "0xa3456c4ff44406d8ded9dfc3fb802a864b3517fb44d3346948df20f5f57f5453",
-       "estado": "DELIVERED",
-       "usd": 5823006,
-       "cuando": "2026-12-07T09:11:35.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0xa3456c4ff44406d8ded9dfc3fb802a864b3517fb44d3346948df20f5f57f5453",
-       "txOrigen": "0x6765ff457ee6a64960c23cbb73668ced5fc416d6a6a9674c3bdddf92ac8ea575",
-       "enlaceTxOrigen": "https://etherscan.io/tx/0x6765ff457ee6a64960c23cbb73668ced5fc416d6a6a9674c3bdddf92ac8ea575"
-      },
-      {
-       "guid": "0xf8a74c5055b1be4ad353c642c74f0bf1d0238bfae10c9206afaa12f5a14c0b92",
-       "estado": "DELIVERED",
-       "usd": 5753599,
-       "cuando": "2026-12-07T10:39:47.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0xf8a74c5055b1be4ad353c642c74f0bf1d0238bfae10c9206afaa12f5a14c0b92",
-       "txOrigen": "0x501c3947a7d2bb6fe4f8bc406c1dc07101b4716c366c200cb7b650f10ed59d93",
-       "enlaceTxOrigen": "https://etherscan.io/tx/0x501c3947a7d2bb6fe4f8bc406c1dc07101b4716c366c200cb7b650f10ed59d93"
-      },
-      {
-       "guid": "0xaab4bd15fb4b74e456cae5eda312983b1278b65f12e3200a5537b1d58e69fff0",
-       "estado": "DELIVERED",
-       "usd": 2841589,
-       "cuando": "2026-12-07T11:07:23.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0xaab4bd15fb4b74e456cae5eda312983b1278b65f12e3200a5537b1d58e69fff0",
-       "txOrigen": "0x65d171228bdcb8331a91fd41cab224fb753ef5ce1418cd997643021bf010a76b",
-       "enlaceTxOrigen": "https://etherscan.io/tx/0x65d171228bdcb8331a91fd41cab224fb753ef5ce1418cd997643021bf010a76b"
-      },
-      {
-       "guid": "0x6d185dfd0d47fda2f233b8b161141e8909d962ed4330691f9e14d5092cac7b53",
-       "estado": "DELIVERED",
-       "usd": 2000000,
-       "cuando": "2026-12-06T23:37:11.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x6d185dfd0d47fda2f233b8b161141e8909d962ed4330691f9e14d5092cac7b53",
-       "txOrigen": "0x084613f3df1de299f924e4627f4dbf42b572ea936f971dd4245c4d257b95ec2d",
-       "enlaceTxOrigen": "https://etherscan.io/tx/0x084613f3df1de299f924e4627f4dbf42b572ea936f971dd4245c4d257b95ec2d"
-      },
-      {
-       "guid": "0x1831bed2769ce2fd51c8c8a22e5f414c2ff865b7d9828a033edd01a4e0a6c0c2",
-       "estado": "DELIVERED",
-       "usd": 2000000,
-       "cuando": "2026-12-07T12:07:11.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x1831bed2769ce2fd51c8c8a22e5f414c2ff865b7d9828a033edd01a4e0a6c0c2",
-       "txOrigen": "0x2482a8d941f5e39a81b3dd35a3bfa470287f47c0917fce932e96432a7bac500f",
-       "enlaceTxOrigen": "https://etherscan.io/tx/0x2482a8d941f5e39a81b3dd35a3bfa470287f47c0917fce932e96432a7bac500f"
-      },
-      {
-       "guid": "0xaa91a6c6dcf83b2e34959afb57d64be271c35efbd1502c46543eb1ddfbe1660f",
-       "estado": "DELIVERED",
-       "usd": 1847071,
-       "cuando": "2026-12-07T10:07:11.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0xaa91a6c6dcf83b2e34959afb57d64be271c35efbd1502c46543eb1ddfbe1660f",
-       "txOrigen": "0x3a368b230f563da50b6f0162ddb9a0dd661083690870f6c26ce102efd087c9c9",
-       "enlaceTxOrigen": "https://etherscan.io/tx/0x3a368b230f563da50b6f0162ddb9a0dd661083690870f6c26ce102efd087c9c9"
-      },
-      {
-       "guid": "0x7cdd576abb2eb8d5630c4d386b1833f647dec2dd4863dae4821584e58e4f5d17",
-       "estado": "DELIVERED",
-       "usd": 1771872,
-       "cuando": "2026-12-06T21:36:35.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x7cdd576abb2eb8d5630c4d386b1833f647dec2dd4863dae4821584e58e4f5d17",
-       "txOrigen": "0x5138e337d7943ea48d3a15b95d7cec0265f9d3500035f7feb39faaba92c1d5ba",
-       "enlaceTxOrigen": "https://etherscan.io/tx/0x5138e337d7943ea48d3a15b95d7cec0265f9d3500035f7feb39faaba92c1d5ba"
-      },
-      {
-       "guid": "0xc3397618641999ee0d55f6e0dc6e760940ed021969f4b627793083ffcb2420cb",
-       "estado": "DELIVERED",
-       "usd": 1644955,
-       "cuando": "2026-12-07T08:09:35.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0xc3397618641999ee0d55f6e0dc6e760940ed021969f4b627793083ffcb2420cb",
-       "txOrigen": "0x6c305821f264a7003f47e72ebb4acaa670b45ae48137fd568256d47bc07642f6",
-       "enlaceTxOrigen": "https://etherscan.io/tx/0x6c305821f264a7003f47e72ebb4acaa670b45ae48137fd568256d47bc07642f6"
       }
      ]
     },
     {
      "ruta": "xlayer→ethereum",
-     "mensajes": 23,
-     "usd": 25577142,
+     "mensajes": 25,
+     "usd": 25580376,
      "ejemplos": [
       {
        "guid": "0x5ff03edba260580fddfc45e2b12a83800f67e7aced833940526d58103e06d160",
@@ -1294,81 +1294,81 @@
      ]
     },
     {
-     "ruta": "plasma→ethereum",
-     "mensajes": 33,
-     "usd": 19730256,
+     "ruta": "ethereum→plasma",
+     "mensajes": 22,
+     "usd": 22252894,
      "ejemplos": [
       {
-       "guid": "0x5e87e822be56ba8a3722afa759f6d9c371bd4eff625c622481c70146b208bd7e",
+       "guid": "0xa3456c4ff44406d8ded9dfc3fb802a864b3517fb44d3346948df20f5f57f5453",
+       "estado": "DELIVERED",
+       "usd": 5823006,
+       "cuando": "2026-12-07T09:11:35.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xa3456c4ff44406d8ded9dfc3fb802a864b3517fb44d3346948df20f5f57f5453",
+       "txOrigen": "0x6765ff457ee6a64960c23cbb73668ced5fc416d6a6a9674c3bdddf92ac8ea575",
+       "enlaceTxOrigen": "https://etherscan.io/tx/0x6765ff457ee6a64960c23cbb73668ced5fc416d6a6a9674c3bdddf92ac8ea575"
+      },
+      {
+       "guid": "0xf8a74c5055b1be4ad353c642c74f0bf1d0238bfae10c9206afaa12f5a14c0b92",
+       "estado": "DELIVERED",
+       "usd": 5753599,
+       "cuando": "2026-12-07T10:39:47.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xf8a74c5055b1be4ad353c642c74f0bf1d0238bfae10c9206afaa12f5a14c0b92",
+       "txOrigen": "0x501c3947a7d2bb6fe4f8bc406c1dc07101b4716c366c200cb7b650f10ed59d93",
+       "enlaceTxOrigen": "https://etherscan.io/tx/0x501c3947a7d2bb6fe4f8bc406c1dc07101b4716c366c200cb7b650f10ed59d93"
+      },
+      {
+       "guid": "0xaab4bd15fb4b74e456cae5eda312983b1278b65f12e3200a5537b1d58e69fff0",
+       "estado": "DELIVERED",
+       "usd": 2841589,
+       "cuando": "2026-12-07T11:07:23.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xaab4bd15fb4b74e456cae5eda312983b1278b65f12e3200a5537b1d58e69fff0",
+       "txOrigen": "0x65d171228bdcb8331a91fd41cab224fb753ef5ce1418cd997643021bf010a76b",
+       "enlaceTxOrigen": "https://etherscan.io/tx/0x65d171228bdcb8331a91fd41cab224fb753ef5ce1418cd997643021bf010a76b"
+      },
+      {
+       "guid": "0x1831bed2769ce2fd51c8c8a22e5f414c2ff865b7d9828a033edd01a4e0a6c0c2",
        "estado": "DELIVERED",
        "usd": 2000000,
-       "cuando": "2026-12-07T03:06:41.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x5e87e822be56ba8a3722afa759f6d9c371bd4eff625c622481c70146b208bd7e",
-       "txOrigen": "0xef28fa5418f88bfdfcd3f40d3b6149bc77d92e4b3279c4b7afee310aba1a66ee",
-       "enlaceTxOrigen": "https://plasmascan.to/tx/0xef28fa5418f88bfdfcd3f40d3b6149bc77d92e4b3279c4b7afee310aba1a66ee"
+       "cuando": "2026-12-07T12:07:11.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x1831bed2769ce2fd51c8c8a22e5f414c2ff865b7d9828a033edd01a4e0a6c0c2",
+       "txOrigen": "0x2482a8d941f5e39a81b3dd35a3bfa470287f47c0917fce932e96432a7bac500f",
+       "enlaceTxOrigen": "https://etherscan.io/tx/0x2482a8d941f5e39a81b3dd35a3bfa470287f47c0917fce932e96432a7bac500f"
       },
       {
-       "guid": "0xa63720f437f5196d9c214d8179c495cf86bbcc192e699f8210e5e16e5134efb5",
+       "guid": "0xaa91a6c6dcf83b2e34959afb57d64be271c35efbd1502c46543eb1ddfbe1660f",
        "estado": "DELIVERED",
-       "usd": 2000000,
-       "cuando": "2026-12-07T03:07:11.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0xa63720f437f5196d9c214d8179c495cf86bbcc192e699f8210e5e16e5134efb5",
-       "txOrigen": "0xbf6804992445a7ef5c24859f7083a8940bd9cac43f7d1deaf5efe22be0e15c65",
-       "enlaceTxOrigen": "https://plasmascan.to/tx/0xbf6804992445a7ef5c24859f7083a8940bd9cac43f7d1deaf5efe22be0e15c65"
+       "usd": 1847071,
+       "cuando": "2026-12-07T10:07:11.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xaa91a6c6dcf83b2e34959afb57d64be271c35efbd1502c46543eb1ddfbe1660f",
+       "txOrigen": "0x3a368b230f563da50b6f0162ddb9a0dd661083690870f6c26ce102efd087c9c9",
+       "enlaceTxOrigen": "https://etherscan.io/tx/0x3a368b230f563da50b6f0162ddb9a0dd661083690870f6c26ce102efd087c9c9"
       },
       {
-       "guid": "0x29e64abc26a3cbfbd428137d7a0a4d9664b5acb6eedc0cf7cb9b845537221bdd",
+       "guid": "0xc3397618641999ee0d55f6e0dc6e760940ed021969f4b627793083ffcb2420cb",
        "estado": "DELIVERED",
-       "usd": 2000000,
-       "cuando": "2026-12-07T16:06:41.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x29e64abc26a3cbfbd428137d7a0a4d9664b5acb6eedc0cf7cb9b845537221bdd",
-       "txOrigen": "0x7491a24f7466b58d6b212337b1853c62b4cc7a038e9d69df077a06f268f5f1fa",
-       "enlaceTxOrigen": "https://plasmascan.to/tx/0x7491a24f7466b58d6b212337b1853c62b4cc7a038e9d69df077a06f268f5f1fa"
+       "usd": 1644955,
+       "cuando": "2026-12-07T08:09:35.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xc3397618641999ee0d55f6e0dc6e760940ed021969f4b627793083ffcb2420cb",
+       "txOrigen": "0x6c305821f264a7003f47e72ebb4acaa670b45ae48137fd568256d47bc07642f6",
+       "enlaceTxOrigen": "https://etherscan.io/tx/0x6c305821f264a7003f47e72ebb4acaa670b45ae48137fd568256d47bc07642f6"
       },
       {
-       "guid": "0x563c67efa2974ad8a288bb2bc14f21a365317775118f22224a071fb9103a641a",
+       "guid": "0xa3480bcfdfacb29848a0b57f4b4e3149bd1770000f12c51dbf5f5a539ae9009a",
        "estado": "DELIVERED",
-       "usd": 2000000,
-       "cuando": "2026-12-07T16:07:11.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x563c67efa2974ad8a288bb2bc14f21a365317775118f22224a071fb9103a641a",
-       "txOrigen": "0x49b6a0d0c1d111b59e213814c951affb46ef0b056781bfb07cec42d36239afaf",
-       "enlaceTxOrigen": "https://plasmascan.to/tx/0x49b6a0d0c1d111b59e213814c951affb46ef0b056781bfb07cec42d36239afaf"
+       "usd": 1099876,
+       "cuando": "2026-12-07T21:48:47.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0xa3480bcfdfacb29848a0b57f4b4e3149bd1770000f12c51dbf5f5a539ae9009a",
+       "txOrigen": "0x794f3c9fdffe0c29d7ea1cf82d42aae85b8eda547d2be2cf3254a812454d1cfd",
+       "enlaceTxOrigen": "https://etherscan.io/tx/0x794f3c9fdffe0c29d7ea1cf82d42aae85b8eda547d2be2cf3254a812454d1cfd"
       },
       {
-       "guid": "0x6a0f768923ac2685cf23bdcd0a4e81e6ad47f1d8d9ee511e31f847792bdae503",
+       "guid": "0x85fef8826b33588b62d49199f7e0a911ec1d4c3bab375e79bd9564ec3deede9c",
        "estado": "DELIVERED",
-       "usd": 1917052,
-       "cuando": "2026-12-07T17:06:41.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x6a0f768923ac2685cf23bdcd0a4e81e6ad47f1d8d9ee511e31f847792bdae503",
-       "txOrigen": "0xd83b8c4997d244939bd108b58627e67e03d29bcd89c88dba606042f56049ef45",
-       "enlaceTxOrigen": "https://plasmascan.to/tx/0xd83b8c4997d244939bd108b58627e67e03d29bcd89c88dba606042f56049ef45"
-      },
-      {
-       "guid": "0xa5b8b15d37bfd320bf5035d9bbc167838921aaf342ac2b8239a59016afb1d33d",
-       "estado": "DELIVERED",
-       "usd": 1700000,
-       "cuando": "2026-12-07T15:44:22.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0xa5b8b15d37bfd320bf5035d9bbc167838921aaf342ac2b8239a59016afb1d33d",
-       "txOrigen": "0x722bd48850e5bc5b0b181b374771bcd75972828774b47d0935a0591e9c5ebdd4",
-       "enlaceTxOrigen": "https://plasmascan.to/tx/0x722bd48850e5bc5b0b181b374771bcd75972828774b47d0935a0591e9c5ebdd4"
-      },
-      {
-       "guid": "0xc6ae2a9bc157482b842bde8a4d7ad370db218997306a3496629b4bb04ca99147",
-       "estado": "DELIVERED",
-       "usd": 1204249,
-       "cuando": "2026-12-07T09:33:03.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0xc6ae2a9bc157482b842bde8a4d7ad370db218997306a3496629b4bb04ca99147",
-       "txOrigen": "0xf94016a76306f07494c6832fae20a8c9a319efd670404b4c791c762dfa4d32e7",
-       "enlaceTxOrigen": "https://plasmascan.to/tx/0xf94016a76306f07494c6832fae20a8c9a319efd670404b4c791c762dfa4d32e7"
-      },
-      {
-       "guid": "0x30da02b76c4b06aae46ad05a9545a30d419132658fe60ee7d4f03bf704a6171b",
-       "estado": "DELIVERED",
-       "usd": 1200000,
-       "cuando": "2026-12-07T13:59:02.000Z",
-       "enlace": "https://layerzeroscan.com/tx/0x30da02b76c4b06aae46ad05a9545a30d419132658fe60ee7d4f03bf704a6171b",
-       "txOrigen": "0x742431478e111360bdbcdf0567bf4b92c8fbacad838ee9e5a890027a9494bdb9",
-       "enlaceTxOrigen": "https://plasmascan.to/tx/0x742431478e111360bdbcdf0567bf4b92c8fbacad838ee9e5a890027a9494bdb9"
+       "usd": 500000,
+       "cuando": "2026-12-07T19:41:59.000Z",
+       "enlace": "https://layerzeroscan.com/tx/0x85fef8826b33588b62d49199f7e0a911ec1d4c3bab375e79bd9564ec3deede9c",
+       "txOrigen": "0x15766dc213cd9c9a0bad01b2d9a73ab9ffb6e9b73552c58b9a4ec75fd3c9f915",
+       "enlaceTxOrigen": "https://etherscan.io/tx/0x15766dc213cd9c9a0bad01b2d9a73ab9ffb6e9b73552c58b9a4ec75fd3c9f915"
       }
      ]
     }
@@ -1378,7 +1378,7 @@
      "guid": "0x3e67ad4341c8dade5c3fd3dfcbd306f2b8563c197f526445c349480f67bf8277",
      "ruta": "tron→ethereum",
      "estado": "INFLIGHT",
-     "horas": 926.8,
+     "horas": 932.8,
      "usd": 1000,
      "enlace": "https://layerzeroscan.com/tx/0x3e67ad4341c8dade5c3fd3dfcbd306f2b8563c197f526445c349480f67bf8277"
     },
@@ -1386,7 +1386,7 @@
      "guid": "0x595f45b6f66df5ddedaf46799cb14c6c8fd8d7ef810a3c90b1e3cdb5eab0def7",
      "ruta": "tron→ethereum",
      "estado": "INFLIGHT",
-     "horas": 926.8,
+     "horas": 932.7,
      "usd": 999,
      "enlace": "https://layerzeroscan.com/tx/0x595f45b6f66df5ddedaf46799cb14c6c8fd8d7ef810a3c90b1e3cdb5eab0def7"
     },
@@ -1394,7 +1394,7 @@
      "guid": "0xb89e0f0bf5967d11b5b951cf1d46b942692f9a38fc9ac18d181864df023a311a",
      "ruta": "tron→arbitrum",
      "estado": "INFLIGHT",
-     "horas": 907.5,
+     "horas": 913.5,
      "usd": 337,
      "enlace": "https://layerzeroscan.com/tx/0xb89e0f0bf5967d11b5b951cf1d46b942692f9a38fc9ac18d181864df023a311a"
     },
@@ -1402,7 +1402,7 @@
      "guid": "0x42f2bb815884fd7571b5b58a49242bd4da8388e8b937f2d29b6ddade0c7042ae",
      "ruta": "ethereum→tron",
      "estado": "INFLIGHT",
-     "horas": 803.4,
+     "horas": 809.3,
      "usd": 1000,
      "enlace": "https://layerzeroscan.com/tx/0x42f2bb815884fd7571b5b58a49242bd4da8388e8b937f2d29b6ddade0c7042ae"
     },
@@ -1410,72 +1410,72 @@
      "guid": "0x40c21f689e5241eeae291bca2456ae41236fbad447bc689ea4b07c0b16518acf",
      "ruta": "ton→solana",
      "estado": "INFLIGHT",
-     "horas": 17.2,
+     "horas": 23.1,
      "usd": null,
      "enlace": "https://layerzeroscan.com/tx/0x40c21f689e5241eeae291bca2456ae41236fbad447bc689ea4b07c0b16518acf"
-    },
-    {
-     "guid": "0xe7ae747e7ac97d75dbd14336f631fd5efde97f497940451ee2105d57af565fee",
-     "ruta": "hyperevm→ethereum",
-     "estado": "INFLIGHT",
-     "horas": 11.1,
-     "usd": 5039,
-     "enlace": "https://layerzeroscan.com/tx/0xe7ae747e7ac97d75dbd14336f631fd5efde97f497940451ee2105d57af565fee"
     },
     {
      "guid": "0x2a2310783a2233bd439a93946bd6898ef5af033195591f33cb08936d1c34258c",
      "ruta": "ton→ethereum",
      "estado": "INFLIGHT",
-     "horas": 10.8,
+     "horas": 16.8,
      "usd": 1200,
      "enlace": "https://layerzeroscan.com/tx/0x2a2310783a2233bd439a93946bd6898ef5af033195591f33cb08936d1c34258c"
-    },
-    {
-     "guid": "0x6f99d0a40a1ef5ef99e459683c958a798f32c8e68e14ea5263ef637bd0116c07",
-     "ruta": "hyperevm→ethereum",
-     "estado": "INFLIGHT",
-     "horas": 9.8,
-     "usd": 10751,
-     "enlace": "https://layerzeroscan.com/tx/0x6f99d0a40a1ef5ef99e459683c958a798f32c8e68e14ea5263ef637bd0116c07"
-    },
-    {
-     "guid": "0x354fac82ea8e10ceb9e1b0485a413b28d74e12fe2a33222f9438929b7a6f1160",
-     "ruta": "hyperevm→ethereum",
-     "estado": "INFLIGHT",
-     "horas": 9.1,
-     "usd": 6845,
-     "enlace": "https://layerzeroscan.com/tx/0x354fac82ea8e10ceb9e1b0485a413b28d74e12fe2a33222f9438929b7a6f1160"
     },
     {
      "guid": "0x5f02924bc5f79a910ce06162a72275085e2176e5d4a29fecebd25d2511c7a92f",
      "ruta": "ton→ethereum",
      "estado": "INFLIGHT",
-     "horas": 8.9,
+     "horas": 14.9,
      "usd": 1,
      "enlace": "https://layerzeroscan.com/tx/0x5f02924bc5f79a910ce06162a72275085e2176e5d4a29fecebd25d2511c7a92f"
-    },
-    {
-     "guid": "0x94c546238a3161441377f03b56b5722ea12e7e484cc7942d29adac95e36c8c5a",
-     "ruta": "hyperevm→polygon",
-     "estado": "INFLIGHT",
-     "horas": 8.8,
-     "usd": 50982,
-     "enlace": "https://layerzeroscan.com/tx/0x94c546238a3161441377f03b56b5722ea12e7e484cc7942d29adac95e36c8c5a"
     },
     {
      "guid": "0x027f5bcd5f1457bae993d1e8ba50123a31c876ccbdeedf0b125118c99e465a56",
      "ruta": "ton→ethereum",
      "estado": "INFLIGHT",
-     "horas": 8.6,
+     "horas": 14.6,
      "usd": null,
      "enlace": "https://layerzeroscan.com/tx/0x027f5bcd5f1457bae993d1e8ba50123a31c876ccbdeedf0b125118c99e465a56"
+    },
+    {
+     "guid": "0x74f1713921a66dde3a5c8c5cad12c7e31c456509a494377e0b8669db59a96c31",
+     "ruta": "ton→arbitrum",
+     "estado": "INFLIGHT",
+     "horas": 12.7,
+     "usd": null,
+     "enlace": "https://layerzeroscan.com/tx/0x74f1713921a66dde3a5c8c5cad12c7e31c456509a494377e0b8669db59a96c31"
+    },
+    {
+     "guid": "0xf453234282857a1e89412efd98d8c897250d00f005f66c09f2d9f8b674b6da54",
+     "ruta": "hyperevm→ethereum",
+     "estado": "INFLIGHT",
+     "horas": 11.7,
+     "usd": 10,
+     "enlace": "https://layerzeroscan.com/tx/0xf453234282857a1e89412efd98d8c897250d00f005f66c09f2d9f8b674b6da54"
+    },
+    {
+     "guid": "0xf1c7f3e901426d1d31a89ee70235a5d4ead664d826201589feef4d0f8c152234",
+     "ruta": "hyperevm→ethereum",
+     "estado": "INFLIGHT",
+     "horas": 11.5,
+     "usd": 276823,
+     "enlace": "https://layerzeroscan.com/tx/0xf1c7f3e901426d1d31a89ee70235a5d4ead664d826201589feef4d0f8c152234"
+    },
+    {
+     "guid": "0x52b76592851854e5ecd2987390749ff56755e39de650b259babaa746d23574e0",
+     "ruta": "hyperevm→ethereum",
+     "estado": "INFLIGHT",
+     "horas": 10.6,
+     "usd": 7911,
+     "enlace": "https://layerzeroscan.com/tx/0x52b76592851854e5ecd2987390749ff56755e39de650b259babaa746d23574e0"
     }
    ],
    "fuente": "https://layerzeroscan.com",
-   "enCursoAhora": 67,
+   "enCursoAhora": 43,
    "masAntiguoEnCurso": {
     "ruta": "tron→ethereum",
-    "horas": 926.8
+    "horas": 932.8
    },
    "atascadosNuevos24h": 8
   },
@@ -1490,10 +1490,10 @@
   "cuadreConVigilante": {
    "circulacionPct": null,
    "vigilanteSinTotalCompleto": true,
-   "adaptadorPct": 0
+   "adaptadorPct": -0.52
   },
   "libroDelVigilante": {
-   "lineas": 25435,
+   "lineas": 25469,
    "huellasMalas": 0,
    "ilegibles": 0,
    "numerosQueFaltan": 0,
