@@ -95,16 +95,36 @@
   const cuentaBox = el('div', { class: 'panel jlp-cuenta-box' });
   const hex20 = new Map();
   async function dirHex(a) { if (!hex20.has(a)) hex20.set(a, await window.USDT.tronAHex20(a)); return hex20.get(a); }
+  // TronGrid sin clave rechaza las consultas enviadas en lista (contesta 429 aunque la lista lleve una sola), así que todos los mercados se preguntan en
+  // UNA consulta a través de Multicall3, un contrato público y verificado que solo reenvía lecturas: https://tronscan.org/#/contract/TEazPvZwDjDtFeJupyo7QunvnrnUjPH8ED
+  const MULTICALL = 'TEazPvZwDjDtFeJupyo7QunvnrnUjPH8ED';
+  const n64 = (n) => n.toString(16).padStart(64, '0');
+  // respuesta de aggregate3, una pareja (correcta, datos) por lectura: devuelve los datos de cada una ('' si falló) o null si la respuesta no está completa
+  function desagregar(hex, cuantas) {
+    const num = (o) => { const t = hex.slice(o * 2, o * 2 + 64); return t.length === 64 ? Number(BigInt('0x' + t)) : NaN; };
+    const base = num(0); if (num(base) !== cuantas) return null;
+    const ini = base + 32; const out = [];
+    for (let i = 0; i < cuantas; i++) {
+      const e = ini + num(ini + i * 32), ok = num(e) === 1, b = e + num(e + 32), l = num(b), d = hex.slice((b + 32) * 2, (b + 32 + l) * 2);
+      if (!Number.isFinite(l) || d.length !== l * 2) return null;
+      out.push(ok ? d : '');
+    }
+    return out;
+  }
   async function leerCuenta(addr) {
     const U = window.USDT; if (!U || !U.tronAHex20) throw new Error('falta el módulo de direcciones');
     const h = await U.tronAHex20(addr.trim()); if (!h) throw new Error('No parece una dirección de TRON válida (empieza por T y tiene 34 caracteres).');
-    const w = h.padStart(64, '0'); const mk = datos.mercados; const cuerpoRpc = [];
-    for (let i = 0; i < mk.length; i++) cuerpoRpc.push({ jsonrpc: '2.0', id: i + 1, method: 'eth_call', params: [{ to: '0x' + await dirHex(mk[i].jToken), data: '0xc37f68e2' + w }, 'latest'] });
-    let res = null; for (let t = 0; t < 3 && !res; t++) { try { const r = await fetch('https://api.trongrid.io/jsonrpc', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpoRpc) }); if (r.status === 429) { await new Promise((ok) => setTimeout(ok, 2500 * (t + 1))); continue; } const j = await r.json(); if (Array.isArray(j) && j.length === mk.length) res = j; } catch (e) { /* reintento */ } }
+    const w = h.padStart(64, '0'); const mk = datos.mercados; const elems = [];
+    // cada elemento: contrato, «puede fallar», posición de los datos, su longitud (36 bytes) y getAccountSnapshot(cuenta); ocupa 192 bytes
+    for (const x of mk) elems.push((await dirHex(x.jToken)).padStart(64, '0') + n64(1) + n64(96) + n64(36) + ('c37f68e2' + w).padEnd(128, '0'));
+    const data = '0x82ad56cb' + n64(32) + n64(mk.length) + elems.map((_, i) => n64(mk.length * 32 + i * 192)).join('') + elems.join('');
+    const pide = { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: '0x' + await dirHex(MULTICALL), data }, 'latest'] }) };
+    // Quien pasa el límite queda sin respuesta hasta 5 s (la propia página hace otras lecturas al abrirse): se espera ese plazo antes de volver a preguntar.
+    let res = null; for (let t = 0; t < 4 && !res; t++) { if (t) await U.dormir(6000); try { const j = await U.json('https://api.trongrid.io/jsonrpc', pide, 15000); res = desagregar(String(j.result || '').replace(/^0x/, ''), mk.length); } catch (e) { /* reintento */ } }
     if (!res) throw new Error('TronGrid no respondió (límite de consultas). Vuelve a probar en un minuto.');
-    const por = new Map(res.map((x) => [x.id, x])); const filas = []; let fallos = 0;
+    const filas = []; let fallos = 0;
     mk.forEach((x, i) => {
-      const r = por.get(i + 1); const hx = r && r.result ? String(r.result).replace(/^0x/, '') : ''; if (hx.length < 256) { fallos++; return; }
+      const hx = res[i]; if (hx.length < 256) { fallos++; return; }
       const e = BigInt('0x' + hx.slice(0, 64)); if (e !== 0n) { fallos++; return; }
       const bal = BigInt('0x' + hx.slice(64, 128)), deu = BigInt('0x' + hx.slice(128, 192)), exch = BigInt('0x' + hx.slice(192, 256)); const dv = 10 ** x.decimales;
       const dep = Number(bal * exch / (10n ** 18n)) / dv, deuda = Number(deu) / dv; if (dep > 0 || deuda > 0) filas.push({ m: x, dep, deuda });
