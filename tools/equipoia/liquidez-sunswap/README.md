@@ -3,7 +3,7 @@
 Copia de transparencia de lo que calcula la pestaña «Liquidez sun.io» de Herramientas. Los programas que se ejecutan de verdad viven fuera de este repositorio; aquí están para que cualquiera pueda leerlos.
 
 - `mercados.json` y `tokens.json`: los mercados de sun.io (V1–V4) con liquidez para los 12 tokens y los propios tokens. Salen del inventario de la investigación «sun.io bajo el microscopio» (`exportar-mercados.cjs`).
-- `lector.cjs`: lee el estado de cada mercado directamente en la cadena TRON (nodo público de TronGrid, solo lectura): reservas en V1 y V2; precio, liquidez y mapa de ticks en V3 y V4.
+- `lector.cjs`: lee el estado de cada mercado directamente en la cadena TRON (nodo público de TronGrid, solo lectura): reservas en V1 y V2; precio, liquidez y mapa de ticks en V3 y V4. Muchas lecturas van juntas en una sola consulta a través del contrato Multicall3 ([TEazPvZwDjDtFeJupyo7QunvnrnUjPH8ED](https://tronscan.org/#/contract/TEazPvZwDjDtFeJupyo7QunvnrnUjPH8ED), código verificado en TronScan), que solo las reenvía.
 - `motor.cjs`: el mismo motor de enteros exactos de la investigación; simula una venta contra cada mercado.
 - `curvas.cjs`: para cada token calcula el coste de vender una cuadrícula de tamaños (de 100 $ a 50 M$), repartiendo la venta entre los mercados y comparando la ruta directa con la de dos saltos.
 - `liquidez.cjs`: junta lo anterior y escribe `data/liquidez-sunswap.json`, que es lo que lee la página.

@@ -19,7 +19,7 @@ Se niega a escribir (código 2) si: la lectura trae fallos; hay menos de 24 merc
 | Fichero | Qué es |
 | --- | --- |
 | `generar.cjs` | Genera el fichero de datos (`node generar.cjs <salida.json> [--sin-venta]`). |
-| `lector.cjs` | Lectura en vivo por lotes de `eth_call`. Usa el lector del monitor de sun.io. |
+| `lector.cjs` | Lectura en vivo de `eth_call` agregadas en pocas consultas (contrato Multicall3). Usa el lector del monitor de sun.io. |
 | `decidir.cjs`, `regla.js` | Validez y cuándo publicar. `regla.js` = misma regla del semáforo que la web. |
 | `catalogo.json`, `base-gobierno.json` | Foto fija del 13-nov (se rehacen con `hacer-catalogo.cjs` y `hacer-base-gobierno.cjs`). |
 | `selectores.json`, `hacer-selectores.cjs` | Selectores de las funciones de lectura (calculados una vez). |
