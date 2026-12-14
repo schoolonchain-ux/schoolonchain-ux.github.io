@@ -24,6 +24,9 @@ test('plataformas: las tres del estudio frente a las demás', () => {
   assert.strictEqual(G.plataforma('uniswap_v2').principal, false);
   assert.strictEqual(G.plataforma('meteora-dlmm-pro').nombre, 'Meteora');
   assert.strictEqual(G.plataforma('aerodrome-base').principal, false);
+  assert.deepStrictEqual(G.plataforma('sunswap-v3'), { nombre: 'sun.io V3', principal: true });
+  assert.deepStrictEqual(G.plataforma('sunswap-v2'), { nombre: 'sun.io V2', principal: false });
+  assert.strictEqual(G.plataforma('sushiswap-v2-tron').principal, false);
 });
 
 test('leer: la red con guion bajo y la razón volumen / dinero', () => {
@@ -66,4 +69,9 @@ test('diario: ordena, no usa el día en curso y hace las medias por días de cal
   const r = await G.diario({ red: 'solana', direccion: 'A' }, { pedir, reloj });
   assert.deepStrictEqual(r.dias.map((d) => d.volumen), [500, 10, 30]);
   assert.deepStrictEqual(G.media(r.dias, 30), { media: 20, dias: 2 });
+});
+
+test('leer: la dirección también puede llevar guion bajo (NEAR)', () => {
+  const [p] = G.leer(cuerpo([pool('near', 'nep141:tron-abc.omft.near_nep141:wrap.near', 'near-intents', 'SOL', 'WETH', 58, 1480, 1, 20000)]));
+  assert.strictEqual(p.red, 'near');
 });

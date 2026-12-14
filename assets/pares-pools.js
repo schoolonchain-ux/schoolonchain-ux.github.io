@@ -21,12 +21,14 @@
 
   const REDES = { eth: 'Ethereum', solana: 'Solana', arbitrum: 'Arbitrum', base: 'Base', polygon_pos: 'Polygon', bsc: 'BNB Chain', optimism: 'Optimism', avax: 'Avalanche', unichain: 'Unichain', tron: 'TRON' };
   const nombreRed = (r) => REDES[r] || r.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-  // plataforma y si es una de las tres del estudio (Uniswap con rangos, Orca o Meteora)
+  // plataforma y si sale de entrada: las que trabajan con rangos que se eligen (Uniswap v3 o v4, sun.io V3, Orca y Meteora)
   function plataforma(dex) {
     const d = String(dex || '').toLowerCase();
     const v = d.match(/^uniswap[-_]v(\d)/);
     if (v) return { nombre: 'Uniswap v' + v[1], principal: Number(v[1]) >= 3 };
     if (/^uniswap/.test(d)) return { nombre: 'Uniswap', principal: true };
+    // GeckoTerminal llama «sunswap» a lo que en esta web se escribe «sun.io»
+    if (/^sunswap/.test(d)) { const s = d.match(/^sunswap[-_]v(\d)/); return s ? { nombre: 'sun.io V' + s[1], principal: Number(s[1]) >= 3 } : { nombre: 'sun.io', principal: false }; }
     if (/^orca/.test(d)) return { nombre: 'Orca', principal: true };
     if (/^meteora/.test(d)) return { nombre: 'Meteora', principal: true };
     return { nombre: d.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), principal: false };
@@ -38,9 +40,10 @@
     const out = [];
     for (const d of (cuerpo && cuerpo.data) || []) {
       const a = d.attributes || {}, rel = d.relationships || {};
-      const corte = String(d.id).lastIndexOf('_');              // «polygon_pos_0x…»: la red también lleva guion bajo
-      if (corte < 1 || !a.address) continue;
-      const red = String(d.id).slice(0, corte), dex = rel.dex && rel.dex.data ? rel.dex.data.id : '';
+      // El identificador es «red_dirección», y las dos partes pueden llevar guion bajo (polygon_pos, o las direcciones de NEAR): se quita la dirección.
+      const id = String(d.id), cola = '_' + a.address;
+      if (!a.address || !id.endsWith(cola) || id.length === cola.length) continue;
+      const red = id.slice(0, -cola.length), dex = rel.dex && rel.dex.data ? rel.dex.data.id : '';
       const moneda = (t, precio) => ({ simbolo: t.symbol || '', direccion: t.address || '', gecko: t.coingecko_coin_id || null, precio: Number(precio) });
       const volumen = Number(a.volume_usd && a.volume_usd.h24), dinero = Number(a.reserve_in_usd);
       out.push({

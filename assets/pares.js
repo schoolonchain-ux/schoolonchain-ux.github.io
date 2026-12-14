@@ -150,7 +150,7 @@
       el('div', { class: 'panel' }, g.caja),
       el('div', { class: 'panel', style: 'margin-top:12px' },
         tabla(['Banda', 'Días dentro', 'Días fuera (%)', 'Días fuera', 'Salidas', 'Racha más larga fuera', 'Máx. fuera del borde', 'Eficiencia de capital', 'Eficiencia × días dentro'], bs.map(fila)),
-        el('p', { class: 'hint' }, 'Eficiencia de capital: cuántas veces más liquidez pone el mismo dinero en esa banda que repartido sin rango (fórmula de Uniswap v3 y Orca; en Meteora DLMM es solo orientativa). «Eficiencia × días dentro» es una aproximación: supone que las comisiones son iguales todos los días. Pulsa una banda para ver sus salidas.')),
+        el('p', { class: 'hint' }, 'Eficiencia de capital: cuántas veces más liquidez pone el mismo dinero en esa banda que repartido sin rango (fórmula de Uniswap v3, sun.io V3 y Orca; en Meteora DLMM es solo orientativa). «Eficiencia × días dentro» es una aproximación: supone que las comisiones son iguales todos los días. Pulsa una banda para ver sus salidas.')),
       cajaSalidas,
       el('div', { class: 'panel', style: 'margin-top:12px' },
         el('h3', { style: 'margin:0 0 4px' }, '¿Y si hubieras abierto la posición otro día?'),
@@ -266,7 +266,7 @@
         el('p', { class: 'hint' }, 'Un día suelto puede engañar: «Ver por días» da las medias de 7 y 30 días. «Volumen por cada dólar» es el volumen de 24 horas dividido por el dinero que hay dentro; no es tu ganancia, que depende de la comisión del pool y de cuánto dinero haya en tu rango.'),
         el('p', { class: 'hint' }, 'Solo salen los pools cuyos precios cuadran con los del estudio'
           + (r.descartados === 1 ? ' (1 con el mismo nombre no cuadra y se ha dejado fuera)' : r.descartados ? ' (' + n0.format(r.descartados) + ' con el mismo nombre no cuadran y se han dejado fuera)' : '')
-          + '. WETH, WBTC o cbBTC son versiones envueltas: el nombre del pool dice cuál. La búsqueda trae como mucho 40 resultados. En bruto: ',
+          + '. WETH, WBTC, cbBTC o WTRX son versiones envueltas: el nombre del pool dice cuál. La búsqueda trae como mucho 40 resultados. En bruto: ',
           r.urls.map((u, i) => [i ? ' · ' : '', enlace(u, 'respuesta' + (r.urls.length > 1 ? ' ' + (i + 1) : ''))])),
         r.incompleto ? el('p', { class: 'pr-estado error' }, 'No se pudo leer la segunda página de resultados: la lista puede estar incompleta. ', el('button', { type: 'button', class: 'pr-link', onclick: repetir }, 'Volver a intentar')) : null));
     };
