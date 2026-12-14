@@ -63,15 +63,15 @@
     for (const f of filas) {
       const { t, ev } = f, ab = abierto.has(t.simbolo);
       const res = f.sin ? el('span', { class: 'liq-b rojo' }, 'No') : el('span', { class: 'liq-b ' + f.s }, TXT[f.s]);
-      const coste = f.sin ? 'sin mercado con USDT' : !ev || ev.estado === 'fuera' ? '—' : ev.estado === 'no-cabe' ? 'no cabe' : pct(ev.costePct);
+      const coste = f.sin ? 'sin mercado suficiente' : !ev || ev.estado === 'fuera' ? '—' : ev.estado === 'no-cabe' ? 'no cabe' : pct(ev.costePct);
       const recibes = f.sin || !ev || ev.estado !== 'ok' ? '—' : usd(ev.salidaUsdt);
-      const ruta = f.sin ? 'Solo hay mercados casi vacíos con TRX' : !ev || ev.estado !== 'ok' ? '—' : (ev.ruta === 'directa' ? 'directa' : 'dos saltos') + ' · ' + (ev.partes || []).filter((p) => !p[2] || p[2] === 1).map((p) => datos.mercados[p[0]].version).filter((v, i, a) => a.indexOf(v) === i).join('+');
+      const ruta = f.sin ? 'Solo hay mercados muy pequeños' : !ev || ev.estado !== 'ok' ? '—' : (ev.ruta === 'directa' ? 'directa' : 'dos saltos') + ' · ' + (ev.partes || []).filter((p) => !p[2] || p[2] === 1).map((p) => datos.mercados[p[0]].version).filter((v, i, a) => a.indexOf(v) === i).join('+');
       const tr = el('tr', { class: 'liq-fila' + (ab ? ' abierta' : ''), tabindex: '0', 'aria-expanded': ab ? 'true' : 'false', title: 'Pulsa para ver los mercados y la curva' },
         el('td', { class: 'liq-tok' }, el('b', null, t.simbolo)), el('td', null, res), el('td', { class: 'num' }, coste), el('td', { class: 'num' }, recibes), el('td', { class: 'liq-ruta' }, ruta), el('td', { class: 'num' }, f.sin ? '—' : (f.max <= 0 ? 'menos de ' + usd(t.curva[0].usd) : usd(Math.round(f.max)))));
       const alterna = () => { if (abierto.has(t.simbolo)) abierto.delete(t.simbolo); else abierto.add(t.simbolo); pinta(); };
       tr.addEventListener('click', alterna); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alterna(); } });
       cuerpo.append(tr);
-      if (ab) cuerpo.append(el('tr', { class: 'liq-detf' }, el('td', { colspan: '6' }, f.sin ? el('p', { class: 'muted' }, t.simbolo + ' no tiene ningún mercado con USDT en sun.io ni con TRX/WTRX con liquidez medible: no se puede vender por USDT en sun.io.') : detalle(t, ev))));
+      if (ab) cuerpo.append(el('tr', { class: 'liq-detf' }, el('td', { colspan: '6' }, f.sin ? el('p', { class: 'muted' }, 'Ningún mercado de sun.io admite vender 1.000 $ de ' + t.simbolo + ' con menos de un 10 % de coste, ni con USDT ni con TRX. Cantidades pequeñas sí pueden venderse, perdiendo parte.') : detalle(t, ev))));
     }
     return el('div', { class: 'liq-caja' }, el('table', { class: 'liq-tabla' }, el('thead', null, el('tr', null, el('th', null, 'Token'), el('th', null, '¿Cabe?'), el('th', { class: 'num' }, 'Coste de vender'), el('th', { class: 'num' }, 'Recibirías'), el('th', null, 'Ruta'), el('th', { class: 'num' }, 'Máximo con coste ≤ ' + n(umbral, 1) + ' %'))), cuerpo));
   }
