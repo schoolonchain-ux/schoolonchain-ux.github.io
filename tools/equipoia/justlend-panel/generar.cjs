@@ -7,7 +7,7 @@
 const fs = require('node:fs'), path = require('node:path');
 const CAT = require('./catalogo.json'), BASE = require(process.env.JL_BASE_GOB || './base-gobierno.json');   // JL_BASE_GOB: solo para pruebas (referencia de gobierno alternativa)
 const { leer } = require('./lector.cjs');
-const MON = 'C:/EquipoIA/web-publicador/liquidez-sunswap/'; const C = require(MON + 'curvas.cjs'); const { leerEstado } = require(MON + 'lector.cjs');
+const MON = 'C:/EquipoIA/web-publicador/liquidez-sunswap/'; const C = require(MON + 'curvas.cjs'); const { leerEstado } = require(MON + 'lector.cjs'); const { esperados } = require(MON + 'decidir.cjs');
 const SALIDA = process.argv[2]; if (!SALIDA || SALIDA.startsWith('--')) { console.error('Uso: node generar.cjs <salida.json> [--sin-venta]'); process.exit(1); }
 const SIN_VENTA = process.argv.includes('--sin-venta');
 const MM = JSON.parse(fs.readFileSync(path.join(__dirname, 'mercados.json'), 'utf8')).mercados, TT = JSON.parse(fs.readFileSync(path.join(__dirname, 'tokens.json'), 'utf8')).tokens;
@@ -48,6 +48,8 @@ function aCurva(c, usd) { if (!c || !c.length) return null; if (usd <= c[0][0]) 
         const extra = (cajaTok.get(t.direccion) || []).map((c) => c * (ref || 0)).filter((v) => v > 100);
         const tam = [...new Set([...base, ...fijos, ...extra])].sort((a, b) => a - b);
         const p = C.perfil(tok, MM, est, { tamanos: tam, trozos: 32 });
+        const esp = esperados(MM, t.simbolo);   // «sin mercado» solo puede creerse si se han leído TODOS sus mercados
+        if (p.mercadosDirectos !== esp.d || p.mercadosSalto1 !== esp.s1) errores.push('motor de venta ' + t.simbolo + ': lectura incompleta (leyó ' + p.mercadosDirectos + ' directos y ' + p.mercadosSalto1 + ' por TRX; debería leer ' + esp.d + ' y ' + esp.s1 + ')');
         venta.tokens[t.direccion] = { simbolo: t.simbolo, ref: ref, directos: p.mercadosDirectos, salto1: p.mercadosSalto1, curva: p.curva.filter((c) => c.salidaUsdt != null && c.costePct != null).map((c) => [r(c.usd, 0), r(c.costePct, 3), r(c.salidaUsdt, 0)]) };
       } catch (e) { errores.push('motor de venta ' + t.simbolo + ': ' + e.message); }
     }

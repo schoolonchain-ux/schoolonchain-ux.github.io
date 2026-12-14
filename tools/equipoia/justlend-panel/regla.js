@@ -58,7 +58,7 @@
     // regla 2: la caja es un hecho (menos que el importe → no se puede sacar entero)
     if (usd > caja) { razones.push('La caja del mercado (' + dolar(caja) + ') es menor que el importe.'); return { v: 'comprometido', razones, ...base }; }
     // regla 3: sin medida de venta y sin salida oficial verificable
-    if (!v.esUSDT && (v.sinMercado || coste === null) && !(of.verificable && of.capacidadUSD >= usd)) { razones.push(v.sinMercado ? 'No hay mercado de venta con USDT ni con TRX en sun.io.' : 'El importe supera el mayor tamaño que el motor de venta puede medir.'); return { v: 'desconocido', razones, ...base }; }
+    if (!v.esUSDT && (v.sinMercado || coste === null) && !(of.verificable && of.capacidadUSD >= usd)) { razones.push(v.sinMercado ? 'En sun.io ningún mercado admite vender 1.000 $ con menos de un 10 % de coste, ni con USDT ni con TRX.' : 'El importe supera el mayor tamaño que el motor de venta puede medir.'); return { v: 'desconocido', razones, ...base }; }
     // regla 4: vender cuesta demasiado y no hay salida oficial
     if (!v.esUSDT && coste !== null && coste > 5 && !(of.verificable && of.capacidadUSD >= usd)) { razones.push('Vender cuesta un ' + pct(coste, 1) + ' % y no hay una salida oficial verificable con capacidad suficiente.'); return { v: 'comprometido', razones, ...base }; }
     // regla 5: parcial

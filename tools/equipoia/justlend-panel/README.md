@@ -12,6 +12,8 @@ Alimenta la pestaña **«Recuperar de JustLend»** de Herramientas (zona 3 · Mi
 
 Se niega a escribir (código 2) si: la lectura trae fallos; hay menos de 24 mercados completos o de 23 tokens con curva; la caja declarada de un mercado difiere más de un 10 % del saldo real del token; no hay precio de TRX. Avisos (no bloquean): caja y saldo real difieren entre 1 % y 10 %; caja + deuda − reservas se desvía más de un 2 % del reclamo.
 
+Pérdida de mercado (14-dic-2026): si un token que tenía mercado de venta sale «sin mercado» con la lectura completa (todos sus mercados leídos), es real y no un fallo; se publica cuando dos lecturas seguidas lo dicen (`decidir.cjs ... --previa`, de hace entre 10 min y 6 h). Con una sola, queda pendiente y esa hora no se publica. «Sin mercado» significa que ningún mercado de sun.io admite vender 1.000 $ con menos de un 10 % de coste.
+
 `decidir.cjs` (con `regla.js`, copia de `assets/justlend-regla.js` de la web) valida el fichero nuevo y decide si se publica: ver la cabecera del propio fichero. `Actualizar-JustLend.ps1` (en la carpeta de arriba) lo orquesta: cerrojo propio, respeta `logs\run.lock` (tarea diaria) y `logs\liquidez.lock`, copia local al día, commit con la identidad anónima de Schoolonchain, push y `Comprobar-Despliegue.ps1`. Registro: `logs\justlend.log.jsonl` (`publicado`, `desplegado`, `sin_cambios`, `omitido`, `error`, `simulacion`).
 
 ## Ficheros

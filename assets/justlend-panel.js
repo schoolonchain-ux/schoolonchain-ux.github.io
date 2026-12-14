@@ -44,7 +44,7 @@
   function celdaVenta(mk, ev) {
     const v = mk.venta || {};
     if (v.esUSDT) return el('td', null, el('b', null, 'Ya es USDT'), el('div', { class: 'jlp-sub' }, 'No hay que venderlo'));
-    if (v.sinMercado) return el('td', null, el('b', null, 'Sin mercado'), el('div', { class: 'jlp-sub' }, 'Ni con USDT ni con TRX en sun.io'));
+    if (v.sinMercado) return el('td', null, el('b', null, 'Sin mercado suficiente'), el('div', { class: 'jlp-sub' }, 'Ni 1.000 $ con menos de un 10 % de coste en sun.io'));
     if (ev.coste == null) return el('td', null, el('b', null, 'No medible'), el('div', { class: 'jlp-sub' }, 'El importe supera lo que mide el motor'));
     return el('td', null, el('b', null, pc(ev.coste, ev.coste < 1 ? 2 : 1)), el('div', { class: 'jlp-sub' }, 'recibes ≈ ' + R.dolar(ev.salida)));
   }
@@ -192,7 +192,7 @@
     const form = el('div', { class: 'liq-form' }, el('label', null, 'Cuánto quieres recuperar de cada token (dólares)', inp), el('div', { class: 'liq-qs' }, qs), el('label', { class: 'jlp-chk' }, chk, ' Incluir los ' + nCerr + ' mercados cerrados (solo salida)'));
     const reglas = el('details', { class: 'jlp-reglas' }, el('summary', null, 'Cómo se decide el semáforo'), el('ol', null,
       el('li', null, el('b', null, 'Desconocido'), ' si falta la lectura o tiene más de ' + R.LIMITE_EDAD_H + ' h.'), el('li', null, el('b', null, 'Comprometido'), ' si la caja es menor que tu importe (es un hecho, no una estimación).'),
-      el('li', null, el('b', null, 'Desconocido'), ' si no hay mercado de venta o tu importe supera lo que mide el motor, y no hay salida oficial verificable.'), el('li', null, el('b', null, 'Comprometido'), ' si vender cuesta más del 5 % y no hay salida oficial.'),
+      el('li', null, el('b', null, 'Desconocido'), ' si no hay un mercado que admita vender 1.000 $ con menos de un 10 % de coste, o tu importe supera lo que mide el motor, y no hay salida oficial verificable.'), el('li', null, el('b', null, 'Comprometido'), ' si vender cuesta más del 5 % y no hay salida oficial.'),
       el('li', null, el('b', null, 'Parcial'), ' si tu importe es más de una décima parte de la caja, si vender cuesta entre el 1 % y el 5 %, si la única salida es lenta, si 3 cuentas reclaman ≥ 80 % de la caja, o si el dueño del token puede congelarlo o pausarlo (o no se sabe).'),
       el('li', null, el('b', null, 'Recuperable'), ' si nada de lo anterior se cumple.')), el('p', { class: 'jlp-sub' }, 'Las reglas se aplican por orden y gana la primera. Los umbrales (10 veces, 1 %, 5 %, 80 %) son un punto de partida, no están calibrados con datos históricos. Es la misma regla de la calculadora de la investigación.'));
     const pie = el('div', { class: 'jlp-pie' }, el('p', null, el('b', null, 'Qué se lee cada hora y qué no. '), 'La cadena se relee cada hora, pero la página solo se renueva cuando cambia algo apreciable o, como mucho, cada 3 horas: lo que ves puede tener hasta unas 3 horas (arriba pone la hora exacta). De esa lectura: caja, deuda, precios del oráculo, pausas, dueños e implementaciones, PSM de USDD y el coste de vender cada token en sun.io. De la foto del 13-nov (no se relee): qué puede hacer el dueño de cada token (congelar, pausar, crear) y cuánto concentran los tres mayores titulares; por eso un token puede cambiar de poderes sin que este panel lo note todavía.'),
