@@ -1,0 +1,45 @@
+/* Estudio de parejas para pools. Usa las variables del tema de la web; aquí solo la disposición. */
+.pr-ej{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0;align-items:center}
+.pr-estado{margin:10px 0;color:var(--soft)}
+.pr-estado.error{color:var(--bad)}
+.pr-sec{margin:30px 0 0}
+.pr-sec > h2{margin:0 0 4px}
+.pr-sec > .sub{color:var(--soft);margin:0 0 12px;max-width:860px}
+.pr-elige{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.pr-card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:13px 15px;text-align:left;font:inherit;color:var(--fg);cursor:pointer;min-width:0}
+.pr-card:hover,.pr-card:focus-visible,.pr-card.on{border-color:var(--acc);outline:none}
+.pr-card .t{display:block;color:var(--mut);font-size:12.5px;min-height:2.6em}
+.pr-card .b{display:block;font-size:34px;font-weight:800;font-family:var(--titulo,inherit);line-height:1.1;margin:2px 0 6px}
+.pr-card .l{display:block;font-size:13px;color:var(--soft)}
+.pr-card .p{display:block;font-size:12.5px;color:var(--mut);margin-top:8px;border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
+.pr-card .p strong{color:var(--fg);font-variant-numeric:tabular-nums}
+.pr-frases{margin:10px 0 0;padding-left:18px;color:var(--soft)}
+.pr-frases li{margin:5px 0}
+.pr-frases strong{color:var(--fg)}
+.pr-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.pr-chips button{font:inherit;font-size:13px;background:var(--bg);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer}
+.pr-chips button.on{background:var(--acc);border-color:var(--acc);color:#0a0d12;font-weight:700}
+.pr-graf{position:relative;height:330px}
+.pr-graf.baja{height:220px}
+.pr-barras{position:relative;height:320px}
+.pr-kpi{cursor:pointer}
+.pr-kpi:hover,.pr-kpi:focus-visible{border-color:var(--acc);outline:none}
+.pr-sc{overflow-x:auto}
+.pr-sc table.t{min-width:560px}
+.pr-det summary{cursor:pointer;font-weight:600;margin:6px 0}
+.pr-fuera{color:var(--bad);font-weight:700}
+.pr-link{background:none;border:0;padding:0;font:inherit;color:var(--acc);cursor:pointer;text-decoration:underline;white-space:nowrap}
+@media(max-width:980px){.pr-elige{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pr-elige{grid-template-columns:1fr}.pr-graf{height:250px}.pr-card .t{min-height:0}}
+.pr-checks{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 10px;color:var(--soft);font-size:13.5px}
+.pr-checks label{cursor:pointer}
+.pr-red{color:var(--mut);font-size:12.5px}
+/* en el móvil cada pool es una ficha: la tabla de seis columnas no cabe */
+@media(max-width:700px){
+.pr-sc table.pr-tp{min-width:0;display:block}
+.pr-tp thead{display:none}
+.pr-tp tbody{display:block}
+.pr-tp tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pr-sc table.pr-tp td{border:0;padding:0;text-align:left}
+.pr-tp td[data-l]::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px}
+}

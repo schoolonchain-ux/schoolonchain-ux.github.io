@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" class="bandera" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué rango pongo en mi pool? · School On-Chain</title>
+<meta name="description" content="Elige dos monedas y mira cómo se ha movido el precio de una frente a la otra: cuántos días habría estado dentro cada banda de liquidez concentrada, correlación y volatilidad del ratio. Datos diarios reales, sin IA.">
+<meta property="og:title" content="School On-Chain · ¿Qué rango pongo en mi pool?">
+<meta property="og:description" content="Elige dos monedas: cuántos días habría estado dentro cada banda de liquidez concentrada, su correlación y el volumen de sus pools. Datos reales, sin IA.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://schoolonchain-ux.github.io/assets/brand/compartir.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="School On-Chain: seguimos el dinero, documentamos la evidencia. Grafos de transacciones, USDT bloqueados y una calavera con capucha naranja">
+<meta name="twitter:image" content="https://schoolonchain-ux.github.io/assets/brand/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="School On-Chain · Novedades" href="feed.xml">
+<link rel="icon" type="image/webp" href="assets/brand/calavera-icono.webp">
+<link rel="stylesheet" href="assets/site.css?v=9ecd5686">
+<link rel="stylesheet" href="assets/site2.css?v=dfd5e8bc">
+<link rel="stylesheet" href="assets/site4.css?v=768a06d9">
+<link rel="stylesheet" href="assets/site5.css?v=64bd62d2">
+<link rel="stylesheet" href="assets/tema.css?v=43fe5cb5">
+<link rel="stylesheet" href="assets/mercado.css?v=1781fcfb">
+<link rel="stylesheet" href="assets/zonas.css?v=c9c717fc">
+<link rel="stylesheet" href="assets/pares.css?v=e7816323">
+<link rel="stylesheet" href="assets/enlaces.css?v=7b1c3e27">
+<link rel="stylesheet" href="assets/fuentes.css?v=4fdf76d5">
+<script defer src="assets/enlaces.js?v=32524feb"></script>
+<link rel="stylesheet" href="assets/bandera.css?v=bdd1ab99">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="./"><span class="dot"></span>School On-Chain</a>
+  <nav><a href="./#informes">Investigaciones</a><a href="herramientas.html" class="on">Herramientas</a><a href="fundamentales.html">Fundamentales</a><a href="como-investigamos.html">Método</a><a href="acerca.html">Acerca</a><a href="buscar.html">Buscar</a></nav>
+</div></div>
+
+<main class="wrap" id="app">
+  <header class="hero-h">
+    <span class="kick">Parejas para pools de liquidez · se calcula en tu navegador al consultar</span>
+    <h1>¿Qué rango pongo en mi pool?</h1>
+    <p>Elige dos monedas. Se mira cómo se ha movido el precio de una frente a la otra y cuántos días habría estado dentro cada banda, para pools de Uniswap v3, Orca o Meteora. Datos diarios reales, sin IA y sin recomendaciones de compra.</p>
+  </header>
+
+  <section class="panel var-form" aria-label="Elegir la pareja">
+    <form id="pr-form" class="market-form" style="margin:0" autocomplete="off">
+      <label>Primera moneda<input name="a" placeholder="Ej. SOL" maxlength="90" spellcheck="false" required></label>
+      <label>Segunda moneda<input name="b" placeholder="Ej. ETH" maxlength="90" spellcheck="false" required></label>
+      <label>Periodo<select name="d"><option value="180">180 días</option><option value="365" selected>1 año</option><option value="730">2 años</option><option value="1095">3 años</option></select></label>
+      <button type="submit" class="btn primary">Estudiar la pareja</button>
+    </form>
+    <div class="pr-ej"><span class="hint" style="margin:0">Ejemplos:</span><button type="button" class="btn mini" data-ej="SOL,ETH">SOL / ETH</button><button type="button" class="btn mini" data-ej="ETH,BTC">ETH / BTC</button><button type="button" class="btn mini" data-ej="SOL,JITOSOL">SOL / JitoSOL</button></div>
+    <p class="hint">También vale «red:dirección del contrato» (por ejemplo solana:…) para monedas que no tengan símbolo conocido.</p>
+  </section>
+  <p id="pr-estado" class="pr-estado" role="status" aria-live="polite"></p>
+  <div id="pr-res"></div>
+</main>
+
+<div class="tip" id="tip"></div>
+<script src="assets/vendor/chart.umd.min.js?v=49aef4c2"></script>
+<script src="assets/common.js?v=66e80281"></script>
+<script src="assets/marca.js?v=8ecc79a5"></script>
+<script src="assets/globo.js?v=9eb9bfcf"></script>
+<script src="assets/ui.js?v=5c721148"></script>
+<script src="assets/mercado-calc.js?v=75449d68"></script>
+<script src="assets/pares-calc.js?v=c87b6559"></script>
+<script src="assets/pares-datos.js?v=1bddd687"></script>
+<script src="assets/pares-pools.js?v=90dfb64c"></script>
+<script src="assets/pares.js?v=a8f4537b"></script>
+</body>
+</html>
