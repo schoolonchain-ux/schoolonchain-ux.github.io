@@ -209,7 +209,7 @@
     const lista = el('div'), detalle = el('div');
     const sec = el('section', { class: 'pr-sec', id: 'pr-pools' },
       el('h2', null, '4 · Pools de esta pareja'),
-      el('p', { class: 'sub' }, 'Dónde se puede poner liquidez: lo negociado en las últimas 24 horas y el dinero que hay dentro de cada pool, según GeckoTerminal en el momento de consultar. Las comisiones salen del volumen, y cambia mucho de un día a otro. Otras páginas pueden dar cifras distintas para el mismo pool.'),
+      el('p', { class: 'sub' }, 'Dónde se puede poner liquidez: el enlace a cada pool en su plataforma, lo negociado en las últimas 24 horas, el dinero que hay dentro (TVL) y lo que ha pagado en comisiones. El volumen y el dinero son de GeckoTerminal en el momento de consultar. Las comisiones cambian mucho de un día a otro. Otras páginas pueden dar cifras distintas para el mismo pool.'),
       lista, detalle);
     // GeckoTerminal admite muy pocas consultas seguidas: solo se le pregunta cuando el apartado está a punto de verse.
     sec.montar = () => {
@@ -241,21 +241,69 @@
     pintarPools(r, lista, detalle, () => cargarPools(a, b, lista, detalle));
   }
 
+  // Comisiones de cada pool: se piden a su plataforma cuando la fila se ve, de cuatro en cuatro como mucho, y se recuerdan.
+  const rindes = new Map(), cola = [];
+  let enMarcha = 0;
+  function siguiente() {
+    if (enMarcha >= 4 || !cola.length) return;
+    enMarcha++;
+    const t = cola.shift();
+    G.rendimiento(t.p).then(t.bien, t.mal).finally(() => { enMarcha--; siguiente(); });
+    siguiente();
+  }
+  function pedirRinde(p) {
+    let v = rindes.get(p.id);
+    if (!v) {
+      v = new Promise((bien, mal) => { cola.push({ p, bien, mal }); siguiente(); });
+      v.catch(() => rindes.delete(p.id));
+      rindes.set(p.id, v);
+    }
+    return v;
+  }
+  const tasa = (x) => (x == null ? '—' : x > 0 && x < 0.001 ? '< 0,1 %' : pc(x, 1));
+  // El botón a la plataforma. En sun.io, Orca y Meteora solo se enseña cuando ella confirma que ese pool es suyo (los antiguos dan «no encontrado»).
+  function botonAbrir(p) {
+    const url = G.enPlataforma(p), f = G.fuenteRendimiento(p);
+    if (!url) return null;
+    const boton = el('div', null, el('a', { class: 'btn mini pr-abrir', href: url, target: '_blank', rel: 'noopener' }, 'Abrir en ' + p.nombre.replace(/ V?v?\d$/, '') + ' ↗'));
+    boton.hidden = Boolean(f && f.tipo !== 'llama');
+    return boton;
+  }
+  function celdaRinde(p, boton) {
+    const td = el('td', { class: 'n pr-rinde', 'data-l': 'Comisiones al año' });
+    if (!G.fuenteRendimiento(p)) { td.append(el('span', { class: 'pr-red' }, 'no se consulta')); return td; }
+    const llenar = () => {
+      td.replaceChildren(el('span', { class: 'pr-red' }, 'leyendo…'));
+      pedirRinde(p).then((x) => {
+        if (boton && G.fuenteRendimiento(p).tipo !== 'llama') boton.hidden = !x;
+        if (!x || (x.dia == null && x.semana == null)) { td.replaceChildren(el('span', { class: 'pr-red' }, 'sin cifra publicada')); return; }
+        const linea = (nombre, v) => el('div', null, el('span', { class: 'pr-red' }, nombre + ' '), v == null ? '—' : enlace(x.fuente, tasa(v)));
+        td.replaceChildren(linea('7 días', x.semana), linea('24 h', x.dia));
+        if (x.premios > 0) td.append(el('div', { class: 'pr-red' }, '+ premios ', enlace(x.fuente, tasa(x.premios))));
+        else if (x.conPremios) td.append(el('div', { class: 'pr-red' }, 'tiene premios aparte'));
+        if (x.comision != null) td.append(el('div', { class: 'pr-red' }, 'comisión ' + new Intl.NumberFormat('es-ES', { maximumFractionDigits: 3 }).format(x.comision * 100) + ' %'));
+      }, () => { if (boton) boton.hidden = false; td.replaceChildren(el('button', { type: 'button', class: 'pr-link', onclick: llenar }, 'no respondió · reintentar')); });
+    };
+    llenar();
+    return td;
+  }
+
   function pintarPools(r, lista, detalle, repetir) {
     let otras = false, pequenos = false;
     const casilla = (texto, marcada, alCambiar) => el('label', null, el('input', { type: 'checkbox', checked: marcada, onchange: (ev) => alCambiar(ev.target.checked) }), ' ' + texto);
-    const fila = (p) => el('tr', null,
+    const fila = (p) => { const boton = botonAbrir(p); return el('tr', null,
       el('td', null, el('strong', null, p.nombre), el('br'), el('span', { class: 'pr-red' }, p.redNombre)),
-      el('td', null, enlace(p.enlace, p.par)),
+      el('td', null, enlace(p.enlace, p.par), boton),
       el('td', { class: 'n', 'data-l': 'Volumen 24 h' }, enlace(p.enlace, dolares(p.volumen24))),
-      el('td', { class: 'n', 'data-l': 'Dinero dentro' }, enlace(p.enlace, dolares(p.dinero))),
+      el('td', { class: 'n', 'data-l': 'Dinero dentro (TVL)' }, enlace(p.enlace, dolares(p.dinero))),
+      celdaRinde(p, boton),
       el('td', { class: 'n', 'data-l': 'Volumen por cada dólar' }, p.porDolar == null ? '—' : n2.format(p.porDolar) + ' $'),
-      el('td', { class: 'n' }, el('button', { type: 'button', class: 'pr-link', onclick: () => verPool(p, detalle) }, 'Ver por días')));
+      el('td', { class: 'n' }, el('button', { type: 'button', class: 'pr-link', onclick: () => verPool(p, detalle) }, 'Ver por días'))); };
     const pintar = () => {
       const visibles = r.pools.filter((p) => (otras || p.principal) && (pequenos || !p.pocoDinero));
       const nOtras = r.pools.filter((p) => !p.principal && (pequenos || !p.pocoDinero)).length;
       const nPequenos = r.pools.filter((p) => p.pocoDinero && (otras || p.principal)).length;
-      const cab = ['Plataforma y red', 'Pool', 'Volumen 24 h', 'Dinero dentro', 'Volumen por cada dólar', 'Días anteriores'];
+      const cab = ['Plataforma y red', 'Pool', 'Volumen 24 h', 'Dinero dentro (TVL)', 'Comisiones al año', 'Volumen por cada dólar', 'Días anteriores'];
       lista.replaceChildren(el('div', { class: 'panel' },
         r.pools.length ? el('div', { class: 'pr-checks' },
           casilla('Ver también otras plataformas (' + n0.format(nOtras) + ')', otras, (v) => { otras = v; pintar(); }),
@@ -264,6 +312,7 @@
           ? el('div', { class: 'pr-sc' }, el('table', { class: 't pr-tp' }, el('thead', null, el('tr', null, cab.map((c, i) => el('th', { style: i > 1 ? 'text-align:right' : null }, c)))), el('tbody', null, visibles.map(fila))))
           : el('p', null, r.pools.length ? 'Con estas casillas no queda ningún pool. Márcalas para ver el resto.' : 'GeckoTerminal no ha devuelto ningún pool con estas dos monedas.'),
         el('p', { class: 'hint' }, 'Un día suelto puede engañar: «Ver por días» da las medias de 7 y 30 días. «Volumen por cada dólar» es el volumen de 24 horas dividido por el dinero que hay dentro; no es tu ganancia, que depende de la comisión del pool y de cuánto dinero haya en tu rango.'),
+        el('p', { class: 'hint' }, '«Comisiones al año»: lo que pagaron en comisiones quienes cambiaron monedas en ese pool, en los últimos 7 días o en las últimas 24 horas, pasado a un año y dividido por el dinero que hay dentro. Es un APR (sin reinvertir). Es el pasado y la media de todo el pool: lo que tú ganes depende de tu rango, no resta lo que puedas perder porque cambie el precio y algunas plataformas se quedan una parte. La dan sun.io, Orca y Meteora; la de Uniswap viene de DefiLlama. Pulsa la cifra para ver de dónde sale.'),
         el('p', { class: 'hint' }, 'Solo salen los pools cuyos precios cuadran con los del estudio'
           + (r.descartados === 1 ? ' (1 con el mismo nombre no cuadra y se ha dejado fuera)' : r.descartados ? ' (' + n0.format(r.descartados) + ' con el mismo nombre no cuadran y se han dejado fuera)' : '')
           + '. WETH, WBTC, cbBTC o WTRX son versiones envueltas: el nombre del pool dice cuál. La búsqueda trae como mucho 40 resultados. En bruto: ',
@@ -314,7 +363,8 @@
       el('li', null, 'Correlación: sobre los rendimientos diarios (logarítmicos). Volatilidad: desviación típica diaria × √365.'),
       el('li', null, 'Solo se miran los precios de cierre. Una posición puede salirse y volver dentro del mismo día sin que aquí se vea.'),
       el('li', null, 'Pools: GeckoTerminal, en el momento de consultar. Solo se enseñan los que tienen las dos monedas a un precio que no se aparta más de un 20 % del último cierre del estudio.'),
-      el('li', null, 'No se estiman comisiones, pérdida impermanente ni costes de recolocar. No es consejo de inversión.')));
+        el('li', null, 'Comisiones de cada pool: la interfaz pública de sun.io, Orca y Meteora; para Uniswap, DefiLlama, y solo si la red, la versión, las monedas, la comisión y el dinero dentro cuadran con un único pool.'),
+      el('li', null, 'No se estima lo que ganarías tú, ni la pérdida impermanente, ni los costes de recolocar. No es consejo de inversión.')));
 
   /* ---------- conjunto ---------- */
   function elegir(p) {

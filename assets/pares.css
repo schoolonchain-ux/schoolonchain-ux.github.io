@@ -34,6 +34,8 @@
 .pr-checks{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 10px;color:var(--soft);font-size:13.5px}
 .pr-checks label{cursor:pointer}
 .pr-red{color:var(--mut);font-size:12.5px}
+.pr-rinde div{white-space:nowrap}
+.pr-abrir{display:inline-block;margin-top:5px;white-space:nowrap;text-decoration:none}
 /* en el móvil cada pool es una ficha: la tabla de seis columnas no cabe */
 @media(max-width:700px){
 .pr-sc table.pr-tp{min-width:0;display:block}

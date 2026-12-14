@@ -75,3 +75,44 @@ test('leer: la dirección también puede llevar guion bajo (NEAR)', () => {
   const [p] = G.leer(cuerpo([pool('near', 'nep141:tron-abc.omft.near_nep141:wrap.near', 'near-intents', 'SOL', 'WETH', 58, 1480, 1, 20000)]));
   assert.strictEqual(p.red, 'near');
 });
+
+const unPool = (dex, red, extra) => ({ dex, red, direccion: 'DIR', dinero: 1000, par: 'A / B 0.05%', base: { direccion: '0xBB' }, cotizada: { direccion: '0xaa' }, ...extra });
+
+test('enlace a la plataforma: solo donde se sabe construir', () => {
+  assert.strictEqual(G.enPlataforma(unPool('uniswap_v3', 'eth')), 'https://app.uniswap.org/explore/pools/ethereum/DIR');
+  assert.strictEqual(G.enPlataforma(unPool('orca', 'solana')), 'https://www.orca.so/pools/DIR');
+  assert.strictEqual(G.enPlataforma(unPool('meteora', 'solana')), 'https://app.meteora.ag/dlmm/DIR');
+  assert.strictEqual(G.enPlataforma(unPool('meteora-damm-v2', 'solana')), 'https://app.meteora.ag/dammv2/DIR');
+  assert.strictEqual(G.enPlataforma(unPool('sunswap-v3', 'tron')), 'https://sun.io/?lang=en-US#/scan/pairDetail?pairAddress=DIR&version=v3');
+  assert.strictEqual(G.enPlataforma(unPool('meteora-dbc', 'solana')), null);
+  assert.strictEqual(G.enPlataforma(unPool('aerodrome-base', 'base')), null);
+  assert.strictEqual(G.enPlataforma(unPool('uniswap_v3', 'near')), null);
+});
+
+test('comisiones de sun.io, Orca y Meteora: todo en fracción anual y solo del mismo pool', () => {
+  const sun = G.leerSun(unPool('sunswap-v3', 'tron'), { data: { list: [{ poolAddress: 'DIR', reserveUsd: '1000', feeUsd1d: '1', feeApr: 0.5, farmApr: 0, feeRate: 0.0005 }] } });
+  assert.strictEqual(sun.dia, 0.365); assert.strictEqual(sun.semana, 0.5); assert.strictEqual(sun.comision, 0.0005);
+  assert.strictEqual(G.leerSun(unPool('sunswap-v3', 'tron'), { data: { list: [{ poolAddress: 'OTRO' }] } }), null);
+  const orca = G.leerOrca(unPool('orca', 'solana'), { data: { address: 'DIR', tvlUsdc: '1000', feeRate: 400, stats: { '24h': { fees: '1' }, '7d': { fees: '7', rewards: '0' } } } });
+  assert.ok(Math.abs(orca.dia - 0.365) < 1e-12 && Math.abs(orca.semana - 0.365) < 1e-12);
+  assert.strictEqual(orca.comision, 0.0004);
+  const met = G.leerMeteora(unPool('meteora', 'solana'), { address: 'DIR', fee_tvl_ratio: { '24h': 0.1 }, has_farm: false, pool_config: { base_fee_pct: 0.04 } });
+  assert.ok(Math.abs(met.dia - 0.365) < 1e-12); assert.strictEqual(met.semana, null); assert.strictEqual(met.comision, 0.0004);
+  assert.strictEqual(G.leerMeteora(unPool('meteora', 'solana'), { address: 'OTRO' }), null);
+});
+
+test('Uniswap con DefiLlama: solo si hay un único pool que cuadra en monedas, comisión y dinero', () => {
+  const p = unPool('uniswap_v3', 'eth');
+  const fila = (extra) => ({ project: 'uniswap-v3', chain: 'Ethereum', underlyingTokens: ['0xAA', '0xbb'], poolMeta: '0.05%', tvlUsd: 1100, apyBase: 5, apyBase7d: 10, apyReward: null, pool: 'u1', ...extra });
+  const r = G.leerLlama(p, [fila(), fila({ poolMeta: '0.3%', pool: 'u2' }), fila({ chain: 'Base', pool: 'u3' })]);
+  assert.strictEqual(r.dia, 0.05); assert.strictEqual(r.semana, 0.1); assert.strictEqual(r.fuente, 'https://defillama.com/yields/pool/u1');
+  assert.strictEqual(G.leerLlama(p, [fila(), fila({ pool: 'u4' })]), null, 'dos iguales: no se adivina');
+  assert.strictEqual(G.leerLlama(p, [fila({ tvlUsd: 5000 })]), null, 'el dinero no cuadra');
+  assert.strictEqual(G.leerLlama({ ...p, par: 'A / B' }, [fila()]), null, 'sin comisión en el nombre');
+});
+
+test('rendimiento: lo que no se consulta da null y una fuente caída da error', async () => {
+  assert.strictEqual(await G.rendimiento(unPool('aerodrome-base', 'base'), { pedir: async () => { throw new Error('no debe pedir'); } }), null);
+  await assert.rejects(G.rendimiento(unPool('orca', 'solana'), { pedir: async () => ({ status: 500 }) }));
+  assert.strictEqual(await G.rendimiento(unPool('orca', 'solana'), { pedir: async () => ({ status: 404 }) }), null);
+});
