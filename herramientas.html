@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/tema.css?v=43fe5cb5">
 <link rel="stylesheet" href="assets/anclas.css?v=02ea40d9">
 <link rel="stylesheet" href="assets/mercado.css?v=1781fcfb">
-<link rel="stylesheet" href="assets/zonas.css?v=8adbbc2a">
+<link rel="stylesheet" href="assets/zonas.css?v=27e274bf">
 <link rel="stylesheet" href="assets/justlend-panel.css?v=0cd40075">
 <link rel="stylesheet" href="assets/enlaces.css?v=7b1c3e27">
 <script defer src="assets/enlaces.js?v=32524feb"></script>
@@ -99,7 +99,7 @@
       <button type="button" role="tab" data-tab="estres">Prueba de estrés</button>
       <button type="button" role="tab" data-tab="salida">Coste de salida</button>
       <button type="button" role="tab" data-tab="sunswap">Cuánto cuesta vender</button>
-      <button type="button" role="tab" data-tab="justlend">Recuperar de JustLend</button>
+      <button type="button" role="tab" data-tab="justlend">Recuperar de préstamos</button>
     </div>
     <div class="zpan" data-tab="riesgo">
       <section id="riesgo-mercado" class="preview-target" aria-label="Riesgo de mercado">
@@ -130,7 +130,7 @@
       </section>
     </div>
     <div class="zpan" data-tab="sunswap" hidden><div id="sunswap-raiz"><p class="muted">Cargando…</p></div></div>
-    <div class="zpan" data-tab="justlend" hidden><div id="justlend-raiz"><p class="muted">Cargando…</p></div></div>
+    <div class="zpan" data-tab="justlend" hidden><div id="recuperar-redes-raiz"><p class="muted">Cargando…</p></div><h3 class="red-sec" id="recuperar-tron-titulo">TRON · JustLend</h3><div id="justlend-raiz"><p class="muted">Cargando…</p></div></div>
     <div class="zpan" data-tab="salida" hidden>
       <section id="liquidez-venta" class="preview-target" aria-label="Coste de salida">
         <h3>¿Cuánto recibiría si vendo?</h3>
@@ -163,9 +163,9 @@
         <button type="button" role="tab" data-tab="reparto">Reparto</button>
         <button type="button" role="tab" data-tab="quema">Quema y emisión</button>
       </div>
-      <div class="zpan" data-tab="desbloqueos"><div id="desbloqueos-raiz"><p class="muted">Cargando…</p></div></div>
+      <div class="zpan" data-tab="desbloqueos"><div id="descongelaciones-redes-raiz"><p class="muted">Cargando…</p></div><h3 class="red-sec" id="desbloqueos-tron-titulo">TRON</h3><div id="desbloqueos-raiz"><p class="muted">Cargando…</p></div></div>
       <div class="zpan" data-tab="reparto" hidden><div id="reparto-raiz"><p class="muted">Cargando…</p></div></div>
-      <div class="zpan" data-tab="quema" hidden><div id="quema-raiz"><p class="muted">Cargando…</p></div></div>
+      <div class="zpan" data-tab="quema" hidden><div id="quema-redes-raiz"><p class="muted">Cargando…</p></div><h3 class="red-sec" id="quema-tron-titulo">TRON</h3><div id="quema-raiz"><p class="muted">Cargando…</p></div></div>
     </section>
 </main>
 
@@ -179,6 +179,9 @@
 <script src="assets/comprobar.js?v=eeef2d55"></script>
 <script src="assets/herramientas.js?v=1072cca8"></script>
 <script src="assets/mercado.js?v=e533b87f"></script>
+<script src="assets/descongelaciones-redes.js?v=355709bb"></script>
+<script src="assets/quema-redes.js?v=e195b431"></script>
+<script src="assets/recuperar-redes.js?v=562e2d64"></script>
 <script src="assets/trx-cifras.js?v=a6c18737"></script>
 <script src="assets/usdt0.js?v=498f6644"></script>
 <script src="assets/estres.js?v=18651e78"></script>
