@@ -70,7 +70,7 @@
     return caja('Quién está saliendo: los 10 mayores', el('div', { class: 'cs' }, b.id === 'ethereum' ? 'Se agrupan los validadores por la dirección donde recibirán el dinero. Una misma entidad puede usar varias direcciones.' : 'Direcciones con más moneda en desvinculación.'),
       UI.tabla({ pp: 10, buscar: false, rows: b.principales.map((r) => ({ ...r })), csv: 'descongelaciones-' + b.id + '-principales', cols: [{ t: 'Dirección', v: (r) => (r.url ? el('a', { class: 'lnk', href: r.url, target: '_blank', rel: 'noopener', title: 'Se abre en otra pestaña' }, r.id) : r.id), o: (r) => r.id, csv: (r) => r.id }, { t: b.simbolo, v: (r) => cant(r.cantidad, b.simbolo), o: (r) => r.cantidad, num: true, csv: (r) => r.cantidad }, { t: 'Entradas', v: (r) => n(r.entradas), o: (r) => r.entradas, num: true }, { t: '% de lo que sale', v: (r) => pc((r.cantidad / b.saliendo.cantidad) * 100, 1), o: (r) => r.cantidad, num: true }] }));
   }
-  const ayuda = (items) => el('div', { class: 'ayuda' }, items.map((i) => el('div', { class: 'ai' }, el('b', null, i.k + '. '), i.n ? i.n : el('span', { html: i.v }))));
+  const ayuda = (items) => el('div', { class: 'ayuda' }, items.map((i) => el('div', { class: 'ai' }, i.k ? el('b', null, i.k + '. ') : null, i.n ? i.n : el('span', { html: i.v }))));
 
   function pintarEthereum(b) {
     const S = b.saliendo, cuerpo = el('div'), cal = b.calendario, cajasCal = calendario(b, el('span', null, ext(FUENTES.ethA, 'nodo público de Ethereum (validadores con salida pedida)'), ' · ', ext(FUENTES.ethB, 'segundo nodo, independiente'), ' · ', ext(FUENTES.ethStaking, 'total en staking (ultrasound.money)'), '.'));

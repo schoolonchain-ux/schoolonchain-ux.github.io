@@ -18,7 +18,7 @@
   const traer = (u) => fetch(u + '?v=' + Math.floor(Date.now() / 600000), { signal: AbortSignal.timeout(15000) }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   const lectura = (partes) => { const viejo = partes.some((p) => (Date.now() - Date.parse(p.iso)) / 3600000 > 8); return el('div', { class: 'res-head ' + (viejo ? 'warn' : '') }, el('div', { class: 'sub2' }, partes.map((p, i) => el('span', null, i ? ' · ' : '', el('b', null, p.que + ': lectura del ' + fh(Date.parse(p.iso))), ' (' + cuando((Date.now() - Date.parse(p.iso)) / 3600000) + ')')))); };
   const curl = (s) => el('code', { style: 'word-break:break-all;display:block;margin:4px 0' }, s);
-  const ayuda = (items) => el('div', { class: 'ayuda' }, items.map((i) => el('div', { class: 'ai' }, el('b', null, i.k + '. '), i.n ? i.n : el('span', { html: i.v }))));
+  const ayuda = (items) => el('div', { class: 'ayuda' }, items.map((i) => el('div', { class: 'ai' }, i.k ? el('b', null, i.k + '. ') : null, i.n ? i.n : el('span', { html: i.v }))));
   const FUENTE = 'https://yields.llama.fi/poolsBorrow', DOC = 'https://defillama.com/docs/api';
   const AAVE_URL = 'https://api.v3.aave.com/graphql';
   const CURL_FUENTE = 'curl -s ' + FUENTE;
