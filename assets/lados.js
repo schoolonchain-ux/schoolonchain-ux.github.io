@@ -181,7 +181,7 @@
   }
 
   /* =============== 5b · ¿cuánto cuesta vender en sun.io? (data/liquidez-sunswap.json, lo renueva cada hora el publicador de EquipoIA) =============== */
-  // Misma cuenta que la pestaña «Liquidez sun.io» de Herramientas (assets/interp.js): el importe se escribe a mano y se recuerda entre las dos
+  // Misma cuenta que la pestaña «Cuánto cuesta vender» de Herramientas (assets/interp.js): el importe se escribe a mano y se recuerda entre las dos
   // (localStorage «liq-importe» / «liq-umbral»). Cada token sale con su veredicto y su coste; si el fichero falta o es viejo, el bloque lo dice.
   function liquidezSunswap() {
     if (!window.LIQ) return null;

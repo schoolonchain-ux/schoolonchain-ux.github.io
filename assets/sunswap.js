@@ -83,7 +83,7 @@
   SS.aviso = (t, ...k) => el('div', { class: 'ss-nota' }, t ? el('b', null, t + ' ') : null, ...k);
   SS.acordeon = (resumen, ...cuerpo) => el('details', { class: 'ss-det' }, el('summary', null, resumen), el('div', { class: 'ss-detc' }, ...cuerpo));
   /* enlace a la herramienta viva */
-  SS.herramienta = (texto) => el('div', { class: 'ss-cta' }, el('div', null, el('b', null, 'Pruébalo con tu importe. '), texto), el('a', { class: 'btn primary', href: 'herramientas.html#liquidez-sunswap' }, 'Abrir la herramienta «Liquidez sun.io» →'));
+  SS.herramienta = (texto) => el('div', { class: 'ss-cta' }, el('div', null, el('b', null, 'Pruébalo con tu importe. '), texto), el('a', { class: 'btn primary', href: 'herramientas.html#liquidez-sunswap' }, 'Abrir la herramienta «Cuánto cuesta vender» →'));
   /* bloque de texto del informe (lista de párrafos en Markdown) */
   SS.texto = (lineas) => { const w = el('div', { class: 'ss-md' }); let lista = null, tipo = null; for (const l of lineas) { const t = l.trim(); if (!t) { lista = null; continue; }
       const b = /^[-*]\s+(.*)/.exec(t), nu = /^(\d+)\.\s+(.*)/.exec(t);
@@ -114,7 +114,7 @@
     app.append(el('header', { class: 'rhead' }, el('span', { class: 'caso' }, 'Caso · sun.io V1–V4 · TRON · 11 nov 2026'),
       el('h1', null, 'sun.io bajo el microscopio: distribución del capital, titularidad y profundidad en V1–V4'),
       el('div', { class: 'sub' }, 'Estudio de un periodo cerrado, del 11-nov-2025 al 11-nov-2026, con datos leídos de la cadena TRON. Informe final validado el 12-nov-2026 (' + d.informe.edicion + '). Todo lo que ves se puede pulsar: cada gráfico tiene su botón «Datos» y las tablas son las del informe, tal cual.'),
-      el('div', { class: 'actions' }, el('a', { class: 'btn primary', href: SS.INFORME }, 'Leer el informe completo'), el('a', { class: 'btn', href: 'herramientas.html#liquidez-sunswap' }, 'Herramienta «Liquidez sun.io»'), el('a', { class: 'btn', href: 'investigacion/docs/SUNSWAP-INFORME-FINAL-2026-11-12.md', target: '_blank', rel: 'noopener' }, 'Texto original (.md) ↗'), el('a', { class: 'btn', href: 'reports/sunswap-microscopio/data.json', target: '_blank', rel: 'noopener' }, 'Datos de esta página (JSON) ↗'))));
+      el('div', { class: 'actions' }, el('a', { class: 'btn primary', href: SS.INFORME }, 'Leer el informe completo'), el('a', { class: 'btn', href: 'herramientas.html#liquidez-sunswap' }, 'Herramienta «Cuánto cuesta vender»'), el('a', { class: 'btn', href: 'investigacion/docs/SUNSWAP-INFORME-FINAL-2026-11-12.md', target: '_blank', rel: 'noopener' }, 'Texto original (.md) ↗'), el('a', { class: 'btn', href: 'reports/sunswap-microscopio/data.json', target: '_blank', rel: 'noopener' }, 'Datos de esta página (JSON) ↗'))));
     /* ficha del caso: dos estados y ocho apartados, como en las otras investigaciones */
     try { const N0 = window.NOVEDADES ? await window.NOVEDADES.cargar() : []; const K0 = await cargar('data/cambios.json');
       const fc = SS.meta && window.CASO ? CASO.ficha(SS.meta, { reejecutados: d.kpi.RE_N, exactos: d.kpi.RE_EX, huella: d.informe.huella, novedades: N0.filter((x) => x.caso === 'sunswap-microscopio').length || null, cambios: K0 && K0.cambios ? K0.cambios.filter((c) => c.caso === 'sunswap-microscopio').length : null }) : null; if (fc) app.append(fc);

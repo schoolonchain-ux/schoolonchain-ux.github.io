@@ -22,7 +22,7 @@
   const RUTAS = {
     comprobar: { zona: 'comprobar' }, 'z-comprobar': { zona: 'comprobar' },
     recientes: { zona: 'tether', tab: 'recientes' }, 'z-tether': { zona: 'tether' }, usdt0: { zona: 'tether', tab: 'usdt0' }, 'paridad-stablecoins': { zona: 'tether', tab: 'paridad' },
-    'z-cartera': { zona: 'cartera' }, 'riesgo-mercado': { zona: 'cartera', tab: 'riesgo' }, 'prueba-estres': { zona: 'cartera', tab: 'estres' }, estres: { zona: 'cartera', tab: 'estres' }, 'liquidez-venta': { zona: 'cartera', tab: 'salida' }, 'liquidez-sunswap': { zona: 'cartera', tab: 'sunswap' }, justlend: { zona: 'cartera', tab: 'justlend' }, 'recuperar-justlend': { zona: 'cartera', tab: 'justlend' },
+    'z-cartera': { zona: 'cartera' }, 'riesgo-mercado': { zona: 'cartera', tab: 'riesgo' }, 'prueba-estres': { zona: 'cartera', tab: 'estres' }, estres: { zona: 'cartera', tab: 'estres' }, 'liquidez-venta': { zona: 'cartera', tab: 'salida' }, 'liquidez-sunswap': { zona: 'cartera', tab: 'sunswap' }, 'cuanto-cuesta-vender': { zona: 'cartera', tab: 'sunswap' }, 'cuanto-cuesta-vender-en-sun-io': { zona: 'cartera', tab: 'sunswap' }, justlend: { zona: 'cartera', tab: 'justlend' }, 'recuperar-justlend': { zona: 'cartera', tab: 'justlend' },
     'z-mercado': { zona: 'mercado' },
     desbloqueos: { zona: 'trx', tab: 'desbloqueos' }, reparto: { zona: 'trx', tab: 'reparto' }, quema: { zona: 'trx', tab: 'quema' }, 'z-trx': { zona: 'trx' },
   };

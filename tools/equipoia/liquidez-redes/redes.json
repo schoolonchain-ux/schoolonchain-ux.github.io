@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "nota": "Redes y monedas de «Cuánto cuesta vender» distintas de TRON (TRON lo calcula liquidez-sunswap\\). Cada moneda se vende por la moneda estable de su red. Las direcciones se comprobaron contra DefiLlama (símbolo y precio) el 16-dic-2026; los decimales los da DefiLlama en cada lectura.",
+  "tamanosUsd": [100, 500, 1000, 5000, 10000, 50000, 100000, 250000, 500000, 1000000, 2500000, 5000000, 10000000],
+  "redes": [
+    {
+      "id": "ethereum", "nombre": "Ethereum", "chainId": 1, "llama": "ethereum",
+      "fuentes": ["ParaSwap", "KyberSwap"],
+      "estable": { "simbolo": "USDC", "direccion": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eB48", "decimales": 6 },
+      "explorador": { "url": "https://etherscan.io/token/", "nombre": "Etherscan" },
+      "tokens": [
+        { "simbolo": "WETH", "direccion": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2" },
+        { "simbolo": "WBTC", "direccion": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599" },
+        { "simbolo": "LINK", "direccion": "0x514910771AF9Ca656af840dff83E8264EcF986CA" },
+        { "simbolo": "UNI", "direccion": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984" },
+        { "simbolo": "AAVE", "direccion": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9" },
+        { "simbolo": "LDO", "direccion": "0x5A98FcBEA516Cf06857215779Fd812CA3beF1B32" },
+        { "simbolo": "PEPE", "direccion": "0x6982508145454Ce325dDbE47a25d4ec3d2311933" },
+        { "simbolo": "SHIB", "direccion": "0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE" }
+      ]
+    },
+    {
+      "id": "base", "nombre": "Base", "chainId": 8453, "llama": "base",
+      "fuentes": ["ParaSwap", "KyberSwap"],
+      "estable": { "simbolo": "USDC", "direccion": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "decimales": 6 },
+      "explorador": { "url": "https://basescan.org/token/", "nombre": "Basescan" },
+      "tokens": [
+        { "simbolo": "WETH", "direccion": "0x4200000000000000000000000000000000000006" },
+        { "simbolo": "cbBTC", "direccion": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf" },
+        { "simbolo": "AERO", "direccion": "0x940181a94A35A4569E4529A3CDfB74e38FD98631" },
+        { "simbolo": "BRETT", "direccion": "0x532f27101965dd16442E59d40670FaF5eBB142E4" },
+        { "simbolo": "VIRTUAL", "direccion": "0x0b3e328455c4059EEb9e3f84b5543F74E24e7E1b" },
+        { "simbolo": "DEGEN", "direccion": "0x4ed4E862860beD51a9570b96d89aF5E1B0Efefed" }
+      ]
+    },
+    {
+      "id": "arbitrum", "nombre": "Arbitrum", "chainId": 42161, "llama": "arbitrum",
+      "fuentes": ["ParaSwap", "KyberSwap"],
+      "estable": { "simbolo": "USDC", "direccion": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831", "decimales": 6 },
+      "explorador": { "url": "https://arbiscan.io/token/", "nombre": "Arbiscan" },
+      "tokens": [
+        { "simbolo": "WETH", "direccion": "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1" },
+        { "simbolo": "WBTC", "direccion": "0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f" },
+        { "simbolo": "ARB", "direccion": "0x912CE59144191C1204E64559FE8253a0e49E6548" },
+        { "simbolo": "GMX", "direccion": "0xfc5A1A6EB076a2C7aD06eD22C90d7E710E35ad0a" },
+        { "simbolo": "PENDLE", "direccion": "0x0c880f6761F1af8d9Aa9C466984b80DAb9a8c9e8" },
+        { "simbolo": "RDNT", "direccion": "0x3082CC23568eA640225c2467653dB90e9250AaA0" }
+      ]
+    },
+    {
+      "id": "bsc", "nombre": "BNB Chain", "chainId": 56, "llama": "bsc",
+      "fuentes": ["ParaSwap", "KyberSwap"],
+      "estable": { "simbolo": "USDC", "direccion": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", "decimales": 18 },
+      "explorador": { "url": "https://bscscan.com/token/", "nombre": "BscScan" },
+      "tokens": [
+        { "simbolo": "WBNB", "direccion": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c" },
+        { "simbolo": "BTCB", "direccion": "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c" },
+        { "simbolo": "ETH", "direccion": "0x2170Ed0880ac9A755fd29B2688956BD959F933F8" },
+        { "simbolo": "CAKE", "direccion": "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82" },
+        { "simbolo": "XVS", "direccion": "0xcF6BB5389c92Bdda8a3747Ddb454cB7a64626C63" }
+      ]
+    },
+    {
+      "id": "solana", "nombre": "Solana", "chainId": null, "llama": "solana",
+      "fuentes": ["Jupiter"],
+      "estable": { "simbolo": "USDC", "direccion": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "decimales": 6 },
+      "explorador": { "url": "https://solscan.io/token/", "nombre": "Solscan" },
+      "tokens": [
+        { "simbolo": "SOL", "direccion": "So11111111111111111111111111111111111111112" },
+        { "simbolo": "JUP", "direccion": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" },
+        { "simbolo": "JTO", "direccion": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL" },
+        { "simbolo": "BONK", "direccion": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" },
+        { "simbolo": "WIF", "direccion": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm" },
+        { "simbolo": "RAY", "direccion": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R" },
+        { "simbolo": "PYTH", "direccion": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3" }
+      ]
+    }
+  ]
+}
