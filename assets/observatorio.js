@@ -361,21 +361,23 @@
   function filasCorr() { const btc = D.activos[0].c; return D.activos.slice(1).map((a) => { const c30 = M.corr(a.c, btc, 30), prev = M.corr(a.c, btc, 30, 30), c90 = M.corr(a.c, btc, 90), b = M.beta(a.c, btc, 90); const d = c30 != null && prev != null ? c30 - prev : null; return { a, c30, prev, c90, b, d, e: d == null ? null : d <= -UMBRAL ? 'desacopla' : d >= UMBRAL ? 'acopla' : null }; }).sort((x, y) => (x.d == null ? 9 : x.d) - (y.d == null ? 9 : y.d)); }
   const c2 = (x) => sg(x, 2); const dif2 = (d) => (d == null ? SD : (Number(Math.abs(d).toFixed(2)) === 0 ? '' : d >= 0 ? '+' : '−') + nf(Math.abs(d), 2));
   const REGLA_CORR = 'Correlación de Pearson entre los rendimientos diarios de los dos activos, en los últimos 30 (o 90) días en que ambos tienen dato: 1 es moverse igual, 0 es no tener relación, −1 es moverse al revés. «Se desacoplan» cuando la correlación a 30 días ha caído ' + nf(UMBRAL, 2) + ' o más respecto a los 30 días anteriores; «se acoplan» cuando ha subido otro tanto.';
-  const LIMITE_CORR = 'Correlación no es causa, y con 30 días cambia mucho de una semana a otra. Dice si se mueven juntos, no cuál va mejor ni peor. Los precios son de un solo mercado (Binance).';
+  const SOLO_BINANCE = ' Los precios son de un solo mercado (Binance).';
+  const LIMITE_CORR = 'Correlación no es causa, y con 30 días cambia mucho de una semana a otra. Dice si se mueven juntos, no cuál va mejor ni peor.' + SOLO_BINANCE;
   // una pareja cualquiera: sus cifras y la correlación día a día
   function fichaPar(a, b) {
     const s30 = M.serieCorr(a.c, b.c, 30), s90 = M.serieCorr(a.c, b.c, 90); const c30 = M.corr(a.c, b.c, 30), p30 = M.corr(a.c, b.c, 30, 30), c90 = M.corr(a.c, b.c, 90), p90 = M.corr(a.c, b.c, 90, 90);
     const d = c30 != null && p30 != null ? c30 - p30 : null, d90 = c90 != null && p90 != null ? c90 - p90 : null; const pc = M.percentil(s30);
     let lo = -1, hi = -1; s30.forEach((v, i) => { if (typeof v !== 'number') return; if (lo < 0 || v < s30[lo]) lo = i; if (hi < 0 || v > s30[hi]) hi = i; });
     const bab = M.beta(a.c, b.c, 90), bba = M.beta(b.c, a.c, 90);
-    abrir({ t: a.n + ' y ' + b.n + ': ¿se mueven juntos?', sub: 'Con cierres diarios de Binance hasta el ' + DC() + '',
+    const llama = [a, b].find((x) => x.fuente === 'DefiLlama'); const nombreFuente = (x) => x.fuente || 'Binance';
+    abrir({ t: a.n + ' y ' + b.n + ': ¿se mueven juntos?', sub: 'Con cierres diarios de ' + (llama ? 'Binance y DefiLlama' : 'Binance') + ' hasta el ' + DC() + '',
       cifras: [['Correlación, últimos 30 días', c2(c30)], ['Correlación, los 30 días anteriores', c2(p30)], ['Cambio', dif2(d) + (d == null ? '' : d <= -UMBRAL ? ' · se desacoplan' : d >= UMBRAL ? ' · se acoplan' : ' · sin cambio de calado')],
         ['Correlación a 90 días', c2(c90) + (d90 == null ? '' : ' (' + dif2(d90) + ' frente a los 90 días anteriores)')],
         ['Comparado con su propia historia', pc == null ? SD : 'percentil ' + nf(pc, 0) + ' de 100: ' + (pc < 25 ? 'van más separados de lo que acostumbran' : pc > 75 ? 'van más juntos de lo que acostumbran' : 'dentro de lo que acostumbran')],
         ['Cuando menos se han movido juntos', lo < 0 ? SD : c2(s30[lo]) + ', el ' + fd(D.dias[lo])], ['Cuando más', hi < 0 ? SD : c2(s30[hi]) + ', el ' + fd(D.dias[hi])],
         ['Sensibilidad (90 días)', bab == null ? SD : 'cuando ' + b.s + ' se mueve un 1 %, ' + a.s + ' se mueve un ' + sg(bab, 2) + ' %' + (bba == null ? '' : '; cuando ' + a.s + ' se mueve un 1 %, ' + b.s + ' se mueve un ' + sg(bba, 2) + ' %')]],
       serie: { x: D.dias, y: s30, y2: s90, nombres: ['Correlación a 30 días', 'Correlación a 90 días'], fmt: c2, pie: 'Correlación entre ' + a.s + ' y ' + b.s + ', día a día, en toda la historia que comparten.' },
-      regla: REGLA_CORR + ' La sensibilidad es cuánto se mueve uno, de media, cuando el otro se mueve un 1 %, en los últimos 90 días.', limite: LIMITE_CORR, fuentes: [{ t: 'Cierres diarios de ' + a.par + ' (Binance)', u: a.url }, { t: 'Cierres diarios de ' + b.par + ' (Binance)', u: b.url }] });
+      regla: REGLA_CORR + ' La sensibilidad es cuánto se mueve uno, de media, cuando el otro se mueve un 1 %, en los últimos 90 días.', limite: llama ? LIMITE_CORR.replace(SOLO_BINANCE, '') + ' El precio de ' + llama.par + ' viene de DefiLlama y el de la otra parte de la pareja, de Binance: son dos fuentes, sus precios no coinciden al céntimo y, con poca liquidez, puede haber saltos.' : LIMITE_CORR, fuentes: [{ t: 'Cierres diarios de ' + a.par + ' (' + nombreFuente(a) + ')', u: a.url }, { t: 'Cierres diarios de ' + b.par + ' (' + nombreFuente(b) + ')', u: b.url }] });
   }
   // matriz: quién se mueve con quién
   let mxN = 30, mxModo = 'corr', mxG = 12; const cajaMx = el('div'); const MX = {};
@@ -402,6 +404,104 @@
       el('p', { class: 'ob-nota' }, (conCifra ? '' : 'Pasa por encima de una casilla para ver su cifra. ') + 'Pulsa una casilla para ver cómo se ha movido esa pareja a lo largo del tiempo. Un punto quiere decir que no hay días suficientes en común.'),
       el('div', { class: 'ob-par' }, el('span', null, 'Cualquier pareja de la cesta:'), selA, el('span', null, 'con'), selB, el('button', { class: 'ob-btn', onclick: ver }, 'Ver la pareja'), aviso));
   }
+  /* ---------- buscar un activo: ¿con cuáles de la cesta se mueve más? ---------- */
+  // Se escribe o se pega un símbolo, un nombre o la dirección de un contrato. Si está en la cesta se usan sus cierres; si no, el navegador pide su
+  // historia directamente a Binance (por el símbolo) o a DefiLlama (por la dirección). Las cuentas y las reglas de fechas están en assets/correlacion-busca.js.
+  function buscador() {
+    const CB = window.CBUSCA; if (!CB) return el('p', { class: 'ob-nota' }, 'El buscador de activos no se ha podido cargar.');
+    let N = 90, res = null, todas = false, ocupado = false; const caja = el('div');
+    const aviso = el('p', { class: 'ob-nota', role: 'status', 'aria-live': 'polite', style: 'margin:6px 0 0' }, ''); const decir = (t) => { aviso.textContent = t; };
+    const entrada = el('input', { class: 'ob-in', type: 'text', placeholder: 'FET, Bitcoin Cash o la dirección de un contrato', 'aria-label': 'Activo que buscar: símbolo, nombre o dirección de contrato', maxlength: '120', autocomplete: 'off', spellcheck: 'false', onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); buscar(); } } });
+    const boton = el('button', { class: 'ob-btn', type: 'button', onclick: () => buscar() }, 'Buscar');
+    const falla = (m) => Object.assign(new Error(m), { usuario: true });
+    async function leer(u) {
+      let r; try { r = await fetch(u, { cache: 'no-cache', signal: AbortSignal.timeout(20000) }); } catch (e) { throw Object.assign(falla('No he podido consultar el servicio de precios: puede que no haya conexión, que el navegador lo bloquee o que tarde demasiado.'), { red: true }); }
+      if (r.status === 418 || r.status === 429) throw falla('El servicio de precios pide esperar (demasiadas consultas desde esta conexión). Prueba de nuevo dentro de unos minutos.');
+      return { st: r.status, j: await r.json().catch(() => null) };
+    }
+    // Binance no manda el permiso de lectura en sus respuestas de error (comprobado con un par inexistente: 400 sin «Access-Control-Allow-Origin»),
+    // así que el navegador ve «no existe ese par» como un fallo de red. Se distingue preguntando algo que siempre responde con permiso (ping).
+    const binanceResponde = () => fetch('https://data-api.binance.vision/api/v3/ping', { cache: 'no-cache', signal: AbortSignal.timeout(8000) }).then((r) => r.ok, () => false);
+    async function desdeBinance(sim) {
+      const u = CB.urlBinance(sim); let r;
+      try { r = await leer(u); } catch (e) { if (e && e.red && await binanceResponde()) return null; throw e; }
+      if (r.st === 400 && r.j && r.j.code === -1121) return null; // «Invalid symbol»: no hay ese par
+      if (r.st !== 200 || !Array.isArray(r.j)) throw falla('Binance respondió con un error (' + r.st + '). Prueba de nuevo más tarde.');
+      return { s: sim, n: sim, par: sim + 'USDT', url: u, c: CB.cierresBinance(r.j, D.dias, Date.now()), fuera: true };
+    }
+    // lo que se compara tiene que llegar hasta el último día de la cesta y tener historia para la ventana más corta
+    function comprobar(a) {
+      const fin = M.ultimo(a.c), con = a.c.filter((x) => x != null).length;
+      if (fin < 0) throw falla('No tiene cierres entre el ' + fd(D.dias[0]) + ' y el ' + DC() + ', que es el periodo de la cesta.');
+      if (fin !== D.dias.length - 1) throw falla('Su último cierre es del ' + fd(D.dias[fin]) + ', anterior al último día de la cesta (' + DC() + '). No lo comparo con datos viejos.');
+      if (con < 31) throw falla('Solo tiene ' + con + ' días de historia; hacen falta al menos 31 para una correlación a 30 días.');
+    }
+    async function resolver(i) {
+      if (i.tipo === 'texto') {
+        const cesta = CB.buscarEnCesta(D.activos, i.candidatos);
+        if (cesta && cesta.tipo === 'uno') return { a: cesta.a, origen: 'cesta' };
+        if (cesta) throw falla('Coinciden varios activos de la cesta: ' + cesta.lista.map((x) => x.s + ' (' + x.n + ')').join(', ') + '. Escribe el símbolo exacto.');
+        const ex = CB.buscarExcluido(D.excluidos, i.candidatos);
+        if (CB.excluidoDefinitivo(ex)) throw falla(ex.s + ' (' + ex.n + ') está fuera de la cesta por esta razón: ' + ex.motivo + '. Si buscas otro activo con esas letras, pega la dirección de su contrato.');
+        const sims = CB.simbolosBinance(i.candidatos);
+        for (const sim of sims) { const a = await desdeBinance(sim); if (a) { comprobar(a); return { a, origen: 'binance' }; } }
+        throw falla(sims.length ? 'No encuentro «' + i.texto + '» ni en la cesta ni como par con USDT en Binance (o Binance no ha querido responder a esa consulta). Si es un activo que solo cotiza en cadena, pega la dirección de su contrato (0x… en Ethereum y otras cadenas; también vale «tron:T…» o la de Solana).' : 'No reconozco «' + i.texto + '» como símbolo. Prueba con el símbolo (FET), el nombre exacto o la dirección del contrato.');
+      }
+      const monedas = i.cadenas.map((ch) => ch + ':' + i.direccion), act = await leer(CB.urlLlamaActual(monedas)), nomCadena = (k) => CB.CADENAS[k.split(':')[0].toLowerCase()] || k.split(':')[0];
+      if (act.st !== 200 || !act.j || !act.j.coins) throw falla('DefiLlama respondió con un error (' + act.st + '). Prueba de nuevo más tarde.');
+      const claves = Object.keys(act.j.coins).filter((k) => act.j.coins[k] && act.j.coins[k].price > 0);
+      if (!claves.length) throw falla('DefiLlama no tiene precio para esa dirección en ' + i.cadenas.map((k) => CB.CADENAS[k]).join(', ') + '. Puede que sea de otra cadena o que no tenga mercado.');
+      if (claves.length > 1) throw falla('Esa dirección tiene precio en varias cadenas (' + claves.map(nomCadena).join(', ') + '). Escribe la cadena delante, por ejemplo «' + claves[0] + '».');
+      const moneda = claves[0], cadena = nomCadena(moneda), sim = String(act.j.coins[moneda].symbol || '?').toUpperCase();
+      const ini = Date.parse(D.dias[0] + 'T00:00:00Z') / 1000, hasta = Date.now() / 1000; let puntos = [], desde = ini; // el histórico llega en páginas de hasta 500 días
+      for (let v = 0; v < 6; v++) {
+        const r = await leer(CB.urlLlamaGrafico(moneda, desde)); if (r.st !== 200) throw falla('DefiLlama respondió con un error (' + r.st + ') al pedir el histórico.');
+        const p = (Object.values((r.j && r.j.coins) || {})[0] || {}).prices || []; if (!p.length) break;
+        puntos = puntos.concat(p); const ult = p[p.length - 1].timestamp; if (!(ult > desde) || ult >= hasta - 2 * 86400) break; desde = ult + 3600;
+      }
+      const a = { s: sim, n: sim + ' en ' + cadena, par: sim + ' en ' + cadena, url: CB.urlLlamaGrafico(moneda, ini), c: CB.cierresLlama(puntos, D.dias), fuera: true, fuente: 'DefiLlama' };
+      comprobar(a); return { a, origen: 'llama' };
+    }
+    async function buscar() {
+      if (ocupado) return; const i = CB.interpretar(entrada.value);
+      if (i.tipo === 'vacio') { res = null; pintar(); decir('Escribe un símbolo (por ejemplo FET), un nombre o la dirección de un contrato.'); return; }
+      if (i.tipo === 'invalido') { res = null; pintar(); decir(i.motivo); return; }
+      ocupado = true; boton.disabled = true; decir('Buscando…');
+      try { res = await resolver(i); todas = false; decir(''); N = CB.ordenar(M, res.a.c, D.activos, 90, res.a).filas.length ? 90 : 30; } // un activo con menos de 90 días de historia se abre en 30
+      catch (e) { res = null; decir(e && e.usuario ? e.message : 'No he podido completar la búsqueda: ' + (e && e.message ? e.message : 'error desconocido') + '.'); }
+      finally { ocupado = false; boton.disabled = false; }
+      pintar();
+    }
+    const lista = (v) => (v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' y ' + v[v.length - 1]);
+    function pintar() {
+      if (!res) { caja.replaceChildren(); return; }
+      const a = res.a, VENT = [30, 90, 180], por = {}; for (const k of VENT) por[k] = CB.ordenar(M, a.c, D.activos, k, a);
+      const L = por[N], nombre = (f) => f.a.s + ' (' + c2(f.r) + ')', dias = a.c.filter((x) => x != null).length;
+      const q = L.filas.length ? M.destacadas(L.filas.map((f) => f.r)) : null;
+      const menos = q && q.cero !== q.alto ? 'la que menos relación tiene, ' + nombre(L.filas[q.cero]) : null, reves = q && q.reves != null && q.reves !== q.cero && q.reves !== q.alto ? 'la que más se mueve al revés, ' + nombre(L.filas[q.reves]) : null;
+      const frase = !L.filas.length ? 'Con ' + N + ' días no hay datos suficientes en común con ningún activo de la cesta' + (N > 30 ? '; prueba con una ventana más corta.' : '.')
+        : 'En los últimos ' + N + ' días, con cierres hasta el ' + DC() + ', ' + a.s + ' se ha movido más como ' + lista(L.filas.slice(0, 3).map(nombre)) + '.' + ([menos, reves].some(Boolean) ? ' Por el otro lado, ' + [menos, reves].filter(Boolean).join('; y ') + '.' : '');
+      const origen = res.origen === 'cesta' ? [a.s + ' ya está en la cesta: uso sus cierres diarios de la lectura de mercado, hasta el ' + DC() + ' (', el('a', { href: a.url, target: '_blank', rel: 'noopener noreferrer' }, 'respuesta en bruto'), ').']
+        : [a.s + ' no está en la cesta. Su historia (' + nf(dias) + ' días, hasta el ' + DC() + ') la ha pedido tu navegador directamente a ' + (a.fuente || 'Binance') + ' (', el('a', { href: a.url, target: '_blank', rel: 'noopener noreferrer' }, 'respuesta en bruto'), ').' + (D.activos.some((x) => x.s === a.s) ? ' Ojo: la cesta ya tiene un activo con el símbolo ' + a.s + ' y sale en la lista; si es el mismo, su correlación con él debería ser cercana a 1.' : '')];
+      const filas = (todas ? L.filas : L.filas.slice(0, 10)).map((f) => ({ t: f.a.s, sub: f.a.n, v: f.r, txt: c2(f.r), abre: () => fichaPar(a, f.a) }));
+      const tabla = el('table', { class: 'ob-t' }, el('thead', null, el('tr', null, ['Puesto', 'Activo'].concat(VENT.map((k) => 'Correlación a ' + k + ' d')).map((t) => el('th', null, t)))),
+        el('tbody', null, L.filas.map((f, k) => el('tr', { class: 'cl', onclick: () => fichaPar(a, f.a) }, el('td', null, String(k + 1)), el('td', null, f.a.s, el('span', { class: 'n2' }, f.a.n)), VENT.map((w) => { const g = por[w].filas.find((x) => x.a === f.a); return el('td', null, w === N ? el('b', null, g ? c2(g.r) : SD) : (g ? c2(g.r) : SD)); })))
+          .concat(L.sinDato.map((b) => el('tr', null, el('td', null, '—'), el('td', null, b.s, el('span', { class: 'n2' }, b.n)), VENT.map(() => el('td', { class: 'ob-nota', style: 'margin:0' }, SD)))))));
+      caja.replaceChildren(...[ // replaceChildren escribe «null» si le llega un hueco: se quitan antes
+        el('p', { class: 'ob-nota', style: 'margin:10px 0 6px' }, origen),
+        el('div', { class: 'ob-sels' }, selector(VENT.map((k) => [k, k + ' días']), N, (k) => { N = k; todas = false; pintar(); })),
+        el('p', { class: 'ob-nota', style: 'margin:0 0 8px' }, frase),
+        L.filas.length ? barras(filas, null) : null,
+        L.filas.length > 10 ? el('button', { class: 'ob-btn', type: 'button', onclick: () => { todas = !todas; pintar(); } }, todas ? 'Ver solo las 10 primeras' : 'Ver las ' + L.filas.length) : null,
+        L.sinDato.length ? el('p', { class: 'ob-nota' }, 'Sin dato a ' + N + ' días (no tienen ' + N + ' días en común con ' + a.s + '): ' + L.sinDato.map((b) => b.s).join(', ') + '.') : null,
+        L.filas.length ? plegada(tabla) : null,
+        el('p', { class: 'ob-nota' }, 'Cómo se ordena: correlación de Pearson entre los rendimientos diarios de ' + a.s + ' y los de cada activo de la cesta, en los últimos ' + N + ' días en que los dos tienen dato: 1 es moverse igual, 0 es no tener relación, −1 es moverse al revés. Pulsa una fila para ver la pareja día a día y de dónde sale cada precio.'),
+        el('p', { class: 'ob-nota' }, res.origen === 'llama' ? LIMITE_CORR.replace(SOLO_BINANCE, '') + ' El precio de ' + a.par + ' viene de DefiLlama y el de la cesta, de Binance: son dos fuentes, sus precios no coinciden al céntimo y, con poca liquidez, puede haber saltos.' : LIMITE_CORR + (res.origen === 'binance' ? ' Con un símbolo se usa el par con esas letras en Binance, y no se puede comprobar que sea el activo que tienes en mente: hay letras repetidas entre activos distintos. Con la dirección del contrato no hay duda.' : ''))].filter((x) => x != null));
+    }
+    return el('div', { id: 'buscar-activo' }, el('h3', { class: 'ob-h3' }, 'Busca un activo: ¿con cuáles se mueve más?'),
+      el('p', { class: 'ob-sub', style: 'margin:0 0 6px' }, 'Escribe o pega un símbolo (FET), un nombre (Bitcoin Cash) o la dirección de un contrato. Te digo qué activos de la cesta se han movido más como él. Si no está en la cesta, tu navegador trae su historia directamente de Binance (si es un símbolo) o de DefiLlama (si es una dirección); esta web no guarda lo que escribes.'),
+      el('div', { class: 'ob-par', style: 'margin-top:6px' }, entrada, boton), aviso, caja);
+  }
   function desacoples() {
     const btc = D.activos[0]; const F = filasCorr(); pintarMatriz();
     const m30 = M.mediana(F.map((f) => f.c30)), mPrev = M.mediana(F.map((f) => f.prev)); const nDes = F.filter((f) => f.e === 'desacopla').length, nAco = F.filter((f) => f.e === 'acopla').length;
@@ -409,7 +509,7 @@
     return el('section', { class: 'zp', id: 'desacoples' }, el('p', { class: 'kick' }, 'Pregunta 4'), el('h2', null, '¿Qué activos se están desacoplando?'), el('p', { class: 'ob-sub' }, 'Cuánto se mueve cada activo al compás de bitcoin estos 30 días, comparado con los 30 anteriores. Con cierres hasta el ' + DC() + ': ' + (nDes === 1 ? '1 se desacopla' : nDes + ' se desacoplan') + ' y ' + (nAco === 1 ? '1 se acopla' : nAco + ' se acoplan') + '. La correlación mediana de la cesta con bitcoin es ' + c2(m30) + (mPrev == null ? '' : ' (' + c2(mPrev) + ' en los 30 días anteriores)') + '. Arriba, los que más se han separado.'),
       el('div', { class: 'ob-tw' }, el('table', { class: 'ob-t' }, el('thead', null, el('tr', null, ['Activo', 'Con BTC, 30 d', '30 d anteriores', 'Cambio', '', 'Con BTC, 90 d', 'Sensibilidad'].map((t) => el('th', null, t)))), el('tbody', null, F.map(fila)))),
       el('p', { class: 'ob-nota' }, 'Regla fija: «se desacopla» si la correlación a 30 días ha caído ' + nf(UMBRAL, 2) + ' o más; «se acopla» si ha subido otro tanto. Sensibilidad: cuánto se mueve el activo cuando bitcoin se mueve un 1 %, en los últimos 90 días. Con cierres hasta el ' + DC() + '. Pulsa una fila para ver la pareja a lo largo del tiempo.'),
-      el('h3', { class: 'ob-h3' }, 'Quién se mueve con quién'), cajaMx);
+      buscador(), el('h3', { class: 'ob-h3' }, 'Quién se mueve con quién'), cajaMx);
   }
 
   /* ---------- gráficos de conjunto: el gráfico va primero; cada marca abre sus datos completos y la tabla queda plegada debajo ---------- */

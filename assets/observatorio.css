@@ -65,6 +65,9 @@
 .ob-par{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;font-size:13.5px;color:var(--soft)}
 .ob-sel{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;max-width:100%}
 .ob-btn{border:1px solid var(--fg);background:var(--fg);color:var(--bg);border-radius:999px;padding:6px 14px;font:600 12.5px inherit;cursor:pointer}.ob-btn:hover{opacity:.85}
+.ob-btn:disabled{opacity:.5;cursor:default}
+.ob-in{flex:1 1 280px;min-width:0;max-width:460px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:7px 10px;font:inherit;font-size:13.5px}
+.ob-in:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .ob-bars{display:grid;gap:2px;margin:6px 0 4px}
 .ob-br{display:grid;grid-template-columns:minmax(120px,250px) minmax(0,1fr) minmax(104px,auto);gap:10px;align-items:center;border:0;background:none;color:inherit;font:inherit;font-size:13.5px;padding:5px 6px;border-radius:8px;cursor:pointer;text-align:left;width:100%;min-width:0}
 .ob-br:hover{background:color-mix(in srgb,var(--acc) 9%,transparent)}
