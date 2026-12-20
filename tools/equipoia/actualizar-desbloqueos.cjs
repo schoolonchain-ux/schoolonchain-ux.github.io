@@ -69,19 +69,29 @@ async function post(url, body, headers) {
   // 4. estado de cada cuenta con desbloqueo en curso
   const objetivo = cuentas.filter((c) => c.desbloqueandoTrx > 0).sort((a, c) => c.desbloqueandoTrx - a.desbloqueandoTrx);
   console.log('cuentas con desbloqueo en curso:', objetivo.length);
-  const estados = new Map(), errores = [];
-  for (const c of objetivo) {
-    await sleep(350);
-    const r = await post(GRID + '/wallet/getaccount', { address: c.address, visible: true }, hTG);
-    if (r.status === 200 && r.json) { const e = resumirCuentaTron(r.json); if (e.activada) { estados.set(c.address, e); continue; } }
-    errores.push(c.address);
+  const estados = new Map();
+  // devuelve null si la cuenta quedó leída; si no, lo que contestó la red (para dejarlo escrito en el registro)
+  const leer = async (address) => {
+    const r = await post(GRID + '/wallet/getaccount', { address, visible: true }, hTG);
+    if (r.status === 200 && r.json) { const e = resumirCuentaTron(r.json); if (e.activada) { estados.set(address, e); return null; } }
+    return 'HTTP ' + r.status + ' ' + JSON.stringify(r.json).slice(0, 120);
+  };
+  let errores = [];
+  for (const c of objetivo) { await sleep(350); const m = await leer(c.address); if (m) errores.push([c.address, m]); }
+  // las que fallan (límite de la red, cortes) se vuelven a pedir: una cuenta sin leer deja el calendario descuadrado con el total
+  for (let v = 1; v <= 3 && errores.length; v++) {
+    console.log('reintento', v, 'de', errores.length, 'cuentas:', errores.map((x) => x.join(' ')).join(' | '));
+    await sleep(10000 * v); const quedan = [];
+    for (const [a] of errores) { await sleep(1500); const m = await leer(a); if (m) quedan.push([a, m]); }
+    errores = quedan;
   }
+  errores = errores.map((x) => x[0]);
   console.log('leídas', estados.size, 'errores', errores.length);
   const r = calcular({ cuentas, estados, errores, suministro, serieStake, ahora, diasDemora, fuente: { leido: new Date(t0).toISOString() } });
   // 5. eventos individuales (para el calendario detallado de la web)
   const tag = new Map(cuentas.map((c) => [c.address, c.tag]));
   const eventos = [];
-  for (const [address, e] of estados) for (const u of e.pendienteDeRetirar) eventos.push({ a: address, t: tag.get(address) || null, e: u.expira, x: Math.round(u.trx * 100) / 100 });
+  for (const [address, e] of estados) for (const u of e.pendienteDeRetirar) eventos.push({ a: address, t: tag.get(address) || null, e: u.expira, x: Math.round(u.trx * 100) / 100, r: u.recurso });
   eventos.sort((a, b) => (a.e || 9e15) - (b.e || 9e15));
   // todas las cuentas con TRX ya retirable y sin retirar (la web enseña la lista entera, no solo las 5 mayores)
   const yaPor = {}; for (const ev of eventos) if (ev.e && ev.e <= t0) yaPor[ev.a] = (yaPor[ev.a] || 0) + ev.x;
