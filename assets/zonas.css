@@ -53,7 +53,7 @@
 .zp .chip:hover{border-color:var(--acc);color:var(--fg)}
 
 /* herramientas largas: se ve lo principal y el resto se abre con «Ver todo» */
-.plegable{position:relative;max-height:var(--alto,600px);overflow:hidden}
+.plegable{position:relative;max-height:var(--alto,600px);overflow:hidden;overflow:clip}
 .plegable.corta,.plegable.abierto{max-height:none;overflow:visible}
 .plegable:not(.corta):not(.abierto)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(to bottom,transparent,var(--pan));pointer-events:none}
 .ver-mas{margin-top:12px}

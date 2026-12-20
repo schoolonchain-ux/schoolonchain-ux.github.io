@@ -60,7 +60,8 @@
     montado[id] = el('div'); t.render(montado[id]); document.getElementById(RAIZ[id]).replaceChildren(montado[id]); plegable(id);
   }
   const caja = (titulo, ...k) => el('div', { class: 'card', style: 'margin:12px 0' }, titulo ? el('h3', null, titulo) : null, ...k);
-  const irA = (nodo) => { nodo.scrollIntoView({ behavior: 'smooth', block: 'start' }); nodo.classList.add('flash'); setTimeout(() => nodo.classList.remove('flash'), 1800); };
+  // si el destino está en una sección plegada se abre antes: si no, la sección se desplaza por dentro y el velo del pliegue queda a mitad del contenido
+  const irA = (nodo) => { const p = nodo.closest('.plegable'); if (p && !p.classList.contains('abierto') && !p.classList.contains('corta') && p.nextElementSibling) p.nextElementSibling.click(); nodo.scrollIntoView({ behavior: 'smooth', block: 'start' }); nodo.classList.add('flash'); setTimeout(() => nodo.classList.remove('flash'), 1800); };
   // una cifra grande que se puede pulsar: lleva a la tabla o al origen de donde sale
   const kpc = (l, v, s, accion, pista) => { const t = el('div', { class: 'kpi' + (accion ? ' clk' : ''), role: accion ? 'button' : null, tabindex: accion ? '0' : null }, el('div', { class: 'kl' }, l), el('div', { class: 'kv' }, v), el('div', { class: 'kn' }, s), accion ? el('div', { class: 'ko' }, (pista || 'Ver de dónde sale') + ' →') : null); if (accion) { t.addEventListener('click', accion); t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); accion(); } }); } return t; };
   const ext = (href, texto) => el('a', { class: 'lnk', href, target: '_blank', rel: 'noopener', title: 'Se abre en otra pestaña' }, texto);
