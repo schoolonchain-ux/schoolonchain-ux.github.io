@@ -1,15 +1,15 @@
 {
  "version": 1,
- "leidoEn": "2026-12-22T06:40:27.166Z",
- "cuentasEnLaRed": 422247613,
+ "leidoEn": "2026-12-22T12:08:41.815Z",
+ "cuentasEnLaRed": 422303807,
  "cuentasAnalizadas": 10000,
- "ofertaTrx": 95101241676,
- "saldoDeLaCuentaNTrx": 143693,
+ "ofertaTrx": 95101310141,
+ "saldoDeLaCuentaNTrx": 143659,
  "grupos": {
   "exchange": {
    "cuentas": 45,
-   "trx": 11424450572,
-   "pct": 12.013
+   "trx": 11428161558,
+   "pct": 12.017
   },
   "fondo_o_institucion": {
    "cuentas": 1,
@@ -18,17 +18,17 @@
   },
   "otros_etiquetados": {
    "cuentas": 35,
-   "trx": 165107747,
+   "trx": 165073703,
    "pct": 0.174
   },
   "contrato": {
    "cuentas": 10,
-   "trx": 15139161488,
-   "pct": 15.919
+   "trx": 15132572263,
+   "pct": 15.912
   },
   "ballena_sin_identificar": {
    "cuentas": 9909,
-   "trx": 62720414522,
+   "trx": 62720277862,
    "pct": 65.951
   },
   "atribuido_externo": {
@@ -38,9 +38,9 @@
   }
  },
  "cola": {
-  "cuentas": 422237613,
-  "trx": 5511880352,
-  "pct": 5.796
+  "cuentas": 422293807,
+  "trx": 5514997760,
+  "pct": 5.799
  },
  "cuentasPorGrupo": {
   "exchange": [
@@ -116,7 +116,7 @@
    {
     "puesto": 70,
     "a": "TEPSrSYPDSQ7yXpMFPq91Fb1QEWpMkRGfn",
-    "trx": 133792546,
+    "trx": 133759883,
     "pct": 0.141,
     "etiqueta": "MXC"
    },
@@ -129,18 +129,18 @@
     "recordada": true
    },
    {
-    "puesto": 83,
-    "a": "TJTKCzQpsG19CSMYF9TPtxz6wSHPSyeKfa",
-    "trx": 89074566,
-    "pct": 0.094,
-    "etiqueta": "Binance-Hot 12"
-   },
-   {
     "puesto": 84,
     "a": "TBA6CypYJizwA9XdC7Ubgc5F1bxrQ7SqPt",
-    "trx": 88952772,
-    "pct": 0.094,
+    "trx": 87127587,
+    "pct": 0.092,
     "etiqueta": "Gate"
+   },
+   {
+    "puesto": 85,
+    "a": "TJTKCzQpsG19CSMYF9TPtxz6wSHPSyeKfa",
+    "trx": 87072394,
+    "pct": 0.092,
+    "etiqueta": "Binance-Hot 12"
    },
    {
     "puesto": 88,
@@ -190,49 +190,49 @@
    {
     "puesto": 169,
     "a": "TU4vEruvZwLLkSfV9bNw12EJTPvNr7Pvaa",
-    "trx": 18337770,
+    "trx": 18496125,
     "pct": 0.019,
     "etiqueta": "Bybit"
    },
    {
-    "puesto": 280,
+    "puesto": 259,
+    "a": "TDoXUNZ6PajKuiUkcYg3EDSV9bnqGqsbcf",
+    "trx": 10676044,
+    "pct": 0.011,
+    "etiqueta": "FixedFloat Exchange Hot Wallet"
+   },
+   {
+    "puesto": 281,
     "a": "TTH75Z9rfRgzCLNDDYBaR2WjUvuSDRtSMg",
     "trx": 10003256,
     "pct": 0.011,
     "etiqueta": "Bybit Cold"
    },
    {
-    "puesto": 286,
+    "puesto": 287,
     "a": "TAYVfoeN2HX3TR1Rbytq7C26rf7Swu3aSC",
     "trx": 9954490,
     "pct": 0.01,
     "etiqueta": "Heleket Hot Wallet 1"
    },
    {
-    "puesto": 293,
+    "puesto": 291,
     "a": "TG2CMGxnTPgQ6V58kiKd7wbyN8ewtAmY76",
-    "trx": 9632409,
+    "trx": 9771482,
     "pct": 0.01,
     "etiqueta": "Kraken: Hot Wallet"
    },
    {
-    "puesto": 306,
-    "a": "TDoXUNZ6PajKuiUkcYg3EDSV9bnqGqsbcf",
-    "trx": 9218409,
-    "pct": 0.01,
-    "etiqueta": "FixedFloat Exchange Hot Wallet"
-   },
-   {
     "puesto": 342,
     "a": "TMw1Mzm6FWu1iRAWUeJvW1BiYFGVZbBzZx",
-    "trx": 8220891,
+    "trx": 8219980,
     "pct": 0.009,
     "etiqueta": "WestWallet Exchange Hot Wallet"
    },
    {
     "puesto": 371,
     "a": "TXFBqBbqJommqZf7BV8NNYzePh97UmJodJ",
-    "trx": 7611343,
+    "trx": 7610357,
     "pct": 0.008,
     "etiqueta": "Bitfinex"
    },
@@ -252,119 +252,119 @@
     "etiqueta": "Kucoin-Cold"
    },
    {
-    "puesto": 514,
+    "puesto": 518,
     "a": "TJ7hhYhVhaxNx6BPyq7yFpqZrQULL3JSdb",
-    "trx": 5336755,
+    "trx": 5239049,
     "pct": 0.006,
     "etiqueta": "Bitget 9"
    },
    {
-    "puesto": 718,
-    "a": "TNiXZSD38dwRjZ5fXKn1im8crWkfqzskvH",
-    "trx": 3497949,
+    "puesto": 722,
+    "a": "TYLRgzUKgLHw5wCYox2xRUkCQaWo9koP6K",
+    "trx": 3457296,
     "pct": 0.004,
-    "etiqueta": "Binance-Hot 21"
+    "etiqueta": "Binance-Hot 13"
    },
    {
-    "puesto": 736,
-    "a": "TDB1RpAHPQdGqfb1qi8J2jLY2oGe2jSy8A",
-    "trx": 3375790,
+    "puesto": 725,
+    "a": "TCQ8X6x9GiK4khydWVKfLJvm8H6WK3RE8B",
+    "trx": 3446170,
     "pct": 0.004,
-    "etiqueta": "Binance-Hot 19"
+    "etiqueta": "Binance-Hot 14"
    },
    {
-    "puesto": 741,
+    "puesto": 738,
+    "a": "TE4mtETxcuHHbprQmQkyVSaCC48Q5yk21i",
+    "trx": 3371295,
+    "pct": 0.004,
+    "etiqueta": "Binance-Hot 16"
+   },
+   {
+    "puesto": 784,
+    "a": "TGpTXS67vXyPERWMC2iQSG27TosfD13HLZ",
+    "trx": 3185642,
+    "pct": 0.003,
+    "etiqueta": "Binance-Hot 17"
+   },
+   {
+    "puesto": 822,
     "a": "TGnBDu95RaJEaw7dJpqzHt8Sy7faayBGvj",
-    "trx": 3362649,
-    "pct": 0.004,
+    "trx": 3026141,
+    "pct": 0.003,
     "etiqueta": "Binance-Hot 20"
    },
    {
-    "puesto": 742,
+    "puesto": 844,
+    "a": "TADfh7Q4KA9LD6WfjjjcPMNra33gNRrCkb",
+    "trx": 2934784,
+    "pct": 0.003,
+    "etiqueta": "Binance-Hot 18"
+   },
+   {
+    "puesto": 864,
+    "a": "TDB1RpAHPQdGqfb1qi8J2jLY2oGe2jSy8A",
+    "trx": 2874858,
+    "pct": 0.003,
+    "etiqueta": "Binance-Hot 19"
+   },
+   {
+    "puesto": 952,
     "a": "TTU4bhRuPEtaSWPXvvRQ7CVnyHs6cGu24e",
-    "trx": 3349718,
-    "pct": 0.004,
+    "trx": 2503644,
+    "pct": 0.003,
     "etiqueta": "Binance-Hot 15"
    },
    {
-    "puesto": 1154,
+    "puesto": 1101,
     "a": "TDoyjmPJHzRFmYfCRLRsPhKjLETwd9fKr9",
-    "trx": 2008646,
+    "trx": 2130613,
     "pct": 0.002,
     "etiqueta": "Coinone"
    },
    {
-    "puesto": 1214,
+    "puesto": 1109,
     "a": "TP1V18T1UvFMA2RtFzLfa6n4BGkygHtWHZ",
-    "trx": 1925985,
+    "trx": 2121405,
     "pct": 0.002,
     "etiqueta": "Bithumb Exchange Hot Wallet"
    },
    {
-    "puesto": 1442,
-    "a": "TYLRgzUKgLHw5wCYox2xRUkCQaWo9koP6K",
-    "trx": 1569075,
+    "puesto": 1554,
+    "a": "TNiXZSD38dwRjZ5fXKn1im8crWkfqzskvH",
+    "trx": 1445402,
     "pct": 0.002,
-    "etiqueta": "Binance-Hot 13"
+    "etiqueta": "Binance-Hot 21"
    },
    {
-    "puesto": 1538,
+    "puesto": 1577,
     "a": "TLaGjwhvA8XQYSxFAcAXy7Dvuue9eGYitv",
-    "trx": 1475353,
-    "pct": 0.002,
+    "trx": 1418295,
+    "pct": 0.001,
     "etiqueta": "OKX Hot Wallet 8"
    },
    {
-    "puesto": 1578,
-    "a": "TE4mtETxcuHHbprQmQkyVSaCC48Q5yk21i",
-    "trx": 1416018,
-    "pct": 0.001,
-    "etiqueta": "Binance-Hot 16"
-   },
-   {
-    "puesto": 1633,
-    "a": "TCQ8X6x9GiK4khydWVKfLJvm8H6WK3RE8B",
-    "trx": 1369563,
-    "pct": 0.001,
-    "etiqueta": "Binance-Hot 14"
-   },
-   {
-    "puesto": 1673,
-    "a": "TGpTXS67vXyPERWMC2iQSG27TosfD13HLZ",
-    "trx": 1330378,
-    "pct": 0.001,
-    "etiqueta": "Binance-Hot 17"
-   },
-   {
-    "puesto": 1683,
-    "a": "TADfh7Q4KA9LD6WfjjjcPMNra33gNRrCkb",
-    "trx": 1318877,
-    "pct": 0.001,
-    "etiqueta": "Binance-Hot 18"
-   },
-   {
-    "puesto": 3762,
+    "puesto": 3764,
     "a": "TFrRVZFoHty7scd2a1q6BDxPU5fyqiB4iR",
     "trx": 516420,
     "pct": 0.001,
     "etiqueta": "Bitget 1"
    },
    {
-    "puesto": 4623,
+    "puesto": 4618,
     "a": "TM1zzNDZD2DPASbKcgdVoTYhfmYgtfwx9R",
     "trx": 401284,
     "pct": 0,
     "etiqueta": "Okex 1"
    },
    {
-    "puesto": 8316,
+    "puesto": 8311,
     "a": "TUpHuDkiCCmwaTZBHZvQdwWzGNm5t8J2b9",
     "trx": 183409,
     "pct": 0,
     "etiqueta": "Kucoin 4"
    },
    {
-    "puesto": 8686,
+    "puesto": 8673,
     "a": "TK1U4Hym23Jz9fP3p8oker4A8VQdoq88Ms",
     "trx": 172529,
     "pct": 0,
@@ -375,22 +375,22 @@
    {
     "puesto": 1,
     "a": "TU3kjFuhtEo42tsCBtfYUAZxoqQ4yuSLQ5",
-    "trx": 9911133866,
-    "pct": 10.422,
+    "trx": 9912762180,
+    "pct": 10.423,
     "etiqueta": "STRXProxy"
    },
    {
     "puesto": 2,
     "a": "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR",
-    "trx": 3306978772,
-    "pct": 3.477,
+    "trx": 3305935755,
+    "pct": 3.476,
     "etiqueta": "WTRX"
    },
    {
     "puesto": 14,
     "a": "TE2RzoSV3wFK99w6J9UnnZ4vLfXYoxvRwP",
-    "trx": 1590271629,
-    "pct": 1.672,
+    "trx": 1589011431,
+    "pct": 1.671,
     "etiqueta": "CEther"
    },
    {
@@ -403,8 +403,8 @@
    {
     "puesto": 74,
     "a": "TVjuTE3V5bMVdpfNhid8kD2v35T2k1u1Br",
-    "trx": 124357583,
-    "pct": 0.131,
+    "trx": 118438850,
+    "pct": 0.125,
     "etiqueta": "PoolManager"
    },
    {
@@ -422,21 +422,21 @@
     "etiqueta": "TFi3v5PtYRnVdC43qSvPR3upZhgreiURga"
    },
    {
-    "puesto": 220,
+    "puesto": 221,
     "a": "TEWQKz9Rzn4rtNPgcChKW4C7vC5BayJFrT",
     "trx": 13345774,
     "pct": 0.014,
     "etiqueta": "SunStakerSimpleStandAlone"
    },
    {
-    "puesto": 245,
+    "puesto": 247,
     "a": "TCkBkQBnSmsNXJvdn5ihPKUjUSHrjfT5xv",
-    "trx": 11380464,
+    "trx": 11384871,
     "pct": 0.012,
     "etiqueta": "TCkBkQBnSmsNXJvdn5ihPKUjUSHrjfT5xv"
    },
    {
-    "puesto": 252,
+    "puesto": 253,
     "a": "TXXD6jwUYdPRcMA3CP6gCWPQPY7LwrD5mZ",
     "trx": 10870897,
     "pct": 0.011,
@@ -456,7 +456,7 @@
    {
     "puesto": 101,
     "a": "TA3fr8DX9EJjE1LunfWZcrHmz6qVbhtwLA",
-    "trx": 52927017,
+    "trx": 52942817,
     "pct": 0.056,
     "etiqueta": "TronLucky DepositAndWithdraw 1"
    },
@@ -470,14 +470,14 @@
    {
     "puesto": 165,
     "a": "TDD97yguPESTpcrJMqU6h2ozZbibv4Vaqm",
-    "trx": 18880364,
+    "trx": 18880222,
     "pct": 0.02,
     "etiqueta": "SR Partners"
    },
    {
     "puesto": 321,
     "a": "TSCsF4wVuwvYKfVtTnzsTrfjRYs2m11rAy",
-    "trx": 8794199,
+    "trx": 8793991,
     "pct": 0.009,
     "etiqueta": "001k.bot Hot Wallet 1"
    },
@@ -505,63 +505,63 @@
    {
     "puesto": 406,
     "a": "TQgxyP1jDXGBvmgwqnJ7jKkEqWEogfRM5V",
-    "trx": 6902252,
+    "trx": 6901731,
     "pct": 0.007,
     "etiqueta": "Well Wallet Hot 2"
    },
    {
-    "puesto": 767,
+    "puesto": 772,
     "a": "TCTSGYpsV7hjvaFDrjzcvWr9UU7pWyjHnR",
-    "trx": 3273053,
+    "trx": 3246725,
     "pct": 0.003,
     "etiqueta": "Cobo Custody"
    },
    {
-    "puesto": 815,
+    "puesto": 813,
     "a": "TFteLKKHFVG47aVcj2sqUAWT7gzFbdQ7M7",
     "trx": 3050000,
     "pct": 0.003,
     "etiqueta": "ONUS Exchange Hot Wallet"
    },
    {
-    "puesto": 824,
+    "puesto": 821,
     "a": "TApNqy5BNx11TiNa7oibbBUV63BY5a2sNE",
-    "trx": 3018053,
+    "trx": 3026830,
     "pct": 0.003,
     "etiqueta": "OURBIT Exchange Hot Wallet"
    },
    {
-    "puesto": 1404,
+    "puesto": 1409,
     "a": "TK4qxwmq8nDeymtjxzXMkPzq4Gsb39fkLu",
-    "trx": 1623846,
+    "trx": 1624245,
     "pct": 0.002,
     "etiqueta": "SR Partners"
    },
    {
-    "puesto": 1477,
+    "puesto": 1482,
     "a": "TYR4w7SWcaWCHHoTvvR5aVWh6y7pa6wgdK",
-    "trx": 1530911,
+    "trx": 1530346,
     "pct": 0.002,
     "etiqueta": "VIR8 Hot Wallet 1"
    },
    {
-    "puesto": 1493,
+    "puesto": 1497,
     "a": "TQFemZuyBZKaaARRDuDfvDvQsdpDb9Qt7v",
     "trx": 1504234,
     "pct": 0.002,
     "etiqueta": "SR Partners"
    },
    {
-    "puesto": 1529,
+    "puesto": 1533,
     "a": "THCoSKZdoki8bgmvyNnubCctPqb5sm8UX3",
     "trx": 1485442,
     "pct": 0.002,
     "etiqueta": "TRXfee Energy Rent 1"
    },
    {
-    "puesto": 1741,
+    "puesto": 1742,
     "a": "TMxmWh1MEcyyHiNq2aBbHAbzyiGdXrF9V7",
-    "trx": 1273064,
+    "trx": 1272919,
     "pct": 0.001,
     "etiqueta": "SR Partners"
    },
@@ -573,35 +573,35 @@
     "etiqueta": "OURBIT Exchange Reserves"
    },
    {
-    "puesto": 2434,
+    "puesto": 2430,
     "a": "TWVVi4x2QNhRJyhqa7qrwM4aSXnXoUDDwY",
     "trx": 904373,
     "pct": 0.001,
     "etiqueta": "SR Partners"
    },
    {
-    "puesto": 2731,
+    "puesto": 2727,
     "a": "TMe5mY83AmKreStw4PDaWGH8ds74i8KnSY",
-    "trx": 784722,
+    "trx": 784482,
     "pct": 0.001,
     "etiqueta": "MaskEX Hot Wallet 69"
    },
    {
-    "puesto": 2765,
+    "puesto": 2759,
     "a": "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb",
     "trx": 774100,
     "pct": 0.001,
     "etiqueta": "Black Hole Address(0)"
    },
    {
-    "puesto": 2849,
+    "puesto": 2856,
     "a": "TWBPGLwQw2EbqYLLw1DJnTDt2ZQ9yJW1JJ",
-    "trx": 740565,
+    "trx": 736332,
     "pct": 0.001,
     "etiqueta": "WhiteBIT"
    },
    {
-    "puesto": 3059,
+    "puesto": 3062,
     "a": "TGydWLsWzUnYG6fPvrVeMSs1UJBTTFgXY3",
     "trx": 671597,
     "pct": 0.001,
@@ -615,9 +615,9 @@
     "etiqueta": "001k bot"
    },
    {
-    "puesto": 3677,
+    "puesto": 3676,
     "a": "TNtJTDtF1zYWL83pks69nUjuXkBxqB7JUb",
-    "trx": 529216,
+    "trx": 529254,
     "pct": 0.001,
     "etiqueta": "TRON Energy Rentals: Energy vault"
    },
@@ -629,42 +629,42 @@
     "etiqueta": "SR Partners"
    },
    {
-    "puesto": 5018,
-    "a": "TVXxphhFQMAMzPJsdA7CMX9reXtqvYzGNb",
-    "trx": 362743,
-    "pct": 0,
-    "etiqueta": "HiFiSwap cross-chain 3"
-   },
-   {
-    "puesto": 5474,
+    "puesto": 5476,
     "a": "TGcwj4sP1iiSwMrMEPmDw43J1V3CehK7rM",
     "trx": 319878,
     "pct": 0,
     "etiqueta": "SR Candidates"
    },
    {
-    "puesto": 6221,
+    "puesto": 5860,
+    "a": "TVXxphhFQMAMzPJsdA7CMX9reXtqvYzGNb",
+    "trx": 297085,
+    "pct": 0,
+    "etiqueta": "HiFiSwap cross-chain 3"
+   },
+   {
+    "puesto": 5930,
+    "a": "TVdSuBp3zL2E1tWYH4N4Jd6D47BFJEeWad",
+    "trx": 291970,
+    "pct": 0,
+    "etiqueta": "TronLucky Energy Fee"
+   },
+   {
+    "puesto": 6225,
     "a": "TDwuXCnmcGMDd6RWzgvPHaT4e1SxBCwUYo",
     "trx": 271474,
     "pct": 0,
     "etiqueta": "TRXfee Energy Rent 2"
    },
    {
-    "puesto": 6566,
-    "a": "TVdSuBp3zL2E1tWYH4N4Jd6D47BFJEeWad",
-    "trx": 253245,
-    "pct": 0,
-    "etiqueta": "TronLucky Energy Fee"
-   },
-   {
-    "puesto": 6956,
+    "puesto": 6955,
     "a": "TJDziZkvjTbHKpniRf6ySveef77zv7rjBW",
     "trx": 232825,
     "pct": 0,
     "etiqueta": "SR Partners"
    },
    {
-    "puesto": 8022,
+    "puesto": 8013,
     "a": "TNeEwWHXLLUgEtfzTnYN8wtVenGxuMzZCE",
     "trx": 194443,
     "pct": 0,
@@ -673,28 +673,28 @@
    {
     "puesto": 8362,
     "a": "TVCEYdpK6o8hBt71h82aUVbgfyyxJNMYfe",
-    "trx": 182008,
+    "trx": 181838,
     "pct": 0,
     "etiqueta": "Cropty Wallet Hot Wallet"
    },
    {
-    "puesto": 9494,
+    "puesto": 9491,
     "a": "TMYqAPoS3JBXs61U1ATwPBxPb2d5HV4mrC",
     "trx": 152393,
     "pct": 0,
     "etiqueta": "Bitpie5"
    },
    {
-    "puesto": 9798,
+    "puesto": 9795,
     "a": "TKHuVq1oKVruCGLvqVexFs6dawKv6fQgFs",
     "trx": 147825,
     "pct": 0,
     "etiqueta": "Tether Treasury"
    },
    {
-    "puesto": 9895,
+    "puesto": 9867,
     "a": "TB8cjkeDfJktdu3m6W5bfJyLiZrztGgsEY",
-    "trx": 145821,
+    "trx": 146248,
     "pct": 0,
     "etiqueta": "8MAX Hot Wallet 42"
    }
@@ -925,7 +925,7 @@
    {
     "puesto": 49,
     "a": "TCw6YaWm3y6DvxY7M8hrCDnrJGeGMumzGJ",
-    "trx": 489905879,
+    "trx": 489905260,
     "pct": 0.515
    },
    {
@@ -1002,20 +1002,20 @@
    },
    {
     "puesto": 63,
-    "a": "TYah6kK3TKwTdTVt4XWpwpFCayLmnbURRM",
-    "trx": 148768684,
+    "a": "TUAEpR16Th4pLbjECPVYTgvPyStNKyB54h",
+    "trx": 147954121,
     "pct": 0.156
    },
    {
     "puesto": 64,
-    "a": "TUAEpR16Th4pLbjECPVYTgvPyStNKyB54h",
-    "trx": 147814623,
-    "pct": 0.155
+    "a": "TYah6kK3TKwTdTVt4XWpwpFCayLmnbURRM",
+    "trx": 146394288,
+    "pct": 0.154
    },
    {
     "puesto": 65,
     "a": "TAXJRgHa4eizT1BwNTgv7mqt1idjtg5xUU",
-    "trx": 142237558,
+    "trx": 142250219,
     "pct": 0.15
    },
    {
@@ -1075,13 +1075,13 @@
    {
     "puesto": 79,
     "a": "TTtzKVHzZK9nNmft6V8Pki7DFkYTpu5Xcm",
-    "trx": 95596407,
+    "trx": 95596440,
     "pct": 0.101
    },
    {
     "puesto": 80,
     "a": "TBf14pAU2aZ2kYjnfwDgcVDF2nH6kVHhkZ",
-    "trx": 92330584,
+    "trx": 92337749,
     "pct": 0.097
    },
    {
@@ -1091,7 +1091,7 @@
     "pct": 0.095
    },
    {
-    "puesto": 85,
+    "puesto": 83,
     "a": "TGTv7v2Jm96fFkaAWjgEYFKyG61YZv3dW8",
     "trx": 87488743,
     "pct": 0.092
@@ -1207,7 +1207,7 @@
    {
     "puesto": 108,
     "a": "TY4Zi98PYMxn1CsYnf9YXA4Swpr1qwf7D9",
-    "trx": 44767922,
+    "trx": 44789076,
     "pct": 0.047
    },
    {
@@ -1237,13 +1237,13 @@
    {
     "puesto": 114,
     "a": "TL1os3CTyKgViiS9cPJxqyjwYWGTXmP7au",
-    "trx": 42765971,
+    "trx": 42769678,
     "pct": 0.045
    },
    {
     "puesto": 115,
     "a": "TKrYe3bp1Ljowmas5uG8UgXNXzCw1B9DTM",
-    "trx": 42401632,
+    "trx": 42389812,
     "pct": 0.045
    },
    {
@@ -1279,7 +1279,7 @@
    {
     "puesto": 123,
     "a": "TVfV4YUUTjSzfQd3ZuHvvttg8keEK5MMKw",
-    "trx": 34429366,
+    "trx": 34410567,
     "pct": 0.036
    },
    {
@@ -1351,7 +1351,7 @@
    {
     "puesto": 136,
     "a": "TB2bvHLumwmckRNnfEgyvEWnaQ3b3kP5wf",
-    "trx": 26536494,
+    "trx": 26537169,
     "pct": 0.028
    },
    {
@@ -1369,7 +1369,7 @@
    {
     "puesto": 139,
     "a": "TFEC8v19pjw7bWU8umKvzqvPtFo83cqMkx",
-    "trx": 25156367,
+    "trx": 25156428,
     "pct": 0.026
    },
    {
@@ -1393,7 +1393,7 @@
    {
     "puesto": 143,
     "a": "TQvhNtVLyJy3PfuZQieRd5PSeH8mEpgva1",
-    "trx": 24711849,
+    "trx": 24711956,
     "pct": 0.026
    },
    {
@@ -1417,7 +1417,7 @@
    {
     "puesto": 147,
     "a": "TMcMJ4ygqLCDSm9f3iS2JCYU6Yskv6sQry",
-    "trx": 23700405,
+    "trx": 23690905,
     "pct": 0.025
    },
    {
@@ -1531,13 +1531,13 @@
    {
     "puesto": 168,
     "a": "TTeNW8Po3sDTcJHEqf4pf5uQzkM8ocm4tg",
-    "trx": 18543935,
+    "trx": 18529714,
     "pct": 0.019
    },
    {
     "puesto": 170,
-    "a": "TPtW5TEHhouj6KGshVu5ZQSKZA48QPBnXG",
-    "trx": 18204097,
+    "a": "TKxafEsUEyBaXjYb1hDcFt5FzXuxLUwE31",
+    "trx": 18316423,
     "pct": 0.019
    },
    {
@@ -1596,98 +1596,98 @@
    },
    {
     "puesto": 180,
+    "a": "TPtW5TEHhouj6KGshVu5ZQSKZA48QPBnXG",
+    "trx": 17723804,
+    "pct": 0.019
+   },
+   {
+    "puesto": 181,
     "a": "TCRRjT63jfgzkxst4KBr9eavjN5a31W3hY",
     "trx": 17375982,
     "pct": 0.018
    },
    {
-    "puesto": 181,
+    "puesto": 182,
     "a": "TQNb1qjbzvu4r6bFeqxxyUzkZyDa2pDZbT",
-    "trx": 17365913,
+    "trx": 17366059,
     "pct": 0.018
    },
    {
-    "puesto": 182,
+    "puesto": 183,
     "a": "TGbCmdgQicCxvBm16sxt1gcfmeLhk3wRd7",
     "trx": 17301768,
     "pct": 0.018
    },
    {
-    "puesto": 183,
+    "puesto": 184,
     "a": "TM9Zg75qiWSbPTHBDdSW2n5pcpCwdanzUw",
     "trx": 17127874,
     "pct": 0.018
    },
    {
-    "puesto": 184,
+    "puesto": 185,
     "a": "TF5zKmVKHftUWEMvMnfw9MKQ2WUAKgBioE",
     "trx": 16976222,
     "pct": 0.018
    },
    {
-    "puesto": 185,
+    "puesto": 186,
     "a": "TUZrjxUgYmxcoAWAvweJeiPeAsc1Ay5mFN",
-    "trx": 16886516,
+    "trx": 16897929,
     "pct": 0.018
    },
    {
-    "puesto": 186,
+    "puesto": 187,
     "a": "TCdqNzR8QsmEXVbJFyqzdthi5T6zm6DHoK",
     "trx": 16831097,
     "pct": 0.018
    },
    {
-    "puesto": 187,
+    "puesto": 188,
     "a": "TJXWzjm6EuS7tzSXRBf9sHYBA5pcbsW7as",
     "trx": 16780406,
     "pct": 0.018
    },
    {
-    "puesto": 188,
+    "puesto": 189,
     "a": "TWA3uH3prgUGUAYCLCHcnmaAGBchUgGtZX",
     "trx": 16534390,
     "pct": 0.017
    },
    {
-    "puesto": 189,
+    "puesto": 190,
     "a": "TUqzCMaBVbDwhcbcSAuk6CccqkVnDuuN34",
     "trx": 16412004,
     "pct": 0.017
    },
    {
-    "puesto": 190,
+    "puesto": 191,
     "a": "TL24SiGL2HSuqiJL9dZReLhk122ZatcXW9",
     "trx": 16355223,
     "pct": 0.017
    },
    {
-    "puesto": 191,
+    "puesto": 192,
     "a": "TTvP2t9Z7Vb5CupNF2DWMU2mZuCtSxZzau",
     "trx": 16104421,
     "pct": 0.017
    },
    {
-    "puesto": 192,
+    "puesto": 193,
     "a": "TSpivL7UuyXkDLRRc4bxm8mPyh1pZVYxtc",
     "trx": 16041380,
     "pct": 0.017
    },
    {
-    "puesto": 193,
+    "puesto": 194,
     "a": "TYak24LSNUK6x7FPntxwn6xEDc68UtVJxq",
     "trx": 16032430,
     "pct": 0.017
    },
    {
-    "puesto": 194,
+    "puesto": 195,
     "a": "TTAxbeefn87sYsbdTV8gXZvgckKSE5RTYR",
     "trx": 15971710,
-    "pct": 0.017
-   },
-   {
-    "puesto": 195,
-    "a": "TKxafEsUEyBaXjYb1hDcFt5FzXuxLUwE31",
-    "trx": 15939814,
     "pct": 0.017
    },
    {
@@ -1698,20 +1698,20 @@
    },
    {
     "puesto": 197,
+    "a": "TNqyHcMFicN1Vb27gyKXPw2FYMAF3fRrHh",
+    "trx": 15601205,
+    "pct": 0.016
+   },
+   {
+    "puesto": 198,
     "a": "TSdEJ5edDrGtWLRNMoPVGUd735yUWAW3Jv",
     "trx": 15591022,
     "pct": 0.016
    },
    {
-    "puesto": 198,
-    "a": "TNqyHcMFicN1Vb27gyKXPw2FYMAF3fRrHh",
-    "trx": 15581098,
-    "pct": 0.016
-   },
-   {
     "puesto": 199,
     "a": "TG3gX6XzZUXV7sSBaqqAdiMawAzWyGsU3i",
-    "trx": 15517060,
+    "trx": 15516624,
     "pct": 0.016
    },
    {
@@ -1753,7 +1753,7 @@
    {
     "puesto": 206,
     "a": "THTTq9XWjQsVj5tVWiBWcQuyMJAH8vAdcL",
-    "trx": 14999285,
+    "trx": 14999223,
     "pct": 0.016
    },
    {
@@ -1771,7 +1771,7 @@
    {
     "puesto": 209,
     "a": "TFq9UBSKXrSfmVtdN4xgfuSw2fmBSzSM1e",
-    "trx": 14836071,
+    "trx": 14850291,
     "pct": 0.016
    },
    {
@@ -1789,115 +1789,115 @@
    {
     "puesto": 213,
     "a": "TNjBUNb6byw1fS1F3Px8v5KzgquUyQXBnm",
-    "trx": 14314771,
+    "trx": 14314766,
     "pct": 0.015
    },
    {
     "puesto": 214,
+    "a": "TQKU1hmEHRXsaKvuMLmvY5D3nhUHZbcWdG",
+    "trx": 14189386,
+    "pct": 0.015
+   },
+   {
+    "puesto": 215,
     "a": "TU4xH8RjYdJEpH66qF3ye88bMXtURQCcdK",
     "trx": 14120120,
     "pct": 0.015
    },
    {
-    "puesto": 215,
+    "puesto": 216,
     "a": "TE3KB58e3znmg7gRL2pr23RJTj1ZMpoLgr",
     "trx": 14094608,
     "pct": 0.015
    },
    {
-    "puesto": 216,
+    "puesto": 217,
     "a": "TVvH6aVzgftuNpan7BNuygRRAdfBHCbzt9",
     "trx": 14013061,
     "pct": 0.015
    },
    {
-    "puesto": 217,
+    "puesto": 218,
     "a": "TS34E1HCGJhumNSd6QqYGy89FELFtCGRo3",
     "trx": 13710047,
     "pct": 0.014
    },
    {
-    "puesto": 218,
+    "puesto": 219,
     "a": "TH7yPN3b8rQ7M3FdvcJcEVMQxCKRaLkcrq",
     "trx": 13638506,
     "pct": 0.014
    },
    {
-    "puesto": 219,
+    "puesto": 220,
     "a": "TBzhRKHBRB8UKhFCm4zXi6x46TFASEfm5T",
     "trx": 13352231,
     "pct": 0.014
    },
    {
-    "puesto": 221,
+    "puesto": 222,
     "a": "TPbCb3QKZhnaVJbJWR8Fqg2cJR5pi42yQR",
     "trx": 13289844,
     "pct": 0.014
    },
    {
-    "puesto": 222,
-    "a": "TAZ6b1ihx6k6sw5zSgXRyq9FaWy9PHGg3a",
-    "trx": 13251763,
-    "pct": 0.014
-   },
-   {
     "puesto": 223,
-    "a": "TSzSgxRisS5VBXXDcAezTDvnPGi9CbsXvJ",
-    "trx": 13159798,
+    "a": "TAZ6b1ihx6k6sw5zSgXRyq9FaWy9PHGg3a",
+    "trx": 13251650,
     "pct": 0.014
    },
    {
     "puesto": 224,
+    "a": "TSzSgxRisS5VBXXDcAezTDvnPGi9CbsXvJ",
+    "trx": 13159792,
+    "pct": 0.014
+   },
+   {
+    "puesto": 225,
     "a": "TSgHjDRyVb8BDQLc6svy7T2aeYXNzUffff",
     "trx": 13157023,
     "pct": 0.014
    },
    {
-    "puesto": 225,
-    "a": "TJBiBYtMDSW2vWNdRtj9SXU9J8YnWD7K16",
-    "trx": 13078116,
+    "puesto": 226,
+    "a": "TK5KkatgxcnDvP1dehAtRVmLkQggDNmU4x",
+    "trx": 13133840,
     "pct": 0.014
    },
    {
-    "puesto": 226,
+    "puesto": 227,
+    "a": "TJBiBYtMDSW2vWNdRtj9SXU9J8YnWD7K16",
+    "trx": 13037942,
+    "pct": 0.014
+   },
+   {
+    "puesto": 228,
     "a": "TER7V76yhAQ8j4E1MeabkUKUFpieMRhjvr",
     "trx": 13008899,
     "pct": 0.014
    },
    {
-    "puesto": 227,
+    "puesto": 229,
     "a": "TEyk4FsRMTEiFzio2rY1HM67wacD2t2nuL",
     "trx": 12984909,
     "pct": 0.014
    },
    {
-    "puesto": 228,
-    "a": "TK5KkatgxcnDvP1dehAtRVmLkQggDNmU4x",
-    "trx": 12953840,
+    "puesto": 230,
+    "a": "TEzqrmvcDsXsY9JpiFrHQQYiCxYWyuEaVM",
+    "trx": 12928098,
     "pct": 0.014
    },
    {
-    "puesto": 229,
+    "puesto": 231,
     "a": "TVinH76Ke8YgYX6xQJk3Pn1gp1PxcApsYQ",
     "trx": 12923794,
     "pct": 0.014
    },
    {
-    "puesto": 230,
+    "puesto": 232,
     "a": "T9yKadsyyeo3Z8rD7mHpEsi8fpSxKMaYqW",
     "trx": 12904889,
-    "pct": 0.014
-   },
-   {
-    "puesto": 231,
-    "a": "TEzqrmvcDsXsY9JpiFrHQQYiCxYWyuEaVM",
-    "trx": 12899426,
-    "pct": 0.014
-   },
-   {
-    "puesto": 232,
-    "a": "TUURAsiXtkXG8LuroHSafo3nvvzXvMLcUw",
-    "trx": 12871996,
     "pct": 0.014
    }
   ]
@@ -1906,43 +1906,43 @@
   {
    "tramo": "100 M o más",
    "cuentas": 62,
-   "trx": 50494377015,
-   "pct": 53.095
+   "trx": 50492154158,
+   "pct": 53.093
   },
   {
    "tramo": "10 M - 100 M",
    "cuentas": 187,
-   "trx": 4453112138,
-   "pct": 4.682
+   "trx": 4460193784,
+   "pct": 4.69
   },
   {
    "tramo": "1 M - 10 M",
-   "cuentas": 1953,
-   "trx": 5064347697,
-   "pct": 5.325
+   "cuentas": 1950,
+   "trx": 5057288437,
+   "pct": 5.318
   },
   {
    "tramo": "300 k - 1 M",
-   "cuentas": 3529,
-   "trx": 1856479036,
-   "pct": 1.952
+   "cuentas": 3536,
+   "trx": 1859954750,
+   "pct": 1.956
   },
   {
    "tramo": "menos de 300 k",
-   "cuentas": 4178,
-   "trx": 852098636,
-   "pct": 0.896
+   "cuentas": 4174,
+   "trx": 850686732,
+   "pct": 0.895
   }
  ],
  "concentracion": {
-  "top1": 10.422,
-  "top10": 30.185,
+  "top1": 10.423,
+  "top10": 30.186,
   "top50": 75.31,
-  "top100": 82.02,
-  "top500": 87.541,
-  "top1000": 89.397,
-  "top5000": 93.027,
-  "top10000": 94.204
+  "top100": 82.007,
+  "top500": 87.534,
+  "top1000": 89.39,
+  "top5000": 93.024,
+  "top10000": 94.201
  },
  "detalle": {
   "exchange": [
@@ -1952,7 +1952,7 @@
    },
    {
     "nombre": "Binance",
-    "trx": 2255696611
+    "trx": 2259349655
    },
    {
     "nombre": "Upbit",
@@ -1960,7 +1960,7 @@
    },
    {
     "nombre": "MXC",
-    "trx": 168679369
+    "trx": 168646707
    },
    {
     "nombre": "Poloniex",
@@ -1968,7 +1968,7 @@
    },
    {
     "nombre": "Gate",
-    "trx": 88952772
+    "trx": 87127587
    },
    {
     "nombre": "CoinSpot",
@@ -1976,21 +1976,21 @@
    },
    {
     "nombre": "Bybit",
-    "trx": 28341025
+    "trx": 28499380
    }
   ],
   "contrato": [
    {
     "nombre": "STRXProxy",
-    "trx": 9911133866
+    "trx": 9912762180
    },
    {
     "nombre": "WTRX",
-    "trx": 3306978772
+    "trx": 3305935755
    },
    {
     "nombre": "CEther",
-    "trx": 1590271629
+    "trx": 1589011431
    },
    {
     "nombre": "TWjkoz18Y48SgWoxEeGG11ezCCzee8wo1A",
@@ -1998,7 +1998,7 @@
    },
    {
     "nombre": "PoolManager",
-    "trx": 124357583
+    "trx": 118438850
    },
    {
     "nombre": "EclipcityGlobalInsurance",
@@ -2016,11 +2016,11 @@
   "otros_etiquetados": [
    {
     "nombre": "TronLucky DepositAndWithdraw 1",
-    "trx": 52927017
+    "trx": 52942817
    },
    {
     "nombre": "SR Partners",
-    "trx": 46540714
+    "trx": 46540827
    },
    {
     "nombre": "TronLucky DepositAndWithdraw 2",
@@ -2028,15 +2028,15 @@
    },
    {
     "nombre": "001k.bot Hot Wallet 1",
-    "trx": 8794199
+    "trx": 8793991
    },
    {
     "nombre": "Well Wallet Hot 2",
-    "trx": 6902252
+    "trx": 6901731
    },
    {
     "nombre": "Cobo Custody",
-    "trx": 3273053
+    "trx": 3246725
    }
   ],
   "fondo_o_institucion": [
@@ -2049,7 +2049,7 @@
  "etiquetasRecordadas": {
   "cuentas": 11,
   "trx": 8313278969,
-  "pct": 8.742,
+  "pct": 8.741,
   "ejemplos": [
    {
     "etiqueta": "HTX-Cold 2",
