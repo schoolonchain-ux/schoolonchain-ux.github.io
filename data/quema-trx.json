@@ -1,8 +1,8 @@
 {
  "version": 1,
- "leidoEn": "2026-12-26T00:07:45.635Z",
- "desde": "2021-07-04",
- "hasta": "2026-12-24",
+ "leidoEn": "2026-12-26T06:07:38.936Z",
+ "desde": "2021-07-05",
+ "hasta": "2026-12-25",
  "dias": 2000,
  "coherencia": {
   "desviacionMedianaTrx": 0,
@@ -11,31 +11,31 @@
   "de": 1999
  },
  "actual": {
-  "dia": "2026-12-24",
+  "dia": "2026-12-25",
   "emisionDia": 3915712,
-  "quemaDia": 2593741,
-  "netoDia": 1321971,
-  "ofertaTrx": 95104547869,
-  "precioUsd": 0.2860797829,
+  "quemaDia": 2641975,
+  "netoDia": 1273737,
+  "ofertaTrx": 95105821606,
+  "precioUsd": 0.2860528827,
   "emision30d": 117468368,
-  "quema30d": 69389650,
-  "neto30d": 48078718,
-  "cambioOferta30d": 48078719
+  "quema30d": 69602021,
+  "neto30d": 47866347,
+  "cambioOferta30d": 47866348
  },
  "regimen": {
   "ultimoDiaDeflacionario30d": "2025-11-07",
   "primerDiaInflacionario30d": "2025-11-08",
-  "diasInflacionarios": 412,
-  "diasDesdeEntonces": 412
+  "diasInflacionarios": 413,
+  "diasDesdeEntonces": 413
  },
  "trimestres": [
   {
    "q": "2021-T3",
-   "dias": 89,
-   "emision": 448675744,
-   "quema": 320310477,
-   "neto": 128365267,
-   "quemaUsd": 26245709
+   "dias": 88,
+   "emision": 443613456,
+   "quema": 317058422,
+   "neto": 126555034,
+   "quemaUsd": 26026851
   },
   {
    "q": "2021-T4",
@@ -199,20 +199,20 @@
   },
   {
    "q": "2026-T4",
-   "dias": 85,
-   "emision": 332817704,
-   "quema": 204379600,
-   "neto": 128438104,
-   "quemaUsd": 63115956
+   "dias": 86,
+   "emision": 336733416,
+   "quema": 207021575,
+   "neto": 129711841,
+   "quemaUsd": 63871700
   }
  ],
  "anios": [
   {
    "y": "2021",
-   "dias": 181,
-   "emision": 913804320,
-   "quema": 886767762,
-   "neto": 27036558
+   "dias": 180,
+   "emision": 908742032,
+   "quema": 883515707,
+   "neto": 25226325
   },
   {
    "y": "2022",
@@ -244,19 +244,13 @@
   },
   {
    "y": "2026",
-   "dias": 358,
-   "emision": 1401665912,
-   "quema": 990063519,
-   "neto": 411602393
+   "dias": 359,
+   "emision": 1405581624,
+   "quema": 992705494,
+   "neto": 412876130
   }
  ],
  "ultimos400": [
-  [
-   "2025-11-20",
-   3915712,
-   3508636,
-   0.2802273091
-  ],
   [
    "2025-11-21",
    3915576,
@@ -2650,6 +2644,12 @@
    3915712,
    2593741,
    0.2860797829
+  ],
+  [
+   "2026-12-25",
+   3915712,
+   2641975,
+   0.2860528827
   ]
  ],
  "fuente": "TronScan /api/turnover?type=0&from=issuance (serie diaria de emisión, quema y oferta)"
