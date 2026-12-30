@@ -14,35 +14,76 @@
        "et": "Herramientas › Comprobar",
        "desc": "Pega una dirección y mira si Tether la ha bloqueado, si es una cuenta o un contrato y si aparece en hackeos.",
        "u": "herramientas.html#pega-una-direccion",
-       "imagen": "assets/img/indice/comprobar-una-direccion.webp"
+       "imagen": "assets/img/indice/comprobar-una-direccion.webp",
+       "redes": [
+        "tron",
+        "eth",
+        "otras"
+       ],
+       "red": "TRON, Ethereum y 19 redes más",
+       "trae": [
+        "datos"
+       ]
       },
       {
        "t": "Bloqueos de USDT por día",
        "et": "Herramientas › Bloqueos recientes",
        "desc": "Cuántas direcciones ha bloqueado Tether cada día, en los últimos 14 días.",
        "u": "herramientas.html#bloqueos-por-dia-ultimos-14-dias-utc",
-       "imagen": "assets/img/indice/bloqueos-de-usdt-por-dia.webp"
+       "imagen": "assets/img/indice/bloqueos-de-usdt-por-dia.webp",
+       "redes": [
+        "tron",
+        "eth"
+       ],
+       "red": "TRON y Ethereum",
+       "trae": [
+        "grafico"
+       ]
       },
       {
        "t": "Últimos bloqueos de USDT, uno a uno",
        "et": "Herramientas › Bloqueos recientes",
        "desc": "Cada bloqueo reciente de Tether, con su dirección y su transacción.",
        "u": "herramientas.html#eventos-recientes",
-       "imagen": "assets/img/indice/ultimos-bloqueos-de-usdt.webp"
+       "imagen": "assets/img/indice/ultimos-bloqueos-de-usdt.webp",
+       "redes": [
+        "tron",
+        "eth"
+       ],
+       "red": "TRON y Ethereum",
+       "trae": [
+        "tabla",
+        "datos"
+       ]
       },
       {
        "t": "Paridad: ¿sigue valiendo 1 dólar?",
        "et": "Herramientas › Paridad",
        "desc": "Elige una stablecoin y mira su precio frente a 1 dólar y cuánto tiempo lleva fuera de la banda.",
        "u": "herramientas.html#sigue-cerca-de-1-usd",
-       "imagen": "assets/img/indice/paridad.webp"
+       "imagen": "assets/img/indice/paridad.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "datos"
+       ]
       },
       {
        "t": "Stablecoins por cadena",
        "et": "Mercado › ¿Dónde está el capital?",
        "desc": "En qué redes hay más stablecoins y en cuáles menos que hace 7, 30 o 90 días o un año.",
        "u": "mercado.html#stablecoins-por-cadena",
-       "imagen": "assets/img/indice/stablecoins-por-cadena.webp"
+       "imagen": "assets/img/indice/stablecoins-por-cadena.webp",
+       "redes": [
+        "otras"
+       ],
+       "red": "Todas las redes",
+       "trae": [
+        "grafico",
+        "tabla"
+       ]
       }
      ]
     }
@@ -61,42 +102,83 @@
        "et": "Herramientas › USDT0",
        "desc": "Cuánto USDT0 circula, cuánto USDT lo respalda, cuántas direcciones hay bloqueadas y cuánto se ha movido entre redes en 24 horas.",
        "u": "herramientas.html#pestana-usdt0",
-       "imagen": "assets/img/indice/usdt0-de-un-vistazo.webp"
+       "imagen": "assets/img/indice/usdt0-de-un-vistazo.webp",
+       "redes": [
+        "otras"
+       ],
+       "red": "Varias redes",
+       "trae": []
       },
       {
        "t": "USDT0 en circulación, red a red",
        "et": "Herramientas › USDT0",
        "desc": "Cuánto USDT0 existe en cada red, leído en el contrato del token.",
        "u": "herramientas.html#usdt0-en-circulacion-por-red",
-       "imagen": "assets/img/indice/usdt0-en-circulacion-red-a-red.webp"
+       "imagen": "assets/img/indice/usdt0-en-circulacion-red-a-red.webp",
+       "redes": [
+        "otras"
+       ],
+       "red": "Varias redes",
+       "trae": [
+        "tabla"
+       ]
       },
       {
        "t": "USDT0: direcciones bloqueadas, por red",
        "et": "Herramientas › USDT0",
        "desc": "Cuántas direcciones hay bloqueadas en cada red, cuántos bloqueos se levantaron y cuánto dinero ha destruido Tether.",
        "u": "herramientas.html#direcciones-con-el-usdt-bloqueado-por-red",
-       "imagen": "assets/img/indice/usdt0-direcciones-bloqueadas-por-red.webp"
+       "imagen": "assets/img/indice/usdt0-direcciones-bloqueadas-por-red.webp",
+       "redes": [
+        "otras"
+       ],
+       "red": "Varias redes",
+       "trae": [
+        "tabla"
+       ]
       },
       {
        "t": "USDT0: las direcciones bloqueadas, una a una",
        "et": "Herramientas › USDT0",
        "desc": "La lista de direcciones bloqueadas, con la transacción en la que Tether bloqueó cada una.",
        "u": "herramientas.html#las-direcciones-una-a-una",
-       "imagen": "assets/img/indice/usdt0-direcciones-bloqueadas-una-a-una.webp"
+       "imagen": "assets/img/indice/usdt0-direcciones-bloqueadas-una-a-una.webp",
+       "redes": [
+        "otras"
+       ],
+       "red": "Varias redes",
+       "trae": [
+        "tabla",
+        "datos"
+       ]
       },
       {
        "t": "USDT0: por qué rutas se mueve más dinero",
        "et": "Herramientas › USDT0",
        "desc": "Entre qué redes ha viajado más USDT0 en las últimas 24 horas.",
        "u": "herramientas.html#mensajes-entre-redes-las-rutas-con-mas-dinero-24-h",
-       "imagen": "assets/img/indice/usdt0-rutas-con-mas-dinero.webp"
+       "imagen": "assets/img/indice/usdt0-rutas-con-mas-dinero.webp",
+       "redes": [
+        "otras"
+       ],
+       "red": "Varias redes",
+       "trae": [
+        "tabla"
+       ]
       },
       {
        "t": "USDT0: traspasos que siguen en camino",
        "et": "Herramientas › USDT0",
        "desc": "Los traspasos entre redes que salieron y todavía no han llegado, empezando por los más antiguos.",
        "u": "herramientas.html#mensajes-que-siguen-en-curso",
-       "imagen": "assets/img/indice/usdt0-traspasos-en-camino.webp"
+       "imagen": "assets/img/indice/usdt0-traspasos-en-camino.webp",
+       "redes": [
+        "otras"
+       ],
+       "red": "Varias redes",
+       "trae": [
+        "tabla"
+       ]
       }
      ]
     }
@@ -105,7 +187,7 @@
   {
    "id": "trx",
    "nombre": "TRX",
-   "desc": "Cuándo quedan libres los TRX congelados (y qué sale del staking en Ethereum, Cosmos, Avalanche y Solana), quién tiene el TRX y cuánto se quema y se emite (también en Ethereum y Solana).",
+   "desc": "Cuándo quedan libres los TRX congelados, quién tiene el TRX y cuánto se quema y se emite. Lo de las otras redes está en «Otras redes».",
    "grupos": [
     {
      "nombre": "Descongelaciones",
@@ -115,35 +197,72 @@
        "et": "Herramientas › Descongelaciones",
        "desc": "Cuántos TRX terminan de descongelarse cada día y se podrán retirar.",
        "u": "herramientas.html#trx-que-se-podran-retirar-cada-dia-utc",
-       "imagen": "assets/img/indice/trx-01-trx-que-quedan-libres-cada-dia.webp"
+       "imagen": "assets/img/indice/trx-01-trx-que-quedan-libres-cada-dia.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "grafico"
+       ]
       },
       {
        "t": "Calendario de descongelaciones, cuenta a cuenta",
        "et": "Herramientas › Descongelaciones",
        "desc": "Cada descongelación con su fecha, su cuenta y su importe.",
        "u": "herramientas.html#calendario-detallado",
-       "imagen": "assets/img/indice/trx-02-calendario-de-descongelaciones-cuenta-a-cuenta.webp"
+       "imagen": "assets/img/indice/trx-02-calendario-de-descongelaciones-cuenta-a-cuenta.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "tabla",
+        "datos"
+       ]
       },
       {
        "t": "TRX ya libres que nadie ha retirado",
        "et": "Herramientas › Descongelaciones",
        "desc": "Las cuentas cuya descongelación ya terminó y que todavía no han retirado el TRX.",
        "u": "herramientas.html#ya-retirables-sin-retirar-las-cuentas",
-       "imagen": "assets/img/indice/trx-03-trx-ya-libres-sin-retirar.webp"
+       "imagen": "assets/img/indice/trx-03-trx-ya-libres-sin-retirar.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "tabla",
+        "datos"
+       ]
       },
       {
        "t": "Las mayores descongelaciones de los próximos 14 días",
        "et": "Herramientas › Descongelaciones",
        "desc": "Las cuentas que más TRX van a tener libre en las dos próximas semanas.",
        "u": "herramientas.html#las-mayores-de-los-proximos-14-dias",
-       "imagen": "assets/img/indice/trx-04-mayores-descongelaciones-proximos-14-dias.webp"
+       "imagen": "assets/img/indice/trx-04-mayores-descongelaciones-proximos-14-dias.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "tabla"
+       ]
       },
       {
        "t": "Descongelaciones de una dirección concreta",
        "et": "Herramientas › Descongelaciones",
        "desc": "Escribe una dirección de TRON y mira en vivo qué TRX tiene en descongelación.",
        "u": "herramientas.html#consultar-una-direccion-en-vivo",
-       "imagen": "assets/img/indice/trx-05-descongelaciones-de-una-direccion.webp"
+       "imagen": "assets/img/indice/trx-05-descongelaciones-de-una-direccion.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "datos"
+       ]
       }
      ]
     },
@@ -155,35 +274,71 @@
        "et": "Herramientas › Reparto",
        "desc": "Qué parte del TRX está en casas de cambio, en contratos, quemada o en cuentas sin nombre.",
        "u": "herramientas.html#pestana-reparto",
-       "imagen": "assets/img/indice/trx-06-reparto-del-trx-de-un-vistazo.webp"
+       "imagen": "assets/img/indice/trx-06-reparto-del-trx-de-un-vistazo.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": []
       },
       {
        "t": "¿De quién es el TRX?",
        "et": "Herramientas › Reparto",
        "desc": "El gráfico del reparto: cada trozo es una parte de todo el TRX que existe.",
        "u": "herramientas.html#de-quien-es-el-trx",
-       "imagen": "assets/img/indice/trx-07-de-quien-es-el-trx.webp"
+       "imagen": "assets/img/indice/trx-07-de-quien-es-el-trx.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "grafico",
+        "tabla"
+       ]
       },
       {
        "t": "Las mayores cuentas de TRX sin nombre conocido",
        "et": "Herramientas › Reparto",
        "desc": "Las cuentas grandes a las que TronScan no pone nombre, con lo que se sabe de cada una.",
        "u": "herramientas.html#cuentas-de-sin-nombre-en-tronscan",
-       "imagen": "assets/img/indice/trx-08-mayores-cuentas-trx-sin-nombre.webp"
+       "imagen": "assets/img/indice/trx-08-mayores-cuentas-trx-sin-nombre.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "tabla",
+        "datos"
+       ]
       },
       {
        "t": "Cuentas sin nombre, por tamaño",
        "et": "Herramientas › Reparto",
        "desc": "Cuántas cuentas sin nombre hay de cada tamaño y cuánto TRX suman.",
        "u": "herramientas.html#dentro-de-sin-nombre-en-tronscan-por-tamano-de-cuenta",
-       "imagen": "assets/img/indice/trx-09-cuentas-sin-nombre-por-tamano.webp"
+       "imagen": "assets/img/indice/trx-09-cuentas-sin-nombre-por-tamano.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "tabla"
+       ]
       },
       {
        "t": "Las 100 mayores cuentas de TRON",
        "et": "Herramientas › Reparto",
        "desc": "Las 100 cuentas con más TRX, con el grupo en el que se cuenta cada una.",
        "u": "herramientas.html#las-100-mayores-cuentas-de-tron",
-       "imagen": "assets/img/indice/trx-10-las-100-mayores-cuentas-de-tron.webp"
+       "imagen": "assets/img/indice/trx-10-las-100-mayores-cuentas-de-tron.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "tabla",
+        "datos"
+       ]
       }
      ]
     },
@@ -195,28 +350,240 @@
        "et": "Herramientas › Quema y emisión",
        "desc": "Cuánto TRX crea la red y cuánto destruye, y si la oferta sube o baja.",
        "u": "herramientas.html#pestana-quema",
-       "imagen": "assets/img/indice/trx-11-quema-y-emision-de-trx-de-un-vistazo.webp"
+       "imagen": "assets/img/indice/trx-11-quema-y-emision-de-trx-de-un-vistazo.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": []
       },
       {
        "t": "Quema y emisión de TRX por trimestre (gráfico)",
        "et": "Herramientas › Quema y emisión",
        "desc": "TRX creados y quemados cada trimestre, y el neto.",
        "u": "herramientas.html#emision-y-quema-por-trimestre-millones-de-trx",
-       "imagen": "assets/img/indice/trx-12-quema-y-emision-trimestral-grafico.webp"
+       "imagen": "assets/img/indice/trx-12-quema-y-emision-trimestral-grafico.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "grafico"
+       ]
       },
       {
        "t": "Quema y emisión de TRX por trimestre (tabla)",
        "et": "Herramientas › Quema y emisión",
        "desc": "Las cifras de cada trimestre, también en dólares.",
        "u": "herramientas.html#por-trimestre-la-serie-de-la-que-sale-el-grafico",
-       "imagen": "assets/img/indice/trx-13-quema-y-emision-trimestral-tabla.webp"
+       "imagen": "assets/img/indice/trx-13-quema-y-emision-trimestral-tabla.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "tabla"
+       ]
       },
       {
        "t": "Quema y emisión de TRX por año",
        "et": "Herramientas › Quema y emisión",
        "desc": "Las cifras de cada año.",
        "u": "herramientas.html#por-ano",
-       "imagen": "assets/img/indice/trx-14-quema-y-emision-de-trx-por-ano.webp"
+       "imagen": "assets/img/indice/trx-14-quema-y-emision-de-trx-por-ano.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "tabla"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "otras-redes",
+   "nombre": "Otras redes",
+   "desc": "Lo mismo que en TRX, pero en otras redes: lo que sale del staking en Ethereum, Cosmos Hub, Avalanche y Solana, cuánto se quema y se emite en Ethereum y Solana, y qué se puede recuperar de los préstamos en 31 redes.",
+   "grupos": [
+    {
+     "nombre": "",
+     "tarjetas": [
+      {
+       "t": "Quema y emisión en otras redes de un vistazo",
+       "et": "Herramientas › Quema y emisión",
+       "desc": "Cuánto ETH y cuánto SOL se crea y se destruye, y los últimos 30 días red por red.",
+       "u": "herramientas.html#quema-redes-raiz",
+       "imagen": "",
+       "redes": [
+        "eth",
+        "otras"
+       ],
+       "red": "Ethereum y Solana",
+       "trae": [
+        "grafico",
+        "tabla"
+       ],
+       "alta": "2026-12-30"
+      },
+      {
+       "t": "Quema y emisión de ETH por trimestre (gráfico)",
+       "et": "Herramientas › Quema y emisión",
+       "desc": "ETH creados y quemados cada trimestre, y el neto.",
+       "u": "herramientas.html#quema-ethereum-por-trimestre-grafico",
+       "imagen": "",
+       "redes": [
+        "eth"
+       ],
+       "red": "Ethereum",
+       "trae": [
+        "grafico"
+       ],
+       "alta": "2026-12-30"
+      },
+      {
+       "t": "Quema y emisión de ETH por trimestre (tabla)",
+       "et": "Herramientas › Quema y emisión",
+       "desc": "Las cifras de cada trimestre: ETH creados, quemados y el neto.",
+       "u": "herramientas.html#quema-ethereum-por-trimestre",
+       "imagen": "",
+       "redes": [
+        "eth"
+       ],
+       "red": "Ethereum",
+       "trae": [
+        "tabla"
+       ],
+       "alta": "2026-12-30"
+      },
+      {
+       "t": "Quema y emisión de ETH por año",
+       "et": "Herramientas › Quema y emisión",
+       "desc": "Las cifras de cada año.",
+       "u": "herramientas.html#quema-ethereum-por-ano",
+       "imagen": "",
+       "redes": [
+        "eth"
+       ],
+       "red": "Ethereum",
+       "trae": [
+        "tabla"
+       ],
+       "alta": "2026-12-30"
+      },
+      {
+       "t": "Quema y emisión en Solana",
+       "et": "Herramientas › Quema y emisión",
+       "desc": "Qué se puede medir y qué no de la quema y la emisión en Solana.",
+       "u": "herramientas.html#quema-red-solana",
+       "imagen": "",
+       "redes": [
+        "otras"
+       ],
+       "red": "Solana",
+       "trae": [],
+       "alta": "2026-12-30"
+      },
+      {
+       "t": "Descongelaciones en otras redes de un vistazo",
+       "et": "Herramientas › Descongelaciones",
+       "desc": "Cuánta moneda está saliendo del staking en Ethereum, Cosmos Hub, Avalanche y Solana, y cuándo queda libre.",
+       "u": "herramientas.html#descongelaciones-redes-raiz",
+       "imagen": "",
+       "redes": [
+        "eth",
+        "otras"
+       ],
+       "red": "Ethereum, Cosmos Hub, Avalanche y Solana",
+       "trae": [
+        "grafico",
+        "tabla"
+       ],
+       "alta": "2026-12-30"
+      },
+      {
+       "t": "Lo que sale del staking en Ethereum",
+       "et": "Herramientas › Descongelaciones",
+       "desc": "Cuánto ETH termina de salir del staking cada día.",
+       "u": "herramientas.html#desbloqueos-red-ethereum",
+       "imagen": "",
+       "redes": [
+        "eth"
+       ],
+       "red": "Ethereum",
+       "trae": [
+        "grafico",
+        "tabla"
+       ],
+       "alta": "2026-12-30"
+      },
+      {
+       "t": "Lo que sale del staking en Cosmos Hub",
+       "et": "Herramientas › Descongelaciones",
+       "desc": "Cuántos ATOM terminan de salir del staking cada día.",
+       "u": "herramientas.html#desbloqueos-red-cosmos",
+       "imagen": "",
+       "redes": [
+        "otras"
+       ],
+       "red": "Cosmos Hub",
+       "trae": [
+        "grafico",
+        "tabla"
+       ],
+       "alta": "2026-12-30"
+      },
+      {
+       "t": "Lo que sale del staking en Avalanche",
+       "et": "Herramientas › Descongelaciones",
+       "desc": "Cuántos AVAX quedan libres cada día al terminar su staking.",
+       "u": "herramientas.html#desbloqueos-red-avalanche",
+       "imagen": "",
+       "redes": [
+        "otras"
+       ],
+       "red": "Avalanche",
+       "trae": [
+        "grafico",
+        "tabla"
+       ],
+       "alta": "2026-12-30"
+      },
+      {
+       "t": "Lo que sale del staking en Solana",
+       "et": "Herramientas › Descongelaciones",
+       "desc": "Cuánto SOL sale del staking en cada época (unas 26 horas).",
+       "u": "herramientas.html#desbloqueos-red-solana",
+       "imagen": "",
+       "redes": [
+        "otras"
+       ],
+       "red": "Solana",
+       "trae": [
+        "grafico",
+        "tabla"
+       ],
+       "alta": "2026-12-30"
+      },
+      {
+       "t": "Recuperar de préstamos en otras redes",
+       "et": "Herramientas › Recuperar de préstamos",
+       "desc": "Escribe un importe y mira en qué redes y mercados de préstamo hay caja para retirarlo.",
+       "u": "herramientas.html#recuperar-redes-raiz",
+       "imagen": "",
+       "redes": [
+        "eth",
+        "otras"
+       ],
+       "red": "Ethereum y 30 redes más",
+       "trae": [
+        "grafico",
+        "tabla",
+        "datos"
+       ],
+       "alta": "2026-12-30"
       }
      ]
     }
@@ -235,21 +602,46 @@
        "et": "Herramientas › Cuánto cuesta vender",
        "desc": "Escribe un importe y mira en qué tokens cabe venderlo por una moneda estable y cuánto costaría: sun.io en TRON, y los agregadores de Ethereum, Base, Arbitrum, BNB Chain y Solana.",
        "u": "herramientas.html#cuanto-cuesta-vender",
-       "imagen": "assets/img/indice/sunio-justlend-01-liquidez-sunio-cuanto-cuesta-vender.webp"
+       "imagen": "assets/img/indice/sunio-justlend-01-liquidez-sunio-cuanto-cuesta-vender.webp",
+       "redes": [
+        "tron",
+        "eth",
+        "otras"
+       ],
+       "red": "TRON, Ethereum, Base, Arbitrum, BNB Chain y Solana",
+       "trae": [
+        "tabla",
+        "datos"
+       ]
       },
       {
        "t": "Recuperar de JustLend: ¿puedo sacar mi dinero?",
        "et": "Herramientas › Recuperar de JustLend",
        "desc": "Token a token: cuánta caja hay para retirar, cuánto sacarías vendiéndolo y qué puede hacer el emisor.",
        "u": "herramientas.html#puedo-recuperar-mi-dinero-de-justlend",
-       "imagen": "assets/img/indice/sunio-justlend-02-recuperar-de-justlend-puedo-sacar-mi-dinero.webp"
+       "imagen": "assets/img/indice/sunio-justlend-02-recuperar-de-justlend-puedo-sacar-mi-dinero.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "tabla",
+        "datos"
+       ]
       },
       {
        "t": "Recuperar de JustLend: mi cuenta",
        "et": "Herramientas › Recuperar de JustLend",
        "desc": "Escribe tu dirección y mira lo que tienes depositado en JustLend y si podrías recuperarlo.",
        "u": "herramientas.html#mi-cuenta",
-       "imagen": "assets/img/indice/sunio-justlend-03-recuperar-de-justlend-mi-cuenta.webp"
+       "imagen": "assets/img/indice/sunio-justlend-03-recuperar-de-justlend-mi-cuenta.webp",
+       "redes": [
+        "tron"
+       ],
+       "red": "TRON",
+       "trae": [
+        "datos"
+       ]
       }
      ]
     }
@@ -268,14 +660,26 @@
        "et": "Herramientas › Mercado",
        "desc": "Precio y cambio en 24 horas, diferencia entre casas de cambio y el índice de miedo y codicia.",
        "u": "herramientas.html#hoy",
-       "imagen": "assets/img/indice/mercado-01-precios-de-hoy.webp"
+       "imagen": "assets/img/indice/mercado-01-precios-de-hoy.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "tabla"
+       ]
       },
       {
        "t": "Lectura del día",
        "et": "Mercado",
        "desc": "Cinco puntos que escribe un programa con reglas fijas: el día, el capital, la liquidez, la volatilidad y los desacoples.",
        "u": "mercado.html#lectura-del-dia",
-       "imagen": "assets/img/indice/mercado-02-lectura-del-dia.webp"
+       "imagen": "assets/img/indice/mercado-02-lectura-del-dia.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": []
       }
      ]
     },
@@ -287,14 +691,29 @@
        "et": "Mercado › ¿Dónde está el capital?",
        "desc": "De cada 100 dólares que vale el mercado, cuántos están en bitcoin, en ether, en stablecoins y en el resto.",
        "u": "mercado.html#donde-esta-el-capital",
-       "imagen": "assets/img/indice/mercado-03-donde-esta-el-capital.webp"
+       "imagen": "assets/img/indice/mercado-03-donde-esta-el-capital.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "grafico"
+       ]
       },
       {
        "t": "Dinero depositado en aplicaciones, por cadena",
        "et": "Mercado › ¿Dónde está el capital?",
        "desc": "En qué redes hay más dinero depositado en aplicaciones y en cuáles menos que antes.",
        "u": "mercado.html#dinero-depositado-en-aplicaciones-por-cadena",
-       "imagen": "assets/img/indice/mercado-04-depositos-en-aplicaciones-por-cadena.webp"
+       "imagen": "assets/img/indice/mercado-04-depositos-en-aplicaciones-por-cadena.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "grafico",
+        "tabla"
+       ]
       }
      ]
     },
@@ -306,21 +725,44 @@
        "et": "Mercado › Mapa de calor",
        "desc": "Cuánto ha subido o bajado cada activo, cada sector y cada cadena: verde sube, rojo baja.",
        "u": "mercado.html#mapa-de-calor",
-       "imagen": "assets/img/indice/mercado-05-mapa-de-calor.webp"
+       "imagen": "assets/img/indice/mercado-05-mapa-de-calor.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "grafico"
+       ]
       },
       {
        "t": "Sectores: cuáles suben y cuáles bajan",
        "et": "Mercado › ¿Qué sectores ganan actividad?",
        "desc": "El rendimiento de cada sector, del que más sube al que más baja, a varios plazos.",
        "u": "mercado.html#sectores-de-la-cesta-por-plazo",
-       "imagen": "assets/img/indice/mercado-06-sectores-suben-y-bajan.webp"
+       "imagen": "assets/img/indice/mercado-06-sectores-suben-y-bajan.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "grafico",
+        "tabla"
+       ]
       },
       {
        "t": "Los veinte mayores sectores, en 24 horas",
        "et": "Mercado › ¿Qué sectores ganan actividad?",
        "desc": "Cuánto ha cambiado en un día el valor de cada sector, según CoinGecko.",
        "u": "mercado.html#los-veinte-mayores-sectores-segun-coingecko-en-24-horas",
-       "imagen": "assets/img/indice/mercado-07-veinte-mayores-sectores-24-horas.webp"
+       "imagen": "assets/img/indice/mercado-07-veinte-mayores-sectores-24-horas.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "grafico",
+        "tabla"
+       ]
       }
      ]
     },
@@ -332,35 +774,70 @@
        "et": "Mercado › Volatilidad",
        "desc": "Cuánto se mueve el mercado comparado con su propia historia.",
        "u": "mercado.html#volatilidad-esta-el-mercado-tranquilo-o-agitado",
-       "imagen": "assets/img/indice/mercado-08-volatilidad-mercado.webp"
+       "imagen": "assets/img/indice/mercado-08-volatilidad-mercado.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": []
       },
       {
        "t": "Bitcoin y ether: volatilidad esperada frente a la real",
        "et": "Mercado › Volatilidad",
        "desc": "Lo que el mercado de opciones espera para los próximos 30 días frente a lo que ha pasado.",
        "u": "mercado.html#bitcoin-y-ether-lo-que-el-mercado-espera-frente-a-lo-que-ha",
-       "imagen": "assets/img/indice/mercado-09-bitcoin-ether-volatilidad-esperada-y-real.webp"
+       "imagen": "assets/img/indice/mercado-09-bitcoin-ether-volatilidad-esperada-y-real.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "tabla"
+       ]
       },
       {
        "t": "Volatilidad, activo por activo",
        "et": "Mercado › Volatilidad",
        "desc": "La volatilidad de cada activo a varios plazos.",
        "u": "mercado.html#activo-por-activo",
-       "imagen": "assets/img/indice/mercado-10-volatilidad-activo-por-activo.webp"
+       "imagen": "assets/img/indice/mercado-10-volatilidad-activo-por-activo.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "tabla"
+       ]
       },
       {
        "t": "¿Qué activos se desacoplan de bitcoin?",
        "et": "Mercado › ¿Qué activos se están desacoplando?",
        "desc": "Qué activos se mueven menos al compás de bitcoin estos 30 días que los 30 anteriores.",
        "u": "mercado.html#que-activos-se-estan-desacoplando",
-       "imagen": "assets/img/indice/mercado-11-activos-que-se-desacoplan-de-bitcoin.webp"
+       "imagen": "assets/img/indice/mercado-11-activos-que-se-desacoplan-de-bitcoin.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "tabla"
+       ]
       },
       {
        "t": "Quién se mueve con quién",
        "et": "Mercado › ¿Qué activos se están desacoplando?",
        "desc": "Qué parejas de activos se mueven más juntas y cuáles menos.",
        "u": "mercado.html#quien-se-mueve-con-quien",
-       "imagen": "assets/img/indice/mercado-12-quien-se-mueve-con-quien.webp"
+       "imagen": "assets/img/indice/mercado-12-quien-se-mueve-con-quien.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "grafico",
+        "tabla",
+        "datos"
+       ]
       }
      ]
     },
@@ -372,7 +849,14 @@
        "et": "Fundamentales",
        "desc": "Escribe un token y mira cómo funciona económicamente: actividad, ingresos, qué captura el token y valoración.",
        "u": "fundamentales.html",
-       "imagen": "assets/img/indice/mercado-13-laboratorio-de-fundamentales.webp"
+       "imagen": "assets/img/indice/mercado-13-laboratorio-de-fundamentales.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "datos"
+       ]
       }
      ]
     }
@@ -391,42 +875,86 @@
        "et": "Herramientas › Riesgo diario",
        "desc": "Con tus posiciones, cuánto podrías perder en un mal día.",
        "u": "herramientas.html#cuanto-podria-perder-en-un-dia",
-       "imagen": "assets/img/indice/riesgo-01-riesgo-diario.webp"
+       "imagen": "assets/img/indice/riesgo-01-riesgo-diario.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "datos"
+       ]
       },
       {
        "t": "Prueba de estrés: ¿y si el mercado se desploma?",
        "et": "Herramientas › Prueba de estrés",
        "desc": "Con tus posiciones, qué le pasaría a tu cartera en una caída fuerte.",
        "u": "herramientas.html#y-si-el-mercado-se-desploma",
-       "imagen": "assets/img/indice/riesgo-02-prueba-de-estres.webp"
+       "imagen": "assets/img/indice/riesgo-02-prueba-de-estres.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "datos"
+       ]
       },
       {
        "t": "Coste de salida: ¿cuánto recibiría si vendo?",
        "et": "Herramientas › Coste de salida",
        "desc": "Cuánto recibirías de verdad al vender ahora una cantidad de un activo.",
        "u": "herramientas.html#cuanto-recibiria-si-vendo",
-       "imagen": "assets/img/indice/riesgo-03-coste-de-salida.webp"
+       "imagen": "assets/img/indice/riesgo-03-coste-de-salida.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "datos"
+       ]
       },
       {
        "t": "Rango para un pool: ¿qué banda pongo?",
        "et": "Herramientas › ¿Qué rango pongo en mi pool?",
        "desc": "Dos monedas: cuántos días habría estado dentro cada banda, su correlación y el volumen de sus pools.",
        "u": "pares.html",
-       "imagen": "assets/img/indice/riesgo-06-rango-de-pool.webp"
+       "imagen": "assets/img/indice/riesgo-06-rango-de-pool.webp",
+       "redes": [
+        "tron",
+        "eth"
+       ],
+       "red": "TRON (sun.io) y Ethereum (Uniswap)",
+       "trae": [
+        "datos"
+       ]
       },
       {
        "t": "Liquidez en Binance y Kraken",
        "et": "Mercado › ¿Dónde aumenta la liquidez?",
        "desc": "Cuánto dinero hay esperando para comprar y para vender cerca del precio, en los ocho mayores activos.",
        "u": "mercado.html#donde-aumenta-la-liquidez",
-       "imagen": "assets/img/indice/riesgo-04-liquidez-en-binance-y-kraken.webp"
+       "imagen": "assets/img/indice/riesgo-04-liquidez-en-binance-y-kraken.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "grafico",
+        "tabla"
+       ]
       },
       {
        "t": "Liquidez: ¿hay más o menos dinero esperando que antes?",
        "et": "Mercado › ¿Dónde aumenta la liquidez?",
        "desc": "El dinero esperando cerca del precio en Binance, comparado con los días anteriores.",
        "u": "mercado.html#serie-propia-hay-mas-o-menos-dinero-esperando-que-antes",
-       "imagen": "assets/img/indice/riesgo-05-liquidez-dinero-esperando.webp"
+       "imagen": "assets/img/indice/riesgo-05-liquidez-dinero-esperando.webp",
+       "redes": [
+        "mercado"
+       ],
+       "red": "Mercado en general",
+       "trae": [
+        "grafico"
+       ]
       }
      ]
     }
@@ -442,25 +970,54 @@
      "titulo": "Robo a Binance (0x5227): trazabilidad en TRON y Ethereum",
      "resumen": "Seguimiento de 628 M$ robados en TRON y de los fondos en Ethereum: qué está congelado, dónde se repartió el resto, por qué puentes salió y cuánto rastro se pierde.",
      "u": "report.html?r=trazabilidad-binance-0x5227",
-     "portada": "assets/img/portada/binance-hack.webp"
+     "portada": "assets/img/portada/binance-hack.webp",
+     "redes": [
+      "tron",
+      "eth"
+     ],
+     "red": "TRON y Ethereum",
+     "trae": [
+      "informe"
+     ]
     },
     {
      "titulo": "Las cuentas «Vaneck» y TT2T17…: qué se sabe y qué no",
      "resumen": "942 M TRX enviados entre dos cuentas de TRON, verificados por hash; atribuciones de terceros, hipótesis y estado de las cuentas, que se relee cada 6 horas. Ampliación del 5-nov: la cuenta de paso que hace el relevo de fondos, el TRX de la antigua TRON Foundation y las claves de la cuenta etiquetada «Poloniex». Actualización del 13-nov: la segunda cuenta y la financiadora de «Vaneck» son las dos mayores titulares del capital de sun.io. Actualización del 18-nov: la segunda cuenta retira 519 M TRX descongelados y saca de sun.io más TRX del que vuelve a poner.",
      "u": "caso-vaneck.html",
-     "portada": "assets/img/portada/caso-vaneck.webp"
+     "portada": "assets/img/portada/caso-vaneck.webp",
+     "redes": [
+      "tron"
+     ],
+     "red": "TRON",
+     "trae": [
+      "informe"
+     ]
     },
     {
      "titulo": "sun.io bajo el microscopio: distribución del capital, titularidad y profundidad en V1–V4",
      "resumen": "Quién tiene el capital del principal DEX de TRON, cuánto se puede mover de verdad y cuánto se opera, del 11-nov-2025 al 11-nov-2026. Tres mercados reúnen el 59,95 % del capital y dos cuentas tienen aproximadamente el 78 %. Página interactiva con gráficos que se pueden pulsar, todas las tablas del informe y 14 transacciones verificables; el informe completo sigue disponible y lo que no se sabe está escrito en él.",
      "u": "sunswap.html",
-     "portada": "assets/img/portada/sunswap-microscopio.webp"
+     "portada": "assets/img/portada/sunswap-microscopio.webp",
+     "redes": [
+      "tron"
+     ],
+     "red": "TRON",
+     "trae": [
+      "informe"
+     ]
     },
     {
      "titulo": "JustLend: ¿cuánto dinero se puede recuperar de verdad?",
      "resumen": "JustLend tiene 3.216 M$ en caja y casi nada prestado, pero solo una parte se convierte en USDT: el «ETH» de 933 M$ rinde ≈ 0,14 M$ si lo vendes. Quién tiene el dinero, de dónde sale el «ETH» y el «BTC», qué salidas hay y qué riesgos vigilar, con una revisión adversarial independiente. Página interactiva con 18 gráficos y una calculadora con tu importe; cada cifra enlaza con su origen y los datos originales están publicados.",
      "u": "justlend.html",
-     "portada": "assets/img/portada/justlend-liquidez.webp"
+     "portada": "assets/img/portada/justlend-liquidez.webp",
+     "redes": [
+      "tron"
+     ],
+     "red": "TRON",
+     "trae": [
+      "informe"
+     ]
     }
    ]
   }

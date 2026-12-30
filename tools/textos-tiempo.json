@@ -263,7 +263,6 @@
   "assets/observatorio.js | dias[u] : null, ahora, real, dif: ahora != null && real != null ? ahora -": "heredado",
   "assets/observatorio.js | : ahora != null && real != null ? ahora - real : null, p: x.v ? M.percent": "heredado",
   "assets/observatorio.js | ' + fd(d.diaAyer) + '; la lectura en vivo no llegó' + (espError ? ': ' + es": "heredado",
-  "assets/observatorio.js | }].concat(d.viva ? [{ t: 'Lectura en vivo (Deribit)', u: d.viva.u }] : [],": "heredado",
   "assets/observatorio.js | aVol), ...E.filter((d) => d.ahora != null).map((d) => kV('Esperada": "heredado",
   "assets/observatorio.js | urn; } const fila = (d) => (d.ahora == null ? el('tr', null, el('td',": "heredado",
   "assets/observatorio.js | triz = (n) => MX[n] || (MX[n] = { hoy: M.matrizCorr(D.activos.map((a) =": "heredado",
@@ -359,6 +358,8 @@
   "assets/caso-vaneck.js | px;padding:0' }, [['6', 'Qué pasa ahora: el ' + fh(Date.parse(U18.retirad": "«Qué pasa ahora» es el nombre del capítulo 6; la frase que sigue lleva su fecha y hora",
   "assets/caso-vaneck.js | ado a ninguna otra dirección.'], 'Ahora, la energía de Binance y la prove": "Texto que ya existía: enlace de paso al capítulo siguiente («Ahora, la energía…» = a continuación); no habla de un dato",
   "assets/caso-vaneck.js | mba.' }, { n: 6, t: 'Qué pasa ahora', d: 'Estado de las dos cuentas e": "«Qué pasa ahora» es el nombre del capítulo 6 (ya existía); su descripción dice que es la última lectura, cada 6 horas",
-  "datos.html | mi pool? <span class=\"dm-t vivo\">en vivo</span></h3> <div class=\"dm\">": "La página lee precios y pools desde el navegador en el momento de consultar, como los demás apartados en vivo de datos.html"
+  "datos.html | mi pool? <span class=\"dm-t vivo\">en vivo</span></h3> <div class=\"dm\">": "La página lee precios y pools desde el navegador en el momento de consultar, como los demás apartados en vivo de datos.html",
+  "assets/observatorio.js | ? [{ t: d.viva.reserva ? 'Lectura en vivo (Deribit, valor del índice en ese": "Solo se muestra cuando la página acaba de leer el índice de volatilidad desde el navegador del visitante (Deribit, cada cinco minutos; si su serie diaria está apagada, por get_index_price); si no llega, sale el cierre diario con su fecha.",
+  "assets/observatorio.js | + d.viva.reserva + ')' : 'Lectura en vivo (Deribit)', u: d.viva.u }] : [],": "Solo se muestra cuando la página acaba de leer el índice de volatilidad desde el navegador del visitante (Deribit, cada cinco minutos; si su serie diaria está apagada, por get_index_price); si no llega, sale el cierre diario con su fecha."
  }
 }

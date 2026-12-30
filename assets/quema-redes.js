@@ -12,7 +12,8 @@
   const usd = (x) => (Math.abs(x) >= 1e9 ? n(x / 1e9, 2) + ' mil M $' : Math.abs(x) >= 1e6 ? n(x / 1e6, 1) + ' M $' : n(x) + ' $');
   const pc = (x, d = 2) => n(x, d) + ' %';
   const ext = (href, texto) => el('a', { class: 'lnk', href, target: '_blank', rel: 'noopener', title: 'Se abre en otra pestaña' }, texto);
-  const caja = (titulo, ...k) => el('div', { class: 'card', style: 'margin:12px 0' }, titulo ? el('h3', null, titulo) : null, ...k);
+  // un título puede llevar nombre fijo: caja({ id, t }, …). Así su enlace no depende del orden de la página (choca con las cajas de TRON).
+  const caja = (titulo, ...k) => { const id = titulo && typeof titulo === 'object' ? titulo.id : null, t = id ? titulo.t : titulo; return el('div', { class: 'card', style: 'margin:12px 0' }, t ? el('h3', id ? { id } : null, t) : null, ...k); };
   const irA = (nodo) => { nodo.scrollIntoView({ behavior: 'smooth', block: 'start' }); nodo.classList.add('flash'); setTimeout(() => nodo.classList.remove('flash'), 1800); };
   const kp = (l, v, s, accion, pista) => { const t = el('div', { class: 'kpi' + (accion ? ' clk' : ''), role: accion ? 'button' : null, tabindex: accion ? '0' : null }, el('div', { class: 'kl' }, l), el('div', { class: 'kv' }, v), el('div', { class: 'kn' }, s), accion ? el('div', { class: 'ko' }, (pista || 'Ver de dónde sale') + ' →') : null); if (accion) { t.addEventListener('click', accion); t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); accion(); } }); } return t; };
   const traer = (u) => fetch(u + '?v=' + Math.floor(Date.now() / 600000), { signal: AbortSignal.timeout(15000) }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
@@ -64,14 +65,14 @@
       cols: [{ t: 'Trimestre', v: (r) => etq(r), o: (r) => r.q }, { t: 'Días', v: (r) => n(r.dias), o: (r) => r.dias }, { t: 'Emisión', v: (r) => cant(r.emision, 'ETH'), o: (r) => r.emision, csv: (r) => r.emision }, { t: 'Quema', v: (r) => cant(r.quema, 'ETH'), o: (r) => r.quema, csv: (r) => r.quema },
         { t: 'Neto', v: (r) => con(r.neto) + cant(Math.abs(r.neto), 'ETH'), o: (r) => r.neto, csv: (r) => r.neto }, { t: 'Quema en dólares', v: (r) => usd(r.quemaUsd), o: (r) => r.quemaUsd, csv: (r) => r.quemaUsd }] });
     const mostrarTrim = (q) => { tablaTrim.cambiar(q ? filasTrim.filter((r) => r.q === q) : filasTrim); estadoTrim.replaceChildren(q ? el('span', null, 'Mostrando el trimestre ' + q + '. ', el('a', { href: '#', onclick: (e) => { e.preventDefault(); mostrarTrim(null); } }, 'Ver todos')) : ''); irA(cajaTrim); };
-    const cajaTrim = caja('Por trimestre: la serie de la que sale el gráfico', el('p', { style: 'margin:0 0 8px' }, 'Fuentes: ', ext(FUENTES.ultraOferta, 'oferta de cada día (ultrasound.money)'), ' y ', ext(FUENTES.llamaEth, 'quema de cada día en dólares (DefiLlama)'), ' dividida por ', ext(FUENTES.precioEth, 'el precio de ese día'), '. Cada trimestre suma sus días. * trimestre incompleto.'), estadoTrim, tablaTrim);
+    const cajaTrim = caja({ id: 'quema-ethereum-por-trimestre', t: 'Por trimestre: la serie de la que sale el gráfico' }, el('p', { style: 'margin:0 0 8px' }, 'Fuentes: ', ext(FUENTES.ultraOferta, 'oferta de cada día (ultrasound.money)'), ' y ', ext(FUENTES.llamaEth, 'quema de cada día en dólares (DefiLlama)'), ' dividida por ', ext(FUENTES.precioEth, 'el precio de ese día'), '. Cada trimestre suma sus días. * trimestre incompleto.'), estadoTrim, tablaTrim);
     cajas.eth = cuerpo;
     cuerpo.append(el('div', { class: 'kpis2' },
       kp('ETH que existen', cant(A.oferta, 'ETH'), 'al cierre del ' + A.dia, () => irA(cajaTrim), 'Ver la serie y su fuente'),
       kp('Emisión de 30 días', cant(A.emision30d, 'ETH'), 'lo que crea la red', () => irA(cajaTrim), 'Ver la serie y su fuente'),
       kp('Quema de 30 días', cant(A.quema30d, 'ETH'), 'comisiones destruidas', () => irA(cajaTrim), 'Ver la serie y su fuente'),
       kp('Neto de 30 días', con(A.neto30d) + cant(Math.abs(A.neto30d), 'ETH'), A.neto30d >= 0 ? 'la oferta creció' : 'la oferta bajó', () => irA(cajaTrim), 'Ver la serie y su fuente')));
-    cuerpo.append(caja('Emisión y quema por trimestre (miles de ETH)', el('div', { class: 'cs' }, 'Barras: ETH creados (verde) y quemados (rojo). Línea: el neto. Por debajo de cero la oferta baja. Pulsa una barra para ver ese trimestre en la tabla. * trimestre incompleto (menos de 80 días de datos).'), el('div', { class: 'cv', style: 'height:300px' }, cv)));
+    cuerpo.append(caja({ id: 'quema-ethereum-por-trimestre-grafico', t: 'Emisión y quema por trimestre (miles de ETH)' }, el('div', { class: 'cs' }, 'Barras: ETH creados (verde) y quemados (rojo). Línea: el neto. Por debajo de cero la oferta baja. Pulsa una barra para ver ese trimestre en la tabla. * trimestre incompleto (menos de 80 días de datos).'), el('div', { class: 'cv', style: 'height:300px' }, cv)));
     C.chartDefaults();
     new Chart(cv, UI.clicable({ data: { labels: T.map(etq), datasets: [
       { type: 'bar', label: 'Emisión', data: T.map((t) => t.emision / 1e3), backgroundColor: C.pal[1], borderRadius: 3 },
@@ -80,7 +81,7 @@
     options: { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { display: false }, ticks: { maxRotation: 60, autoSkip: true } }, y: { ticks: { callback: (v) => n(v) + ' mil' }, grid: { color: C.css('--line') } } },
       plugins: { tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + n(c.parsed.y, 1) + ' mil ETH' } } } } }, (e) => mostrarTrim(T[e.index].q)));
     cuerpo.append(cajaTrim);
-    cuerpo.append(caja('Por año', el('div', { class: 'cs' }, 'El primer año de la serie (desde el 6-ago-2021, cuando empezó la quema) y el actual están incompletos: la columna «Días» dice cuántos hay.'),
+    cuerpo.append(caja({ id: 'quema-ethereum-por-ano', t: 'Por año' }, el('div', { class: 'cs' }, 'El primer año de la serie (desde el 6-ago-2021, cuando empezó la quema) y el actual están incompletos: la columna «Días» dice cuántos hay.'),
       UI.tabla({ pp: 8, buscar: false, rows: b.anios.map((r) => ({ ...r })), orden: [0, -1], csv: 'quema-emision-eth-por-anio',
         cols: [{ t: 'Año', v: (r) => r.y, o: (r) => r.y }, { t: 'Días', v: (r) => n(r.dias), o: (r) => r.dias }, { t: 'Emisión', v: (r) => cant(r.emision, 'ETH'), o: (r) => r.emision }, { t: 'Quema', v: (r) => cant(r.quema, 'ETH'), o: (r) => r.quema },
           { t: 'Neto', v: (r) => con(r.neto) + cant(Math.abs(r.neto), 'ETH'), o: (r) => r.neto, csv: (r) => r.neto }, { t: 'Quema en dólares', v: (r) => usd(r.quemaUsd), o: (r) => r.quemaUsd, csv: (r) => r.quemaUsd }] })));

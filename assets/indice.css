@@ -36,3 +36,42 @@
   .ix-pag>h2{font-size:21px}
 }
 .ix-c.inv p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+/* Buscar y filtrar (30-dic-2026): la caja de búsqueda, los botones de «Red» y «Qué trae», las cuentas y las etiquetas de cada tarjeta.
+   Mismos colores y formas que los botones de temas. */
+.ix-fil{margin:18px 0 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--pan);display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.ix-fil>*,.ix-q input{min-width:0}
+.ix-q{position:relative;display:block}
+.ix-q .ix-lupa{position:absolute;left:13px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.ix-q .ix-lupa svg{width:18px;height:18px;display:block}
+.ix-q input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px 11px 40px}
+.ix-q input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.ix-fila{display:flex;align-items:baseline;gap:12px}
+.ix-fn{flex:none;width:72px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ix-bs{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.ix-bs button{font:inherit;font-size:13.5px;font-weight:600;color:var(--soft);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.ix-bs button i{font-style:normal;font-weight:500;color:var(--mut);margin-left:2px}
+.ix-bs button:hover:not(:disabled){border-color:var(--acc);color:var(--fg)}
+.ix-bs button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ix-bs button[aria-pressed="true"] i{color:#fff;opacity:.85}
+.ix-bs button:disabled{opacity:.38;cursor:default}
+.ix-cuenta{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--soft)}
+.ix-quitar{font:inherit;font-size:13px;font-weight:700;color:var(--fg);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.ix-quitar:hover{border-color:var(--acc)}
+.ix-nm{margin-left:12px;font-size:14px;font-weight:600;color:var(--mut);vertical-align:middle}
+.ix-nada{margin:40px 0;padding:24px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--soft)}
+.ix-nada p{margin:0 0 12px}
+/* en cada tarjeta: de qué red es y qué trae */
+.ix-et{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 2px}
+.ix-et span{font-size:11px;font-weight:700;line-height:1;border-radius:999px;padding:4px 8px}
+.ix-red{color:var(--fg);border:1px solid var(--acc)}
+.ix-tr{color:var(--mut);border:1px solid var(--line)}
+.ix-nueva{color:#fff;background:#12a594}
+/* lo que el filtro esconde (las tarjetas, los temas y los botones de tema tienen su propio «display») */
+#ix-todo [hidden],#ix-pags [hidden],.ix-fil [hidden]{display:none!important}
+@media (max-width:640px){
+  .ix-fil{padding:12px;gap:10px}
+  .ix-fila{flex-direction:column;align-items:stretch;gap:6px}
+  .ix-fn{width:auto}
+  .ix-bs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+  .ix-bs::-webkit-scrollbar{display:none}
+}

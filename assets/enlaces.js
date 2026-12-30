@@ -92,7 +92,8 @@
       if (pan.hidden && bt && intentos < 10) { intentos++; bt.click(); setTimeout(pasada, 300); return; }
       colocado = true; const ir = () => { if (!movido) (bt || pan).scrollIntoView({ block: 'start', behavior: 'instant' }); }; ir(); [500, 1300, 2600].forEach((ms) => setTimeout(ir, ms)); return;
     }
-    const h = document.getElementById(destino); if (!h || !h.dataset.ix) return;
+    // destino: un título ya nombrado o una caja con nombre fijo (las de otras redes acaban en «-raiz»; no son títulos y no llevan data-ix)
+    const h = document.getElementById(destino); if (!h || !(h.dataset.ix || /-raiz$/.test(h.id))) return;
     const pan = h.closest('.zpan[hidden]');
     if (pan && intentos < 10) { const bt = pan.closest('.zp') && pan.closest('.zp').querySelector('.ztabs button[data-tab="' + pan.dataset.tab + '"]'); if (bt) { intentos++; bt.click(); setTimeout(pasada, 300); return; } }
     const det = h.closest('details:not([open])'); if (det) det.open = true;
@@ -101,8 +102,11 @@
       if (falta) { intentos++; falta.click(); setTimeout(pasada, 350); return; }
     }
     colocado = true;
-    const bajar = () => { if (movido) return; const o = document.getElementById(destino); if (o) o.scrollIntoView({ block: 'start', behavior: 'instant' }); };
-    const luz = () => { const o = document.getElementById(destino); if (o) { o.classList.remove('ix-luz'); void o.offsetWidth; o.classList.add('ix-luz'); } };
+    // si el destino está en una caja plegada («Ver todo ↓», p. ej. Descongelaciones de TRX), se despliega antes de bajar: si no, queda escondido
+    //  debajo del pliegue. Se mira en cada bajada porque la caja se pliega cuando llegan los datos y se hace larga.
+    const desplegar = (o) => { const p = o.closest('.plegable'); if (p && !p.classList.contains('abierto') && !p.classList.contains('corta')) { const b = p.nextElementSibling; if (b && b.classList.contains('ver-mas') && !b.hidden) b.click(); } };
+    const bajar = () => { if (movido) return; const o = document.getElementById(destino); if (o) { desplegar(o); o.scrollIntoView({ block: 'start', behavior: 'instant' }); } };
+    const luz = () => { let o = document.getElementById(destino); if (o && !o.dataset.ix) o = o.querySelector('[data-ix]') || o; if (o) { o.classList.remove('ix-luz'); void o.offsetWidth; o.classList.add('ix-luz'); } };
     bajar(); luz(); [500, 1300, 2600].forEach((ms) => setTimeout(bajar, ms)); setTimeout(luz, 1400);
   }
 
