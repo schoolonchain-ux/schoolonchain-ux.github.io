@@ -308,7 +308,7 @@
   }
   function fichaEsp(d) {
     const e = d.e; const n = MONEDA[d.x.s] || d.x.s;
-    abrir({ t: 'Volatilidad esperada y realizada de ' + n, sub: 'La esperada sale de las opciones de Deribit; la realizada, de los cierres de Binance hasta el ' + DC() + '. Las dos en % anual.',
+    abrir({ t: 'Volatilidad esperada y realizada de ' + n, sub: 'La esperada sale de las opciones de Deribit; la realizada, de los cierres de Binance hasta el ' + DC() + '. Las dos en % anual.' + conservada(d.x),
       cifras: [[d.viva ? 'Esperada ahora' : 'Esperada al cierre del ' + (d.diaAyer ? fd(d.diaAyer) : DC()), va(d.ahora) + (d.viva ? ' (leída de Deribit el ' + fh(d.viva.hora) + ')' : d.diaAyer ? ' (cierre del ' + fd(d.diaAyer) + '; la lectura en vivo no llegó' + (espError ? ': ' + espError : '') + ')' : '')],
         ['Realizada en los últimos 30 días', va(d.real)],
         ['Diferencia', d.dif == null ? SD : puntos(d.dif) + ' puntos: el mercado espera ' + (d.dif >= 0 ? 'más' : 'menos') + ' movimiento del que ha habido'],
@@ -320,12 +320,28 @@
       serie: d.x.v ? { x: D.dias, y: d.x.v, y2: d.sv, nombres: ['Esperada para los 30 días siguientes (Deribit)', 'Realizada en los 30 días anteriores (Binance)'], fmt: (v) => nf(v, 0) + ' %', pie: 'Las dos series, día a día, con cierres hasta el ' + DC() + '.' } : null,
       regla: 'La esperada es el índice de volatilidad de Deribit (DVOL): se calcula con los precios de las opciones de ' + n + ' y dice, en % anual, cuánto movimiento descuenta ese mercado para los 30 días siguientes. La realizada es la desviación típica de los 30 últimos rendimientos diarios en Binance, por la raíz de 365. Para comparar lo esperado con lo ocurrido se empareja la esperada de un día con la realizada 30 días después.',
       limite: 'La esperada no es una previsión de esta web ni dice hacia dónde irá el precio: es lo que cuesta asegurarse en un solo mercado de opciones. Que lo esperado suela quedar por encima de lo ocurrido es habitual: quien vende ese seguro cobra por el riesgo. Los periodos de 30 días se pisan unos con otros, así que los días no son casos independientes.',
-      fuentes: [{ t: 'Índice de volatilidad diario de ' + d.x.s + ' (Deribit)', u: d.x.url }].concat(d.viva ? [{ t: 'Lectura en vivo (Deribit)', u: d.viva.u }] : [], [{ t: 'Cierres diarios de ' + d.a.par + ' (Binance)', u: d.a.url }]) });
+      fuentes: [{ t: 'Índice de volatilidad diario de ' + d.x.s + ' (Deribit)' + (d.x.heredado ? ', de la lectura del ' + fh(d.x.leidaEn) : ''), u: d.x.url }].concat(d.viva ? [{ t: d.viva.reserva ? 'Lectura en vivo (Deribit, valor del índice en ese momento; la serie diaria no respondió: ' + d.viva.reserva + ')' : 'Lectura en vivo (Deribit)', u: d.viva.u }] : [], [{ t: 'Cierres diarios de ' + d.a.par + ' (Binance)', u: d.a.url }]) });
   }
+  // si la lectura de cada 6 horas no pudo leer la serie diaria de Deribit, conserva la de la lectura anterior buena (con su fecha): se dice
+  const conservada = (x) => (x && x.heredado ? ' La serie diaria de la esperada es la de la lectura del ' + fh(x.leidaEn) + ': en la última lectura Deribit no respondió (' + String(x.fallo || 'sin dato').replace(/^https?:\/\/\S+: /, '') + ').' : '');
   const urlEsp = (s) => 'https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=' + s + '&start_timestamp=' + (Date.now() - 2 * 86400000) + '&end_timestamp=' + Date.now() + '&resolution=1D';
+  // Plan B: Deribit apaga a ratos esa lectura (responde «method_switched_off_by_admin», visto el 29 y el 30-dic). Entonces se lee el MISMO índice,
+  // su valor de ahora, por otra puerta de Deribit (get_index_price, índices btcdvol_usdc y ethdvol_usdc). Si las dos fallan, se dice y no se pone nada.
+  const urlEspB = (s) => 'https://www.deribit.com/api/v2/public/get_index_price?index_name=' + s.toLowerCase() + 'dvol_usdc';
+  const traerD = (u) => fetch(u, { cache: 'no-cache', signal: AbortSignal.timeout(15000) }).then(async (r) => { let j = null; try { j = await r.json(); } catch (e) { /* sin cuerpo */ } if (!r.ok || !j || j.error) throw new Error('HTTP ' + r.status + (j && j.error && j.error.message ? ', ' + j.error.message : '')); return j; });
+  const esDvol = (c) => c > 0 && c < 1000;
+  async function unaEsperada(s) {
+    const u = urlEsp(s);
+    try { const j = await traerD(u); const d = j.result && j.result.data; const k = Array.isArray(d) && d.length ? d[d.length - 1] : null; const c = k ? Number(k[4]) : NaN; if (!esDvol(c)) throw new Error('respuesta sin dato'); if (Date.now() - k[0] > 86400000) throw new Error('la respuesta no trae el día en curso'); return { v: c, u, hora: new Date().toISOString() }; }
+    catch (e1) {
+      const uB = urlEspB(s);
+      try { const j = await traerD(uB); const c = j.result ? Number(j.result.index_price) : NaN; if (!esDvol(c)) throw new Error('respuesta sin dato'); return { v: c, u: uB, hora: new Date().toISOString(), reserva: e1.message }; }
+      catch (e2) { throw new Error(e1.message + '; la lectura de reserva tampoco llegó: ' + e2.message); }
+    }
+  }
   async function leerEsperada() {
     const Q = filasEsp(); if (!Q.length) return; const m = new Map();
-    try { for (const q of Q) { const u = urlEsp(q.x.s); const j = await traer(u); const d = j && j.result && j.result.data; const k = Array.isArray(d) && d.length ? d[d.length - 1] : null; const c = k ? Number(k[4]) : NaN; if (!(c > 0 && c < 1000)) throw new Error('respuesta sin dato'); if (Date.now() - k[0] > 86400000) throw new Error('la respuesta no trae el día en curso'); m.set(q.x.s, { v: c, u, hora: new Date().toISOString() }); } espViva = m; espError = null; } catch (e) { espViva = null; espError = e.message; }
+    try { for (const q of Q) m.set(q.x.s, await unaEsperada(q.x.s)); espViva = m; espError = null; } catch (e) { espViva = null; espError = e.message; }
     pintarVol();
   }
   const cajaVolK = el('div', { class: 'ob-kpis' }), cajaEsp = el('div');
@@ -343,7 +359,7 @@
     const b = E.find((d) => d.e);
     cajaEsp.replaceChildren(
       el('div', { class: 'ob-tw' }, el('table', { class: 'ob-t' }, el('thead', null, el('tr', null, ['Moneda', 'Esperada', 'Realizada 30 d', 'Diferencia (puntos)', 'Percentil de la esperada', 'Hace 30 días se esperaba', 'Lo que pasó'].map((t) => el('th', null, t)))), el('tbody', null, E.map(fila)))),
-      el('p', { class: 'ob-nota' }, 'Esperada: lo que descuentan las opciones para los 30 días siguientes (índice de volatilidad de Deribit), ' + (hora ? 'leída de Deribit el ' + fh(hora) + ' y releída cada cinco minutos' : 'al último cierre diario de Deribit; la lectura en vivo no llegó' + (espError ? ' (' + espError + ')' : '')) + '. Realizada: lo que se ha movido de verdad en los últimos 30 días, con cierres de Binance hasta el ' + DC() + '. Las dos en % anual.' + (b ? ' En ' + nf(b.e.mas / b.e.n * 100, 0) + ' de cada 100 días de esta serie, el mercado esperó para ' + (MONEDA[b.x.s] || b.x.s) + ' más movimiento del que luego hubo.' : '') + ' Pulsa una fila para ver las dos series.'));
+      el('p', { class: 'ob-nota' }, 'Esperada: lo que descuentan las opciones para los 30 días siguientes (índice de volatilidad de Deribit), ' + (hora ? 'leída de Deribit el ' + fh(hora) + ' y releída cada cinco minutos' : 'al último cierre diario de Deribit; la lectura en vivo no llegó' + (espError ? ' (' + espError + ')' : '')) + '. Realizada: lo que se ha movido de verdad en los últimos 30 días, con cierres de Binance hasta el ' + DC() + '. Las dos en % anual.' + E.map((d) => conservada(d.x).replace('La serie diaria de la esperada', 'La serie diaria de la esperada de ' + (MONEDA[d.x.s] || d.x.s))).join('') + (b ? ' En ' + nf(b.e.mas / b.e.n * 100, 0) + ' de cada 100 días de esta serie, el mercado esperó para ' + (MONEDA[b.x.s] || b.x.s) + ' más movimiento del que luego hubo.' : '') + ' Pulsa una fila para ver las dos series.'));
   }
   function volatilidad() {
     const F = filasVol(); const cuenta = {}; for (const f of F) if (f.e) cuenta[f.e] = (cuenta[f.e] || 0) + 1; pintarVol();

@@ -21,6 +21,10 @@ if (M) {
   const edad = (Date.now() - Date.parse(M.leidoEn)) / 60000;
   if (!(edad >= -5 && edad <= 120)) fallos.push('la lectura no es de las últimas dos horas (' + Math.round(edad) + ' min)');
 }
+// una serie de la volatilidad esperada conservada de una lectura anterior (Deribit no respondió) tiene que decir de cuál y no puede ser de después de esta
+if (M && M.esperada && Array.isArray(M.esperada.filas)) for (const x of M.esperada.filas) if (x.heredado) {
+  const t = Date.parse(x.leidaEn); if (!x.fallo || !(t > 0) || t > Date.parse(M.leidoEn) || !Array.isArray(x.v) || x.v.length !== (M.dias || []).length) fallos.push('la serie conservada de la volatilidad esperada de ' + x.s + ' no dice bien de qué lectura es');
+}
 if (S) {
   if (S.version !== 1 || !Array.isArray(S.filas) || !S.filas.length) fallos.push('la serie propia nueva no tiene el formato esperado');
   else {
@@ -39,5 +43,5 @@ if (S) {
 let puntos = 0;
 if (M && !fallos.length) { try { const fl = [path.join(__dirname, 'mercado-lectura.js'), path.join(__dirname, '..', '..', 'assets', 'mercado-lectura.js')].find((q) => fs.existsSync(q)); if (!fl) throw new Error('falta mercado-lectura.js'); const L = require(fl); const P = L.frases(L.hechos(M, S ? S.filas : [])); puntos = P.length; if (!P.some((x) => x.k === 'dia')) fallos.push('con esta lectura no se puede escribir el punto del día (faltan cierres del último día)'); for (const x of P) if (/null|NaN|undefined|Infinity/.test(L.texto(x))) fallos.push('la lectura del día sale con una cifra vacía en «' + x.titulo + '»'); } catch (e) { fallos.push('no se puede escribir la lectura del día (' + e.message + ')'); } }
 if (fallos.length) { console.error('NO VALE: ' + fallos.join('; ')); process.exit(1); }
-const esp = ((M.esperada && M.esperada.filas) || []).filter((x) => x.v).map((x) => x.s);
+const esp = ((M.esperada && M.esperada.filas) || []).filter((x) => x.v).map((x) => x.s + (x.heredado ? ' (conservada de la lectura del ' + String(x.leidaEn).slice(0, 16).replace('T', ' ') + ' UTC)' : ''));
 console.log('OK ' + M.activos.length + ' activos, ' + M.dias.length + ' días, serie propia de ' + S.filas.length + ' días' + (A ? (S.filas.length > A.filas.length ? ' (una fila nueva)' : ' (sin fila nueva: la de hoy ya estaba)') : ' (primera)') + ', volatilidad esperada de ' + (esp.join(' y ') || 'ninguna moneda') + ', lectura del día de ' + puntos + ' puntos');

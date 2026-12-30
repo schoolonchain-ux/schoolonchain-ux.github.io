@@ -6,7 +6,8 @@
 //  - Series: cierres y volumen diarios de Binance (días ya cerrados; el día en curso lo pone la página con una lectura en vivo).
 //  - Capital: capitalización total y dominancia de hoy (CoinGecko global); stablecoins en circulación, total y por cadena (DefiLlama).
 //  - Redes: dinero depositado y stablecoins por cadena, con 400 días de serie diaria (DefiLlama).
-//  - Volatilidad esperada: el índice de Deribit (DVOL) de BTC y ETH, un cierre por día sobre la misma rejilla de días. Si falla, se anota y lo demás sigue.
+//  - Volatilidad esperada: el índice de Deribit (DVOL) de BTC y ETH, un cierre por día sobre la misma rejilla de días. Si falla, se anota y lo demás sigue;
+//    si en data/mercado-anterior.json (la lectura publicada antes, la deja ahí el publicador) había una serie buena, se conserva esa, con la fecha de su lectura.
 //  - Sectores: cifras de 24 h de CoinGecko y, para una lista FIJA de sectores, qué activos de la cesta pone CoinGecko en cada uno.
 //  - Libros de órdenes de los ocho mayores: dinero esperando a ±1 % y ±2 % del precio en Binance (contra USDT) y en Kraken (contra el dólar).
 //    Si el precio de Kraken se separa más de un 3 % del de Binance se descarta (otro activo con las mismas letras).
@@ -114,6 +115,14 @@ const SECTORES = [
   // ---- volatilidad esperada (Deribit): índice DVOL de BTC y ETH, la volatilidad anual que descuentan sus opciones para los 30 días siguientes.
   //      Un valor por día (cierre del día en UTC) sobre la misma rejilla que los cierres de Binance; solo días cerrados. Una lectura por moneda.
   const esperada = { que: 'Índice de volatilidad de Deribit (DVOL): volatilidad anual, en %, que descuentan las opciones para los 30 días siguientes. Cierre de cada día en UTC.', filas: [] };
+  let anterior = null; try { anterior = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'mercado-anterior.json'), 'utf8')); } catch (e) { anterior = null; }
+  // la serie buena de la lectura anterior, puesta sobre la rejilla de hoy (día a día; los días que no tenía quedan vacíos). Lleva la fecha de la lectura que la leyó.
+  const conservar = (mon) => {
+    const ant = anterior && anterior.esperada && Array.isArray(anterior.esperada.filas) ? anterior.esperada.filas.find((x) => x.s === mon && Array.isArray(x.v)) : null;
+    if (!ant || !Array.isArray(anterior.dias) || anterior.dias.length !== ant.v.length) return null;
+    const porDia = new Map(anterior.dias.map((d, i) => [d, ant.v[i]])); const v = rejilla.map((d) => (porDia.has(d) ? porDia.get(d) : null)); const n = v.filter((x) => x != null).length;
+    return n >= 300 ? { v, dias: n, url: ant.url, leidaEn: ant.heredado && ant.leidaEn ? ant.leidaEn : anterior.leidoEn } : null;
+  };
   for (const mon of ['BTC', 'ETH']) {
     const u = 'https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=' + mon + '&start_timestamp=' + Date.parse(rejilla[0] + 'T00:00:00Z') + '&end_timestamp=' + (Date.parse(hoy + 'T00:00:00Z') - 1) + '&resolution=1D'; const o = { s: mon, url: u };
     try {
@@ -121,7 +130,7 @@ const SECTORES = [
       if (j.result.continuation) throw new Error('la respuesta llegó partida');
       const v = new Array(rejilla.length).fill(null); for (const x of d) { const i = pos.get(dia(x[0])); const c = Number(x[4]); if (i != null && c > 0 && c < 1000) v[i] = red(c, 5); }
       if (v[v.length - 1] == null) throw new Error('falta el cierre de ayer'); o.v = v; o.dias = v.filter((x) => x != null).length;
-    } catch (e) { o.fallo = e.message; }
+    } catch (e) { o.fallo = e.message; const c = conservar(mon); if (c) Object.assign(o, c, { heredado: true }); }
     esperada.filas.push(o); await dormir(500);
   }
   fuentes.push({ que: 'Volatilidad esperada de bitcoin y ether, índice DVOL diario (Deribit; una dirección por moneda, en cada fila)', url: 'https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=' + Date.parse(rejilla[0] + 'T00:00:00Z') + '&end_timestamp=' + (Date.parse(hoy + 'T00:00:00Z') - 1) + '&resolution=1D' });
@@ -180,5 +189,5 @@ const SECTORES = [
   };
   const dst = path.join(REPO, 'data', 'mercado.json'); fs.writeFileSync(dst, JSON.stringify(out) + '\n');
   if (filaNueva) fs.writeFileSync(fSerie, JSON.stringify(serie) + '\n');
-  console.log('OK mercado.json: ' + buena.length + ' activos, ' + rejilla.length + ' días, ' + sectores.length + ' sectores (' + sectoresCesta.filter((x) => x.miembros).length + ' de ' + SECTORES.length + ' con sus activos), ' + redes.filas.length + ' cadenas, serie propia de ' + serie.filas.length + ' días' + (filaNueva ? ' (fila de hoy añadida)' : ' (la de hoy ya estaba)') + ', stablecoins ' + Math.round(stables.totalUsd / 1e9) + ' mil M$, ' + excluidos.length + ' excluidos, volatilidad esperada de ' + (esperada.filas.filter((x) => x.v).map((x) => x.s).join(' y ') || 'ninguna moneda') + ', ' + liquidez.filas.filter((x) => !x.fallo).length + ' libros de Binance y ' + liquidez.filas.filter((x) => x.kraken && x.kraken.compras != null).length + ' de Kraken, ' + Math.round(fs.statSync(dst).size / 1024) + ' KB');
+  console.log('OK mercado.json: ' + buena.length + ' activos, ' + rejilla.length + ' días, ' + sectores.length + ' sectores (' + sectoresCesta.filter((x) => x.miembros).length + ' de ' + SECTORES.length + ' con sus activos), ' + redes.filas.length + ' cadenas, serie propia de ' + serie.filas.length + ' días' + (filaNueva ? ' (fila de hoy añadida)' : ' (la de hoy ya estaba)') + ', stablecoins ' + Math.round(stables.totalUsd / 1e9) + ' mil M$, ' + excluidos.length + ' excluidos, volatilidad esperada de ' + (esperada.filas.filter((x) => x.v).map((x) => x.s + (x.heredado ? ' (serie conservada de la lectura del ' + String(x.leidaEn).slice(0, 16).replace('T', ' ') + ' UTC)' : '')).join(' y ') || 'ninguna moneda') + ', ' + liquidez.filas.filter((x) => !x.fallo).length + ' libros de Binance y ' + liquidez.filas.filter((x) => x.kraken && x.kraken.compras != null).length + ' de Kraken, ' + Math.round(fs.statSync(dst).size / 1024) + ' KB');
 })().catch((e) => { console.error('FALLO mercado: ' + e.message); process.exit(1); });
